@@ -612,8 +612,8 @@ def build_all() -> list[str]:
         "/services/electrical/": "/assets/img/projects/jarlly-hq.webp",
         "/services/network-cabling/": "/assets/img/projects/shinhsin-hq.webp",
         "/services/it-room/": "/assets/img/projects/quanta-storage.webp",
-        "/services/security/": "/assets/img/projects/andes-hq.webp",
-        "/services/audiovisual/": "/assets/img/projects/tdk-hq.webp",
+        "/services/security/": "/assets/img/services/security-reader.webp",
+        "/services/audiovisual/": "/assets/img/services/av-conference.webp",
         "/services/bms-monitoring/": "/assets/img/projects/nitori-retail.webp",
     }
 
