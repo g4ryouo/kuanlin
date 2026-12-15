@@ -12,20 +12,44 @@ GA4_ID = "G-E3BNPYLHHM"  # 寬林有限公司官網 GA4 評估 ID
 GSC_META_CONTENT = "0oKAYG2KfuXfZpWACbSlV7zhi1GyA_1KkTsbhjm7ng8"  # Google Search Console 驗證碼
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+GOOGLE_MAPS_URL = "https://www.google.com/maps/place/%E5%AF%AC%E6%9E%97%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0xe6869320367d981c"
+
 ORG_SCHEMA = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     "name": "寬林有限公司",
     "alternateName": "KUANLIN",
     "url": SITE_URL,
     "logo": f"{SITE_URL}/assets/img/kuanlin-logo.png",
+    "image": f"{SITE_URL}/assets/img/og-cover.png",
     "telephone": "+886-2-2885-6669",
     "email": "jack@kuanlin.tw",
+    "hasMap": GOOGLE_MAPS_URL,
+    "sameAs": [
+        "https://jack.kuanlin.tw/",
+        GOOGLE_MAPS_URL,
+    ],
+    "areaServed": [
+        {"@type": "City", "name": "台北市"},
+        {"@type": "City", "name": "新北市"},
+        {"@type": "City", "name": "桃園市"},
+        {"@type": "City", "name": "新竹市"},
+        {"@type": "AdministrativeArea", "name": "新竹縣"},
+    ],
+    "openingHoursSpecification": [
+        {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:30",
+            "closes": "17:30",
+        }
+    ],
     "address": {
         "@type": "PostalAddress",
         "streetAddress": "通河街 171 號 1 樓",
         "addressLocality": "士林區",
         "addressRegion": "台北市",
+        "postalCode": "111",
         "addressCountry": "TW",
     },
 }
@@ -218,7 +242,7 @@ def render_page(
             <li>窗口：<a href="https://jack.kuanlin.tw/" target="_blank" rel="noopener" data-contact-method="digital_card" style="color:var(--blue);font-weight:600;">陳冠璋 數位名片</a></li>
             <li>電話：<a href="tel:+886228856669" class="num" data-contact-method="phone">02-2885-6669</a></li>
             <li>信箱：<a href="mailto:jack@kuanlin.tw" data-contact-method="email">jack@kuanlin.tw</a></li>
-            <li>地址：台北市士林區通河街 171 號 1 樓</li>
+            <li>地址：<a href="{GOOGLE_MAPS_URL}" target="_blank" rel="noopener" data-contact-method="google_maps">台北市士林區通河街 171 號 1 樓</a></li>
             <li>統編：<span class="num">23631768</span></li>
           </ul>
         </div>
