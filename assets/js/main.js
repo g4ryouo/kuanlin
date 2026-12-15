@@ -152,6 +152,50 @@
     });
   }
 
+  // Mobile pill tabs <-> horizontal snap carousel sync
+  document.querySelectorAll("[data-carousel-wrap]").forEach(function (wrap) {
+    var track = wrap.querySelector(".mobile-carousel");
+    var tabs = wrap.querySelectorAll(".mobile-pill-tab");
+    var counter = wrap.querySelector("[data-carousel-counter]");
+    if (!track) return;
+    var cards = Array.prototype.slice.call(track.children);
+    var total = cards.length;
+
+    var setActive = function (idx) {
+      tabs.forEach(function (t, i) {
+        t.setAttribute("aria-selected", String(i === idx));
+      });
+      if (counter) counter.textContent = (idx + 1) + " / " + total;
+    };
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () {
+        var card = cards[idx];
+        if (!card) return;
+        track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: reducedMotion ? "auto" : "smooth" });
+        setActive(idx);
+      });
+    });
+
+    var scrollTimer = null;
+    track.addEventListener("scroll", function () {
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        var left = track.scrollLeft;
+        var bestIdx = 0;
+        var bestDist = Infinity;
+        cards.forEach(function (card, idx) {
+          var dist = Math.abs((card.offsetLeft - track.offsetLeft) - left);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = idx;
+          }
+        });
+        setActive(bestIdx);
+      }, 60);
+    }, { passive: true });
+  });
+
   // Contact form handling (structured lead capture)
   var form = document.querySelector("[data-contact-form]");
   if (form) {

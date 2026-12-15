@@ -74,7 +74,16 @@
         <section class="section section-white">
           <div class="container ">
             
-            <div class="grid-3">
+            <div data-carousel-wrap>
+              <div class="mobile-pill-tabs" role="tablist" aria-label="快速切換六大核心服務">
+                <button class="mobile-pill-tab" type="button" role="tab" aria-selected="true">電氣工程</button>
+                <button class="mobile-pill-tab" type="button" role="tab" aria-selected="false">結構化佈線</button>
+                <button class="mobile-pill-tab" type="button" role="tab" aria-selected="false">資訊機房</button>
+                <button class="mobile-pill-tab" type="button" role="tab" aria-selected="false">監視門禁</button>
+                <button class="mobile-pill-tab" type="button" role="tab" aria-selected="false">視聽系統</button>
+                <button class="mobile-pill-tab" type="button" role="tab" aria-selected="false">中央監控</button>
+              </div>
+              <div class="grid-3 mobile-carousel">
               <a class="service-item" href="/services/electrical/">
                 <img class="service-thumb" src="/assets/img/projects/jarlly-hq.webp" alt="電氣工程與商辦照明配電實景" width="640" height="400" loading="lazy">
                 <h3>電氣工程</h3>
@@ -117,6 +126,11 @@
                 <div class="service-tags"><span class="service-tag">設備監控</span><span class="service-tag">告警管理</span><span class="service-tag">運轉分析</span></div>
                 <span class="text-link">了解中央監控</span>
               </a>
+              </div>
+              <div class="mobile-swipe-hint">
+                <span>點上方標籤或左右滑動切換服務</span>
+                <span class="num" data-carousel-counter>1 / 6</span>
+              </div>
             </div>
           </div>
         </section>

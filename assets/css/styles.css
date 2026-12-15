@@ -1179,15 +1179,157 @@ a.project-card:hover .project-photo {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Mobile Interactive Tabs & Horizontal Snap Carousel (desktop stays full grid) */
+.mobile-pill-tabs {
+  display: none;
+}
+
+.mobile-swipe-hint {
+  display: none;
+}
+
 @media (max-width: 767px) {
-  .container { padding-inline: 20px; }
+  .container { padding-inline: 18px; }
   .nav-desktop { display: none; }
   .nav-toggle { display: inline-flex; }
-  .hero { padding: 44px 0 56px; }
-  .section { padding: 56px 0; }
-  .section-header { flex-direction: column; align-items: flex-start; }
-  .grid-2, .grid-3, .grid-4, .form-grid, .footer-grid { grid-template-columns: 1fr; }
-  .panel { padding: 22px; }
+
+  /* Tighter vertical rhythm on mobile */
+  .hero { padding: 28px 0 36px; }
+  .hero-copy { gap: 14px; }
+  .hero h1 { font-size: 28px; line-height: 1.28; }
+  .hero-lead { font-size: 15px; }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 16px;
+    margin-top: 4px;
+  }
+  .kpi-item strong { font-size: 18px; }
+  .kpi-item span { font-size: 11px; }
+  .hero-glass-badge {
+    padding: 10px 12px;
+    font-size: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .page-head { padding: 32px 0 28px; }
+  .section { padding: 38px 0; }
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-header h2 { font-size: 22px; }
+  .section-header p { font-size: 14px; }
+
+  /* Quick selectable pill tabs for mobile carousel */
+  .mobile-pill-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-pill-tabs::-webkit-scrollbar { display: none; }
+
+  .mobile-pill-tab {
+    flex: 0 0 auto;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: background 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+  }
+  .mobile-pill-tab[aria-selected="true"] {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+  }
+
+  .mobile-swipe-hint {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Horizontal snap-scroll carousel on mobile for Services & Projects */
+  .mobile-carousel {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-carousel::-webkit-scrollbar { display: none; }
+
+  .mobile-carousel > * {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .section-white .mobile-carousel > * {
+    background: var(--bg);
+  }
+
+  /* Compact 2x2 grid for 4-step process on mobile (cuts height in half) */
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px;
+  }
+  .grid-4 .service-item {
+    padding-top: 12px;
+    gap: 6px;
+  }
+  .grid-4 .service-item h3 { font-size: 16px; }
+  .grid-4 .service-item p { font-size: 13px; line-height: 1.5; }
+
+  /* Compact horizontal scroll for architectural diagram on mobile */
+  .arch-diagram {
+    padding: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .arch-diagram svg {
+    min-width: 680px;
+  }
+
+  /* Compact Direct Bar & 2-column mobile Footer (cuts huge vertical tail) */
+  .direct-bar { padding: 28px 0; }
+  .direct-bar h2 { font-size: 18px; }
+  .direct-bar-actions .btn { padding: 10px 16px; font-size: 13px; }
+
+  .site-footer { padding: 36px 0 28px; }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px 16px;
+    padding-bottom: 24px;
+  }
+  .footer-grid > div:first-child,
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .grid-2, .grid-3, .form-grid { grid-template-columns: 1fr; gap: 22px; }
+  .panel { padding: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
