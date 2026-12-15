@@ -92,6 +92,66 @@
     }, { passive: true });
   }
 
+  // Top scroll progress hairline
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var prog = document.createElement("div");
+    prog.className = "scroll-progress";
+    prog.setAttribute("aria-hidden", "true");
+    header.appendChild(prog);
+    window.addEventListener("scroll", function () {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      prog.style.width = pct.toFixed(1) + "%";
+    }, { passive: true });
+  }
+
+  // Smooth KPI number count-up (tabular-nums, zero layout shift)
+  var kpiEls = document.querySelectorAll("[data-count-to]");
+  if (kpiEls.length && !reducedMotion) {
+    var runCount = function (el) {
+      var target = parseInt(el.getAttribute("data-count-to"), 10);
+      var suffix = el.getAttribute("data-count-suffix") || "";
+      var start = performance.now();
+      var dur = 750;
+      var step = function (now) {
+        var t = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3);
+        var val = Math.round(target * eased);
+        el.textContent = val.toLocaleString("en-US") + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    kpiEls.forEach(runCount);
+  }
+
+  // Editorial Lightbox for clickable engineering gallery images
+  var zoomables = document.querySelectorAll("[data-zoom-src]");
+  if (zoomables.length && typeof HTMLDialogElement !== "undefined") {
+    var dlg = document.createElement("dialog");
+    dlg.className = "lightbox-dialog";
+    dlg.innerHTML =
+      '<div class="lightbox-inner">' +
+      '<img src="" alt="">' +
+      '<div class="lightbox-caption"><span class="lb-text"></span><button type="button" class="lightbox-close">關閉</button></div>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    var lbImg = dlg.querySelector("img");
+    var lbText = dlg.querySelector(".lb-text");
+    dlg.querySelector(".lightbox-close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+    zoomables.forEach(function (fig) {
+      fig.addEventListener("click", function () {
+        lbImg.src = fig.getAttribute("data-zoom-src");
+        lbImg.alt = fig.getAttribute("data-zoom-caption") || "";
+        lbText.textContent = fig.getAttribute("data-zoom-caption") || "";
+        dlg.showModal();
+      });
+    });
+  }
+
   // Contact form handling (structured lead capture)
   var form = document.querySelector("[data-contact-form]");
   if (form) {
