@@ -8,7 +8,8 @@ import os
 from datetime import date
 
 SITE_URL = "https://www.kuanlin.tw"
-GA4_ID = ""  # 設定 GA4 評估 ID（例如 "G-XXXXXXXXXX"）後重新執行本腳本即可全站生效
+GA4_ID = "G-E3BNPYLHHM"  # 寬林有限公司官網 GA4 評估 ID
+GSC_META_CONTENT = "0oKAYG2KfuXfZpWACbSlV7zhi1GyA_1KkTsbhjm7ng8"  # Google Search Console 驗證碼
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 ORG_SCHEMA = {
@@ -118,6 +119,7 @@ def render_page(
   <title>{title}</title>
   <meta name="description" content="{description}">
   {robots_meta}
+  <meta name="google-site-verification" content="{GSC_META_CONTENT}">
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="寬林有限公司">
