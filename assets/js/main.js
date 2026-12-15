@@ -1,0 +1,134 @@
+/* 寬林有限公司 KUANLIN — Navigation, Project Filter, Form Validation & GA4 Events */
+(function () {
+  "use strict";
+
+  // Helper: Safe GA4 event dispatch (never sends PII)
+  function trackEvent(eventName, params) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params || {});
+    }
+  }
+
+  // Mobile navigation drawer
+  var toggle = document.querySelector("[data-nav-toggle]");
+  var mobileNav = document.querySelector("[data-nav-mobile]");
+  if (toggle && mobileNav) {
+    toggle.addEventListener("click", function () {
+      var expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      mobileNav.classList.toggle("is-open", !expanded);
+    });
+  }
+
+  // CTA click tracking
+  document.querySelectorAll("[data-cta]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      trackEvent("cta_click", {
+        cta_name: el.getAttribute("data-cta"),
+        page_path: window.location.pathname
+      });
+    });
+  });
+
+  // Contact link click tracking (tel / mailto / line)
+  document.querySelectorAll("[data-contact-method]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      trackEvent("contact_click", {
+        contact_method: el.getAttribute("data-contact-method"),
+        page_path: window.location.pathname
+      });
+    });
+  });
+
+  // Project category filter
+  var filterBtns = document.querySelectorAll("[data-filter]");
+  var projectItems = document.querySelectorAll("[data-category]");
+  if (filterBtns.length && projectItems.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-filter");
+        filterBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        projectItems.forEach(function (item) {
+          var cats = (item.getAttribute("data-category") || "").split(",");
+          var show = target === "all" || cats.indexOf(target) !== -1;
+          item.hidden = !show;
+        });
+      });
+    });
+  }
+
+  // Contact form handling (structured lead capture)
+  var form = document.querySelector("[data-contact-form]");
+  if (form) {
+    var started = false;
+    form.addEventListener("input", function () {
+      if (!started) {
+        started = true;
+        trackEvent("form_start", { form_id: "project_inquiry" });
+      }
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var status = form.querySelector("[data-form-status]");
+      var submitBtn = form.querySelector('button[type="submit"]');
+
+      // Basic client-side validation
+      var company = form.querySelector('[name="company"]').value.trim();
+      var contact = form.querySelector('[name="contact"]').value.trim();
+      var email = form.querySelector('[name="email"]').value.trim();
+      var spaceType = form.querySelector('[name="space_type"]').value;
+      var message = form.querySelector('[name="message"]').value.trim();
+      var consent = form.querySelector('[name="consent"]').checked;
+
+      if (!company || !contact || !email || !spaceType || !message || !consent) {
+        status.textContent = "請完整填寫必填欄位並勾選個資告知確認。";
+        status.className = "form-status is-visible is-error";
+        return;
+      }
+
+      // If a backend endpoint (e.g. Cloudflare Workers / Formspree) is configured, POST to it.
+      var endpoint = form.getAttribute("action");
+      if (endpoint && endpoint.indexOf("http") === 0) {
+        submitBtn.disabled = true;
+        status.textContent = "正在送出需求，請稍候...";
+        status.className = "form-status is-visible";
+
+        fetch(endpoint, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            status.textContent = "已收到您的專案需求，寬林窗口將於 1–2 個工作日內與您聯繫。";
+            status.className = "form-status is-visible is-success";
+            form.reset();
+            trackEvent("generate_lead", { form_id: "project_inquiry" });
+          })
+          .catch(function () {
+            status.textContent = "表單暫時無法送出，請直接來電 02-2885-6669 或寄信至 jack@kuanlin.tw。";
+            status.className = "form-status is-visible is-error";
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+          });
+      } else {
+        // Fallback mailto handoff when backend endpoint is not yet bound
+        var subject = encodeURIComponent("[官網專案諮詢] " + company + " - " + spaceType);
+        var body = encodeURIComponent(
+          "公司名稱：" + company + "\n" +
+          "聯絡人：" + contact + "\n" +
+          "Email：" + email + "\n" +
+          "場域類型：" + spaceType + "\n" +
+          "需求說明：\n" + message
+        );
+        status.textContent = "表單後端尚未綁定，正在為您開啟郵件軟體寄送至 jack@kuanlin.tw，或可直接撥打 02-2885-6669。";
+        status.className = "form-status is-visible is-success";
+        window.location.href = "mailto:jack@kuanlin.tw?subject=" + subject + "&body=" + body;
+      }
+    });
+  }
+})();

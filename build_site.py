@@ -1,0 +1,1030 @@
+#!/usr/bin/env python3
+"""
+寬林有限公司 KUANLIN — 靜態官網建置腳本
+產出 16 個核心頁面、sitemap.xml、robots.txt，全站符合 V3 SEO 規格與 Vercel 建築網格設計系統。
+"""
+import json
+import os
+from datetime import date
+
+SITE_URL = "https://www.kuanlin.tw"
+GA4_ID = ""  # 設定 GA4 評估 ID（例如 "G-XXXXXXXXXX"）後重新執行本腳本即可全站生效
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+ORG_SCHEMA = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "寬林有限公司",
+    "alternateName": "KUANLIN",
+    "url": SITE_URL,
+    "logo": f"{SITE_URL}/assets/img/kuanlin-logo.png",
+    "telephone": "+886-2-2885-6669",
+    "email": "jack@kuanlin.tw",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "通河街 171 號 1 樓",
+        "addressLocality": "士林區",
+        "addressRegion": "台北市",
+        "addressCountry": "TW",
+    },
+}
+
+NAV_ITEMS = [
+    ("/", "首頁"),
+    ("/services/", "整合服務"),
+    ("/capabilities/", "整合能力"),
+    ("/solutions/", "適用場域"),
+    ("/projects/", "工程實績"),
+    ("/about/", "關於寬林"),
+    ("/faq/", "常見問題"),
+]
+
+
+def ga4_snippet() -> str:
+    if not GA4_ID:
+        return "<!-- GA4 追蹤碼：於 build_site.py 填入 GA4_ID 後自動啟用 -->"
+    return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA4_ID}', {{ anonymize_ip: true }});
+</script>"""
+
+
+def render_page(
+    path: str,
+    title: str,
+    description: str,
+    body_html: str,
+    breadcrumbs: list[tuple[str, str]] | None = None,
+    extra_schema: list[dict] | None = None,
+    noindex: bool = False,
+) -> None:
+    canonical = f"{SITE_URL}{path}"
+    schemas = [ORG_SCHEMA]
+    if path == "/":
+        schemas.append({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "寬林有限公司",
+            "url": SITE_URL,
+        })
+    if breadcrumbs:
+        schemas.append({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": idx + 1,
+                    "name": name,
+                    "item": f"{SITE_URL}{href}",
+                }
+                for idx, (name, href) in enumerate(breadcrumbs)
+            ],
+        })
+    if extra_schema:
+        schemas.extend(extra_schema)
+
+    schema_tags = "\n".join(
+        f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>'
+        for s in schemas
+    )
+
+    nav_links = "\n".join(
+        f'<a class="nav-link" href="{href}"{" aria-current=\"page\"" if href == path else ""}>{label}</a>'
+        for href, label in NAV_ITEMS
+    )
+    mobile_links = "\n".join(
+        f'<a href="{href}">{label}</a>' for href, label in NAV_ITEMS
+    )
+
+    bc_html = ""
+    if breadcrumbs:
+        items = "".join(
+            f'<li><a href="{href}">{name}</a></li>' if i < len(breadcrumbs) - 1 else f'<li aria-current="page">{name}</li>'
+            for i, (name, href) in enumerate(breadcrumbs)
+        )
+        bc_html = f'<nav class="breadcrumb" aria-label="麵包屑導覽"><div class="container"><ol>{items}</ol></div></nav>'
+
+    robots_meta = '<meta name="robots" content="noindex, nofollow">' if noindex else '<meta name="robots" content="index, follow">'
+
+    html = f"""<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  {robots_meta}
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="寬林有限公司">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{SITE_URL}/assets/img/kuanlin-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  {ga4_snippet()}
+  {schema_tags}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="寬林有限公司首頁">
+        <img src="/assets/img/kuanlin-logo.png" alt="寬林有限公司 Logo" width="48" height="37">
+        <span class="brand-text">
+          <span class="brand-name">寬林有限公司</span>
+          <span class="brand-sub">企業總部・商辦機電與弱電系統整合</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="主導覽">
+        {nav_links}
+        <a class="nav-cta" href="/contact/" data-cta="header_contact">聯絡諮詢</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>選單</button>
+    </div>
+    <nav id="mobile-menu" class="nav-mobile" aria-label="行動版導覽" data-nav-mobile>
+      {mobile_links}
+      <a href="/contact/" data-cta="mobile_contact">聯絡諮詢</a>
+    </nav>
+  </header>
+
+  {bc_html}
+
+  <main>
+    {body_html}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">寬林有限公司 KUANLIN</p>
+          <p style="margin:0;font-size:14px;color:var(--ink-inverse-muted);max-width:34ch;">
+            專注於企業總部與商辦空間，以單一窗口整合機電、弱電與專業協力團隊，提供從需求盤點、介面協調到測試驗收的完整交付。
+          </p>
+        </div>
+        <div>
+          <p class="footer-title">六大核心服務</p>
+          <ul class="footer-links">
+            <li><a href="/services/electrical/">電氣工程</a></li>
+            <li><a href="/services/network-cabling/">結構化佈線</a></li>
+            <li><a href="/services/it-room/">企業資訊機房</a></li>
+            <li><a href="/services/security/">監視與門禁系統</a></li>
+            <li><a href="/services/audiovisual/">視聽系統工程</a></li>
+            <li><a href="/services/bms-monitoring/">中央監控整合</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">網站導覽</p>
+          <ul class="footer-links">
+            <li><a href="/capabilities/">MEP＋ELV 整合能力</a></li>
+            <li><a href="/solutions/">適用場域與解決方案</a></li>
+            <li><a href="/projects/">工程實績</a></li>
+            <li><a href="/about/">關於寬林</a></li>
+            <li><a href="/faq/">常見問題</a></li>
+            <li><a href="/privacy/">隱私政策</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">聯絡資訊</p>
+          <ul class="footer-links">
+            <li>電話：<a href="tel:+886228856669" class="num" data-contact-method="phone">02-2885-6669</a></li>
+            <li>傳真：<span class="num">02-2885-5567</span></li>
+            <li>信箱：<a href="mailto:jack@kuanlin.tw" data-contact-method="email">jack@kuanlin.tw</a></li>
+            <li>地址：台北市士林區通河街 171 號 1 樓</li>
+            <li>統編：<span class="num">23631768</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {date.today().year} 寬林有限公司 版權所有</span>
+        <span>MEP &amp; ELV Systems Integration</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+    if path == "/":
+        out_path = os.path.join(BASE_DIR, "index.html")
+    elif path == "/404.html":
+        out_path = os.path.join(BASE_DIR, "404.html")
+    else:
+        rel = path.strip("/")
+        out_dir = os.path.join(BASE_DIR, rel)
+        os.makedirs(out_dir, exist_ok=True)
+        out_path = os.path.join(out_dir, "index.html")
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(html)
+
+
+def build_all() -> list[str]:
+    indexable_urls: list[str] = []
+
+    # 01. 首頁
+    render_page(
+        path="/",
+        title="寬林有限公司｜企業總部與商辦機電・弱電系統整合",
+        description="寬林聚焦企業總部及商辦空間的機電（MEP）與弱電（ELV）系統整合，以單一窗口協調電力、佈線、機房、門禁、視聽、中控與空調介面，提供完整專案交付。",
+        body_html="""
+        <section class="hero">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <h1>企業總部・商辦空間<br>機電與弱電，一個窗口整合完成</h1>
+              <p class="hero-lead">從電力、照明與給排水介面，到結構化佈線、資訊機房、監視門禁、視聽與中央監控，寬林統整跨系統介面、施工管理與測試交付。</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="/contact/" data-cta="hero_consult">討論商空專案</a>
+                <a class="btn btn-secondary" href="/services/" data-cta="hero_services">檢視六大核心服務</a>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="spec-frame">
+                <p class="spec-frame-title">專案整合範圍概要</p>
+                <ul class="spec-list">
+                  <li><span>核心場域</span><strong>企業總部、商辦空間、廠辦、資訊機房</strong></li>
+                  <li><span>整合架構</span><strong>MEP 機電 ＋ ELV 弱電單一窗口</strong></li>
+                  <li><span>六大服務</span><strong>電氣、佈線、機房、門禁、視聽、中控</strong></li>
+                  <li><span>專業協作</span><strong>空調與給排水夥伴介面統籌</strong></li>
+                  <li><span>交付標準</span><strong>分階段測試、竣工圖與文件交接</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-subtle">
+          <div class="container section-frame">
+            <div class="section-header">
+              <div>
+                <h2>六大核心工程服務</h2>
+                <p>以系統整合思維，將原本分散於多間廠商的工程介面收斂為一致標準。</p>
+              </div>
+              <a class="btn btn-secondary" href="/services/" data-cta="home_all_services">查看服務總覽</a>
+            </div>
+            <div class="matrix matrix-3">
+              <a class="cell" href="/services/electrical/">
+                <h3>電氣工程</h3>
+                <p>配電系統、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。</p>
+                <span class="cell-link">了解電氣工程</span>
+              </a>
+              <a class="cell" href="/services/network-cabling/">
+                <h3>結構化佈線</h3>
+                <p>企業網路、語音、光纖骨幹與資訊點位規劃、理線施工、測試與標示。</p>
+                <span class="cell-link">了解結構化佈線</span>
+              </a>
+              <a class="cell" href="/services/it-room/">
+                <h3>企業資訊機房</h3>
+                <p>機櫃配置、供電與接地、UPS 不斷電系統、線路整理與空調環控介面。</p>
+                <span class="cell-link">了解資訊機房</span>
+              </a>
+              <a class="cell" href="/services/security/">
+                <h3>監視與門禁系統</h3>
+                <p>影像監控、門禁讀卡管制、對講系統與企業出入口安全介面整合。</p>
+                <span class="cell-link">了解監視門禁</span>
+              </a>
+              <a class="cell" href="/services/audiovisual/">
+                <h3>視聽系統工程</h3>
+                <p>會議室大型顯示、投影與電視安裝、擴聲收音、視訊會議與環控整合。</p>
+                <span class="cell-link">了解視聽系統</span>
+              </a>
+              <a class="cell" href="/services/bms-monitoring/">
+                <h3>中央監控整合</h3>
+                <p>電力、設備、環境與空調監控平台整合，集中告警管理與運轉可視化。</p>
+                <span class="cell-link">了解中央監控</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container section-frame">
+            <div class="section-header">
+              <div>
+                <h2>代表工程實績</h2>
+                <p>跨足半導體、科技總部、能源企業與大型連鎖商空，以可驗收、可維運的標準交付。</p>
+              </div>
+              <a class="btn btn-secondary" href="/projects/" data-cta="home_all_projects">檢視工程實績</a>
+            </div>
+            <div class="matrix matrix-2">
+              <a class="cell" href="/projects/andes-hq/">
+                <div class="photo-slot">
+                  <strong>晶心科技新竹總部（實景照片整備中）</strong>
+                  <span>對應素材：Google Drive / 辦公室 / 晶心科技（52 張）</span>
+                </div>
+                <h3>晶心科技新竹總部</h3>
+                <table class="meta-table">
+                  <tr><th>場域規模</th><td class="num">企業總部｜約 1,600 坪（7F–11F）</td></tr>
+                  <tr><th>整合範圍</th><td>電氣工程、弱電系統、視聽系統、中央監控</td></tr>
+                </table>
+                <span class="cell-link">檢視案例說明</span>
+              </a>
+              <a class="cell" href="/projects/shinhsin-hq/">
+                <div class="photo-slot">
+                  <strong>欣欣天然氣中和總部（實景照片整備中）</strong>
+                  <span>對應素材：Google Drive / 辦公室 / 欣欣瓦斯（26 張）</span>
+                </div>
+                <h3>欣欣天然氣中和總部</h3>
+                <table class="meta-table">
+                  <tr><th>場域規模</th><td class="num">企業總部｜約 1,500 坪（4F / 8F / 9F）</td></tr>
+                  <tr><th>整合範圍</th><td>電氣工程、弱電系統、給排水監控、視聽整合</td></tr>
+                </table>
+                <span class="cell-link">檢視案例說明</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-navy">
+          <div class="container section-frame">
+            <div class="section-header">
+              <div>
+                <h2>標準化專案執行流程</h2>
+                <p>系統可以很多，窗口只要一個。透過四個明確階段降低跨工種重工風險。</p>
+              </div>
+            </div>
+            <div class="matrix matrix-4">
+              <div class="cell">
+                <span class="step-num">01</span>
+                <h3>需求盤點</h3>
+                <p>釐清空間用途、營運限制、工期條件與各系統介面範圍。</p>
+              </div>
+              <div class="cell">
+                <span class="step-num">02</span>
+                <h3>介面整合</h3>
+                <p>統整機電、弱電、空調與裝修圖面，界定工種分工與責任。</p>
+              </div>
+              <div class="cell">
+                <span class="step-num">03</span>
+                <h3>施工管理</h3>
+                <p>落實現場進度、管線與機櫃工藝品質，協調協力團隊同步施作。</p>
+              </div>
+              <div class="cell">
+                <span class="step-num">04</span>
+                <h3>測試交付</h3>
+                <p>完成點位與系統測試、線路標示、竣工圖與維運文件交接。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container section-frame">
+            <div class="section-header">
+              <div>
+                <h2>您的專案，可以先從需求討論開始</h2>
+                <p>無論是企業總部新建置、商辦改造或資訊機房規劃，歡迎提供基本資訊與我們討論工程範圍。</p>
+              </div>
+              <a class="btn btn-primary" href="/contact/" data-cta="home_bottom_consult">填寫專案需求</a>
+            </div>
+          </div>
+        </section>
+        """,
+    )
+    indexable_urls.append("/")
+
+    # 02. 關於寬林
+    render_page(
+        path="/about/",
+        title="關於寬林｜商辦機電與弱電系統整合",
+        description="認識寬林有限公司的企業工程定位、跨系統介面協調方式與專案交付原則。",
+        breadcrumbs=[("首頁", "/"), ("關於寬林", "/about/")],
+        body_html="""
+        <section class="page-head">
+          <div class="container page-head-inner">
+            <h1>以整合思維，面對企業工程需求</h1>
+            <p>寬林專注於企業總部與商辦空間，透過需求溝通、專業分工與跨系統介面管理，協助業主、設計公司與總包商有序推進每一項工程。</p>
+          </div>
+        </section>
+        <section class="section section-subtle">
+          <div class="container section-frame">
+            <div class="section-header"><div><h2>我們的核心價值</h2></div></div>
+            <div class="matrix matrix-3">
+              <div class="cell">
+                <h3>整合專業團隊</h3>
+                <p>自有核心技術團隊搭配長期合作的機電、空調與弱電專業協力夥伴，針對不同規模專案彈性調度。</p>
+              </div>
+              <div class="cell">
+                <h3>管理工程介面</h3>
+                <p>在進場前明確界定電力、弱電、空調與裝修之間的圖面與責任界面，避免現場衝突與重工。</p>
+              </div>
+              <div class="cell">
+                <h3>確保完整交付</h3>
+                <p>依約完成線路標示、系統測試與竣工資料整理，讓空間交付後能長期穩定維運。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container section-frame">
+            <div class="section-header">
+              <div>
+                <h2>公司基本資訊</h2>
+                <p>歡迎預約場勘或寄送圖面討論專案範圍。</p>
+              </div>
+              <a class="btn btn-primary" href="/contact/" data-cta="about_consult">討論合作需求</a>
+            </div>
+            <table class="meta-table" style="max-width:640px;">
+              <tr><th>公司名稱</th><td>寬林有限公司（KUANLIN）</td></tr>
+              <tr><th>統一編號</th><td class="num">23631768</td></tr>
+              <tr><th>公司地址</th><td>台北市士林區通河街 171 號 1 樓</td></tr>
+              <tr><th>聯絡電話</th><td class="num"><a href="tel:+886228856669">02-2885-6669</a></td></tr>
+              <tr><th>電子信箱</th><td><a href="mailto:jack@kuanlin.tw">jack@kuanlin.tw</a></td></tr>
+            </table>
+          </div>
+        </section>
+        """,
+    )
+    indexable_urls.append("/about/")
+
+    # 03. 整合服務總覽
+    render_page(
+        path="/services/",
+        title="整合服務｜六大核心機電與弱電系統｜寬林有限公司",
+        description="完整了解寬林六大核心服務：電氣工程、結構化佈線、企業資訊機房、監視門禁、視聽系統與中央監控整合。",
+        breadcrumbs=[("首頁", "/"), ("整合服務", "/services/")],
+        body_html="""
+        <section class="page-head">
+          <div class="container page-head-inner">
+            <h1>從基礎機電到智慧系統，整合每一個工程介面</h1>
+            <p>專注於企業總部、商辦與廠辦空間的機電（MEP）與弱電（ELV）系統整合，提供規劃、施工協調到測試交付的一站式服務。</p>
+          </div>
+        </section>
+        <section class="section section-subtle">
+          <div class="container section-frame">
+            <div class="matrix matrix-3">
+              <a class="cell" href="/services/electrical/"><h3>電氣工程</h3><p>高低壓配電、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。</p><span class="cell-link">查看服務內容</span></a>
+              <a class="cell" href="/services/network-cabling/"><h3>結構化佈線</h3><p>企業級網路、語音、光纖骨幹、資訊點位建置、Fluke 測試與完整標示。</p><span class="cell-link">查看服務內容</span></a>
+              <a class="cell" href="/services/it-room/"><h3>企業資訊機房</h3><p>機櫃規劃、配電與接地、UPS 不斷電、線路整理與空調環控配套整合。</p><span class="cell-link">查看服務內容</span></a>
+              <a class="cell" href="/services/security/"><h3>監視與門禁系統</h3><p>影像監控、門禁讀卡管制、對講系統與企業安全出入管理整合。</p><span class="cell-link">查看服務內容</span></a>
+              <a class="cell" href="/services/audiovisual/"><h3>視聽系統工程</h3><p>會議室影音顯示、投影與大型電視安裝、擴聲收音、視訊會議與控制系統。</p><span class="cell-link">查看服務內容</span></a>
+              <a class="cell" href="/services/bms-monitoring/"><h3>中央監控整合</h3><p>電力、設備、環境、空調與建築設備之集中監控平台與告警介面整合。</p><span class="cell-link">查看服務內容</span></a>
+            </div>
+          </div>
+        </section>
+        """,
+    )
+    indexable_urls.append("/services/")
+
+    # 04–09. 六大核心服務子頁
+    services = [
+        (
+            "/services/electrical/",
+            "電氣工程",
+            "商辦電氣與機電工程｜電力配電與照明介面｜寬林",
+            "企業總部及商辦電氣工程需求釐清、配電系統、照明控制、插座迴路與跨系統介面協調。",
+            "電氣工程，支撐企業空間穩定運作",
+            "依據空間用途與設備負載，規劃配電盤體、動力用電、照明與插座迴路，並與裝修及空調團隊對齊施工介面。",
+            [
+                ("配電與動力系統", "主幹管線、分電盤配置、動力用電迴路與負載平衡規劃。"),
+                ("照明與插座迴路", "辦公區、會議室與公共空間照明迴路、控制介面與工作站供電。"),
+                ("跨工種介面協調", "整合空調用電、給排水動力與弱電設備供電需求，減少現場漏項。"),
+            ],
+        ),
+        (
+            "/services/network-cabling/",
+            "結構化佈線",
+            "結構化佈線｜商辦網路與光纖基礎設施｜寬林",
+            "企業商辦網路佈線、光纖骨幹、資訊點位、機櫃理線與測試標示服務。",
+            "讓資訊基礎設施，跟上企業擴張節奏",
+            "建立整齊、可擴充且易於維運的企業級網路與光纖骨幹，落實每條線路的測試紀錄與清楚標示。",
+            [
+                ("骨幹與水平佈線", "跨樓層光纖骨幹、Cat.6 / Cat.6A 水平佈線與工作站資訊點位。"),
+                ("橋架與機櫃理線", "天花板線槽路徑規劃、機櫃跳線整線與編號標籤管理。"),
+                ("儀器測試與交付", "逐點驗證傳輸品質，交付完整測試報告與點位竣工圖。"),
+            ],
+        ),
+        (
+            "/services/it-room/",
+            "企業資訊機房",
+            "企業資訊機房建置｜機櫃、供電與環控整合｜寬林",
+            "企業資訊機房建置，整合機櫃配置、雙迴路供電、接地、UPS、網路佈線與空調環控介面。",
+            "企業資訊機房，整合設備與環境介面",
+            "針對企業核心伺服器與網路設備，統籌電力、不斷電系統、機櫃動線、高架地板與空調環控介面。",
+            [
+                ("機櫃與空間配置", "伺服器機櫃、網路機櫃排列、冷熱通道動線與進出線路徑規劃。"),
+                ("電力與不斷電配套", "專屬配電盤、UPS 不斷電系統、接地工程與負載配置。"),
+                ("環控與安全介面", "溫濕度感測、漏水偵測、門禁管制與空調夥伴介面整合。"),
+            ],
+        ),
+        (
+            "/services/security/",
+            "監視與門禁系統",
+            "監視與門禁系統｜企業空間安全介面整合｜寬林",
+            "企業商辦影像監控、門禁讀卡管制、對講與出入口安全系統規劃與施工。",
+            "以場域動線為核心，規劃出入口與監控",
+            "依據企業辦公分區與訪客動線，整合門禁讀卡機、影像監控與對講設備，兼顧管理效率與空間美觀。",
+            [
+                ("門禁管制系統", "大廳、辦公區、機房等分級權限控管、讀卡機與電鎖整合。"),
+                ("影像監控系統", "出入口、走道與關鍵區域攝影機佈建、錄影主機與監看介面。"),
+                ("消防與弱電連動", "依空間規範協調門禁與消防緊急釋放介面，確保安全合規。"),
+            ],
+        ),
+        (
+            "/services/audiovisual/",
+            "視聽系統工程",
+            "視聽系統工程｜企業會議室影音與視訊整合｜寬林",
+            "企業會議室、簡報室與培訓空間之投影、大型顯示器、擴聲收音與視訊會議系統整合。",
+            "打造清晰穩定的企業會議與協作環境",
+            "整合大型商用顯示器、投影設備、會議擴聲與收音、訊號切換與環控介面，讓跨國視訊與簡報順暢運作。",
+            [
+                ("顯示與投影建置", "會議室大型電視壁掛、商用顯示器與投影系統精密安裝。"),
+                ("擴聲、收音與視訊", "空間聲學配置、陣列麥克風、喇叭與主流視訊會議平台整合。"),
+                ("訊號傳輸與控制", "桌面線盒、矩陣切換與簡易操作介面，隱藏雜亂線材。"),
+            ],
+        ),
+        (
+            "/services/bms-monitoring/",
+            "中央監控整合",
+            "中央監控整合｜電力、設備與環境監控平台｜寬林",
+            "整合商辦電力、空調、給排水與機房環境監控平台，集中掌握設備狀態與異常告警。",
+            "集中掌握建築設備狀態，提升維運可靠度",
+            "將分散的電力盤、空調、給排水與機房環控訊號匯整至統一監控介面，協助企業即時掌握運轉與告警資訊。",
+            [
+                ("電力與設備監控", "電盤用電狀態、關鍵動力設備與機房供電訊號集中監測。"),
+                ("環境與空調介面", "溫濕度、空氣品質與空調運轉狀態整合至管理畫面。"),
+                ("告警與維運紀錄", "異常即時通知與歷史趨勢紀錄，降低突發停機風險。"),
+            ],
+        ),
+    ]
+
+    for s_path, s_name, s_title, s_desc, s_h1, s_lead, s_items in services:
+        cells = "".join(f'<div class="cell"><h3>{k}</h3><p>{v}</p></div>' for k, v in s_items)
+        render_page(
+            path=s_path,
+            title=s_title,
+            description=s_desc,
+            breadcrumbs=[("首頁", "/"), ("整合服務", "/services/"), (s_name, s_path)],
+            extra_schema=[{
+                "@context": "https://schema.org",
+                "@type": "Service",
+                "serviceType": s_name,
+                "provider": {"@type": "Organization", "name": "寬林有限公司", "url": SITE_URL},
+            }],
+            body_html=f"""
+            <section class="page-head">
+              <div class="container page-head-inner">
+                <h1>{s_h1}</h1>
+                <p>{s_lead}</p>
+              </div>
+            </section>
+            <section class="section section-subtle">
+              <div class="container section-frame">
+                <div class="section-header"><div><h2>核心施作與整合項目</h2></div></div>
+                <div class="matrix matrix-3">{cells}</div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="container section-frame">
+                <div class="section-header">
+                  <div>
+                    <h2>討論您的{s_name}需求</h2>
+                    <p>提供場域類型與預計時程，由寬林窗口協助盤點系統介面與報價範圍。</p>
+                  </div>
+                  <a class="btn btn-primary" href="/contact/" data-cta="service_{s_name}">提出工程需求</a>
+                </div>
+              </div>
+            </section>
+            """,
+        )
+        indexable_urls.append(s_path)
+
+    # 10. MEP+ELV 整合能力（含空調工程夥伴協作）
+    render_page(
+        path="/capabilities/",
+        title="MEP＋ELV 整合能力與空調工程協作｜寬林有限公司",
+        description="寬林以單一窗口整合機電工程、弱電系統與空調、給排水專業夥伴協作，明確界定工程責任與交付標準。",
+        breadcrumbs=[("首頁", "/"), ("整合能力", "/capabilities/")],
+        body_html="""
+        <section class="page-head">
+          <div class="container page-head-inner">
+            <h1>系統可以很多，窗口只要一個</h1>
+            <p>商辦專案最耗時的是跨工種溝通。寬林統整機電（MEP）與弱電（ELV）核心工程，並透過專業協力夥伴整合空調與給排水介面，讓設計與施工一致。</p>
+          </div>
+        </section>
+        <section class="section section-subtle">
+          <div class="container section-frame">
+            <div class="section-header"><div><h2>機電整合承包與協作範圍</h2></div></div>
+            <div class="matrix matrix-2">
+              <div class="cell">
+                <h3>寬林核心自建與統籌</h3>
+                <p>電氣配電、照明控制、結構化佈線、企業資訊機房、監視門禁、視聽系統、中央監控與跨系統圖面介面管理。</p>
+              </div>
+              <div class="cell">
+                <h3>專業夥伴協作（空調與給排水）</h3>
+                <p>空調工程與給排水工程由長期合作之專業夥伴依約執行，寬林負責前置介面協調、進場排程整合與一致的交付品質控管。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        """,
+    )
+    indexable_urls.append("/capabilities/")
+
+    # 11. 適用場域與解決方案
+    render_page(
+        path="/solutions/",
+        title="適用場域與解決方案｜企業總部、商辦與廠辦｜寬林有限公司",
+        description="針對企業總部新建置、商辦空間改造、廠辦空間與連鎖商業空間，提供量身規劃的機電與弱電系統整合方案。",
+        breadcrumbs=[("首頁", "/"), ("適用場域", "/solutions/")],
+        body_html="""
+        <section class="page-head">
+          <div class="container page-head-inner">
+            <h1>從空間使用需求出發，規劃專屬整合方案</h1>
+            <p>不同企業場域對電力負載、網路架構、工期限制與安全等級各有要求，寬林依實際營運情境量身整合。</p>
+          </div>
+        </section>
+        <section class="section section-subtle">
+          <div class="container section-frame">
+            <div class="matrix matrix-2">
+              <div class="cell">
+                <h3>企業總部與商辦空間</h3>
+                <p>多樓層跨層骨幹、開放辦公區電力與網路、主管會議室視聽整合、分區門禁與整體機電協調。</p>
+                <a class="cell-link" href="/projects/">檢視企業總部實績</a>
+              </div>
+              <div class="cell">
+                <h3>企業資訊機房</h3>
+                <p>高可靠度機櫃配置、雙迴路供電、UPS 不斷電、接地與環控告警系統建置。</p>
+                <a class="cell-link" href="/services/it-room/">檢視機房建置服務</a>
+              </div>
+              <div class="cell">
+                <h3>廠辦與研發空間</h3>
+                <p>動力用電、機電監控、高密度結構化佈線與跨樓層分包進度統籌管理。</p>
+                <a class="cell-link" href="/contact/">討論廠辦專案</a>
+              </div>
+              <div class="cell">
+                <h3>大型連鎖商業空間</h3>
+                <p>標準化快速進場、照明與配電、POS 網路、監視系統與多點位一致品質交付。</p>
+                <a class="cell-link" href="/contact/">討論商空專案</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        """,
+    )
+    indexable_urls.append("/solutions/")
+
+    # 12. 工程實績總覽
+    projects_data = [
+        ("andes-hq", "晶心科技新竹總部", "hq,office", "企業總部", "約 1,600 坪・7F–11F", "電氣工程、弱電系統、視聽系統、中央監控", "辦公室 / 晶心科技（52 張）"),
+        ("shinhsin-hq", "欣欣天然氣中和總部", "hq,office", "企業總部", "約 1,500 坪・4F / 8F / 9F", "電氣工程、弱電系統、給排水監控、視聽整合", "辦公室 / 欣欣瓦斯（26 張）"),
+        ("tdk-hq", "東電化（TDK）總部", "hq,office", "企業總部", "12F–13F", "機電與弱電系統整合建置", "辦公室 / TDK（24 張）"),
+        ("jarlly-hq", "兆利科技五股總部", "hq,office,av", "企業總部", "總部空間", "電氣、弱電、視聽與會議系統整合", "辦公室 / 兆利1F（153 張）"),
+        ("quanta-storage", "廣明光電林口總部", "hq,it-room", "企業總部／資訊機房", "N+1 機房・最大負載 75kW", "資訊機房建置、電氣工程、弱電系統", "辦公室 / 廣明（15 張）"),
+        ("nitori-retail", "大型連鎖商業空間整合（宜得利／壽司郎）", "retail", "商業空間", "多據點門市", "商空配電、弱電網路、監視門禁整合", "商業空間（219 張）"),
+    ]
+
+    project_cards = ""
+    for slug, name, cats, space, scale, scope, drive_ref in projects_data:
+        link_open = f'<a class="cell" href="/projects/{slug}/" data-category="{cats}">' if slug in ("andes-hq", "shinhsin-hq") else f'<div class="cell" data-category="{cats}">'
+        link_close = '<span class="cell-link">檢視案例詳情</span></a>' if slug in ("andes-hq", "shinhsin-hq") else '</div>'
+        project_cards += f"""
+        {link_open}
+          <div class="photo-slot">
+            <strong>{name}</strong>
+            <span>實景素材：{drive_ref}</span>
+          </div>
+          <h3>{name}</h3>
+          <table class="meta-table">
+            <tr><th>場域類型</th><td>{space}</td></tr>
+            <tr><th>規模條件</th><td class="num">{scale}</td></tr>
+            <tr><th>服務範圍</th><td>{scope}</td></tr>
+          </table>
+        {link_close}
+        """
+
+    render_page(
+        path="/projects/",
+        title="工程實績｜企業總部與商辦機電弱電案例｜寬林有限公司",
+        description="查看寬林有限公司於企業總部、商辦空間、資訊機房與連鎖商業空間的機電與弱電系統整合實績。",
+        breadcrumbs=[("首頁", "/"), ("工程實績", "/projects/")],
+        body_html=f"""
+        <section class="page-head">
+          <div class="container page-head-inner">
+            <h1>用工程成果，呈現系統整合能力</h1>
+            <p>我們不只展示完工照片，更呈現跨系統介面協調與可驗收、可維運的交付標準。（註：部分專案照片與名稱依客戶授權狀態陸續公開。）</p>
+          </div>
+        </section>
+        <section class="section section-subtle">
+          <div class="container section-frame">
+            <div class="filter-bar" role="group" aria-label="案例分類篩選">
+              <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部實績</button>
+              <button class="filter-btn" type="button" data-filter="hq" aria-pressed="false">企業總部</button>
+              <button class="filter-btn" type="button" data-filter="it-room" aria-pressed="false">資訊機房</button>
+              <button class="filter-btn" type="button" data-filter="av" aria-pressed="false">視聽空間</button>
+              <button class="filter-btn" type="button" data-filter="retail" aria-pressed="false">商業空間</button>
+            </div>
+            <div class="matrix matrix-2">
+              {project_cards}
+            </div>
+          </div>
+        </section>
+        """,
+    )
+    indexable_urls.append("/projects/")
+
+    # 13. 指標案例內頁（晶心科技 & 欣欣天然氣）
+    case_details = [
+        (
+            "/projects/andes-hq/",
+            "晶心科技新竹總部",
+            "晶心科技新竹總部整合工程｜工程實績｜寬林有限公司",
+            "晶心科技新竹總部約 1,600 坪（7F–11F）機電、弱電、視聽與中央監控系統整合案例說明。",
+            "約 1,600 坪（7F–11F）",
+            "電氣工程、弱電系統、視聽系統、中央監控",
+            "跨 5 個樓層的大型科技企業總部建置，需在緊湊工期內同步整合辦公電力、資訊網路骨幹、多間會議室視聽與中央監控介面。",
+            "寬林以單一窗口統籌各樓層機弱電施工介面，內部核心團隊專注於跨樓層幹線與系統整合，並分區協調協力團隊同步推進，確保如期測試與驗收交付。",
+        ),
+        (
+            "/projects/shinhsin-hq/",
+            "欣欣天然氣中和總部",
+            "欣欣天然氣中和總部整合工程｜工程實績｜寬林有限公司",
+            "欣欣天然氣中和總部約 1,500 坪（4F/8F/9F）機電、弱電、給排水監控與視聽整合案例說明。",
+            "約 1,500 坪（4F / 8F / 9F）",
+            "電氣工程、弱電系統、給排水監控、視聽整合",
+            "多樓層企業總部空間改造與機弱電整合，需兼顧既有建築設備介面與新設辦公、會議空間的穩定運作需求。",
+            "前期完成各樓層平面圖與系統介面核對，明確界定電力、弱電、給排水監控與視聽分工，依階段完成點位測試與竣工文件交付。",
+        ),
+    ]
+    for c_path, c_name, c_title, c_desc, c_scale, c_scope, c_bg, c_sol in case_details:
+        render_page(
+            path=c_path,
+            title=c_title,
+            description=c_desc,
+            breadcrumbs=[("首頁", "/"), ("工程實績", "/projects/"), (c_name, c_path)],
+            body_html=f"""
+            <section class="page-head">
+              <div class="container page-head-inner">
+                <h1>{c_name}</h1>
+                <p>{c_desc}</p>
+              </div>
+            </section>
+            <section class="section section-subtle">
+              <div class="container section-frame">
+                <div class="matrix matrix-2">
+                  <div class="cell">
+                    <h3>專案基本規格</h3>
+                    <table class="meta-table">
+                      <tr><th>專案名稱</th><td>{c_name}</td></tr>
+                      <tr><th>空間規模</th><td class="num">{c_scale}</td></tr>
+                      <tr><th>整合範圍</th><td>{c_scope}</td></tr>
+                    </table>
+                  </div>
+                  <div class="cell">
+                    <h3>專案背景與介面挑戰</h3>
+                    <p>{c_bg}</p>
+                    <h3 style="margin-top:16px;">整合方式與交付成果</h3>
+                    <p>{c_sol}</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="container section-frame">
+                <div class="section-header">
+                  <div>
+                    <h2>有類似的企業總部或商辦專案？</h2>
+                    <p>歡迎與我們分享您的空間坪數與預計時程，討論整合規劃方向。</p>
+                  </div>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <a class="btn btn-primary" href="/contact/" data-cta="case_consult">討論類似專案</a>
+                    <a class="btn btn-secondary" href="/projects/">返回工程實績</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+            """,
+        )
+        indexable_urls.append(c_path)
+
+    # 14. 常見問題 FAQ
+    faqs = [
+        ("寬林主要承接哪些類型的工程專案？", "我們專注於企業總部、商辦空間、廠辦空間、企業資訊機房與連鎖商業空間的機電（MEP）與弱電（ELV）系統整合；目前不以一般住宅裝修或零星居家維修為主。"),
+        ("找寬林整合機電與弱電，跟分開發包有什麼差別？", "分開發包時，業主或設計公司必須同時對接水電、網路、門禁、視聽與空調等多組廠商，容易產生圖面落差與責任灰色地帶。由寬林擔任單一窗口，可在進場前統一釐清介面、同步排程，大幅降低重工與工期延誤風險。"),
+        ("寬林是否也有承作空調與給排水工程？", "空調與給排水工程由寬林長期合作的專業協力夥伴依約執行，並由寬林統籌前置介面協調、現場進度對接與整體交付品質。"),
+        ("專案諮詢與報價需要準備哪些資料？", "若已有空間平面圖、預計坪數、使用人數、大致系統需求（如機房、會議室數量）與預計進場／完工時間，將有助於我們快速釐清範圍；若仍在初期評估階段，也可先透過表單預約需求討論。"),
+        ("完工後會提供哪些測試與文件交付？", "依專案約定完成各系統點位測試、線路編號標示、設備操作說明與竣工圖面整理，方便企業內部資訊或總務人員後續維運。"),
+    ]
+    faq_html = "".join(
+        f'<details class="faq-item"><summary>{q}</summary><div class="faq-body">{a}</div></details>'
+        for q, a in faqs
+    )
+    faq_schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in faqs
+        ],
+    }
+    render_page(
+        path="/faq/",
+        title="常見問題｜商辦機電與弱電工程合作諮詢｜寬林有限公司",
+        description="了解商辦機電與弱電系統整合的承接範圍、單一窗口分工、空調協作、報價準備資料與完工交付流程。",
+        breadcrumbs=[("首頁", "/"), ("常見問題", "/faq/")],
+        extra_schema=[faq_schema],
+        body_html=f"""
+        <section class="page-head">
+          <div class="container page-head-inner">
+            <h1>工程合作前，先釐清關鍵問題</h1>
+            <p>整理企業業主、行政總務、IT 主管與設計公司在專案啟動前最常詢問的合作細節。</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container section-frame">
+            <div class="faq-list">{faq_html}</div>
+            <div style="margin-top:40px;">
+              <a class="btn btn-primary" href="/contact/" data-cta="faq_consult">提出其他專案問題</a>
+            </div>
+          </div>
+        </section>
+        """,
+    )
+    indexable_urls.append("/faq/")
+
+    # 15. 聯絡諮詢
+    render_page(
+        path="/contact/",
+        title="聯絡寬林｜企業機電與弱電工程專案諮詢",
+        description="提出企業總部、商辦空間或企業資訊機房的機電與弱電工程需求，與寬林有限公司討論專案範圍與合作方向。",
+        breadcrumbs=[("首頁", "/"), ("聯絡諮詢", "/contact/")],
+        body_html="""
+        <section class="page-head">
+          <div class="container page-head-inner">
+            <h1>從一場需求討論，開始工程合作</h1>
+            <p>填寫基本空間資訊與預計需求，由寬林專案窗口協助釐清系統介面與後續報價方向。</p>
+          </div>
+        </section>
+        <section class="section section-subtle">
+          <div class="container section-frame">
+            <div class="matrix matrix-2">
+              <div class="cell">
+                <h3>專案需求諮詢表單</h3>
+                <form class="form-grid" data-contact-form novalidate>
+                  <div class="field">
+                    <label for="company">公司名稱<span class="req">*</span></label>
+                    <input id="company" name="company" type="text" required autocomplete="organization">
+                  </div>
+                  <div class="field">
+                    <label for="contact">聯絡人姓名<span class="req">*</span></label>
+                    <input id="contact" name="contact" type="text" required autocomplete="name">
+                  </div>
+                  <div class="field">
+                    <label for="email">電子信箱<span class="req">*</span></label>
+                    <input id="email" name="email" type="email" required autocomplete="email">
+                  </div>
+                  <div class="field">
+                    <label for="phone">聯絡電話（選填）</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel">
+                  </div>
+                  <div class="field">
+                    <label for="space_type">場域類型<span class="req">*</span></label>
+                    <select id="space_type" name="space_type" required>
+                      <option value="">請選擇場域類型</option>
+                      <option value="企業總部">企業總部</option>
+                      <option value="商辦空間">商辦空間</option>
+                      <option value="廠辦空間">廠辦空間</option>
+                      <option value="企業資訊機房">企業資訊機房</option>
+                      <option value="連鎖商業空間">連鎖商業空間</option>
+                      <option value="其他企業空間">其他企業空間</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="timeline">預計時程／坪數（選填）</label>
+                    <input id="timeline" name="timeline" type="text" placeholder="例如：約 300 坪，預計 Q2 進場">
+                  </div>
+                  <div class="field field-full">
+                    <label>預計整合項目（可複選）</label>
+                    <div class="check-group">
+                      <label class="check-label"><input type="checkbox" name="systems" value="電氣工程"> 電氣工程</label>
+                      <label class="check-label"><input type="checkbox" name="systems" value="結構化佈線"> 結構化佈線</label>
+                      <label class="check-label"><input type="checkbox" name="systems" value="資訊機房"> 資訊機房</label>
+                      <label class="check-label"><input type="checkbox" name="systems" value="監視門禁"> 監視門禁</label>
+                      <label class="check-label"><input type="checkbox" name="systems" value="視聽系統"> 視聽系統</label>
+                      <label class="check-label"><input type="checkbox" name="systems" value="中央監控"> 中央監控</label>
+                      <label class="check-label"><input type="checkbox" name="systems" value="空調協作"> 空調協作</label>
+                    </div>
+                  </div>
+                  <div class="field field-full">
+                    <label for="message">專案需求簡述<span class="req">*</span></label>
+                    <textarea id="message" name="message" rows="4" required placeholder="請簡述空間現況、預計整合的系統或需要討論的重點（初期請勿於此貼上機密圖說連結）。"></textarea>
+                  </div>
+                  <div class="field field-full">
+                    <label class="check-label">
+                      <input type="checkbox" name="consent" required>
+                      我已閱讀並同意寬林有限公司依<a href="/privacy/" style="text-decoration:underline;">隱私政策</a>，於專案諮詢聯繫目的內使用本人填寫之聯絡資料。
+                    </label>
+                  </div>
+                  <div class="field field-full">
+                    <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+                  </div>
+                  <div class="field field-full">
+                    <button class="btn btn-primary" type="submit">送出專案需求</button>
+                  </div>
+                </form>
+              </div>
+              <div class="cell">
+                <h3>直接聯繫寬林</h3>
+                <p>若您有緊急工程時程或需直接預約場勘，歡迎於上班時間來電或透過 LINE 聯繫。</p>
+                <table class="meta-table" style="margin-top:16px;">
+                  <tr><th>專案窗口</th><td>陳冠璋（專案經理）</td></tr>
+                  <tr><th>公司電話</th><td class="num"><a href="tel:+886228856669" data-contact-method="phone">02-2885-6669</a></td></tr>
+                  <tr><th>聯絡手機</th><td class="num"><a href="tel:+886928055351" data-contact-method="mobile">0928-055-351</a></td></tr>
+                  <tr><th>傳真號碼</th><td class="num">02-2885-5567</td></tr>
+                  <tr><th>電子信箱</th><td><a href="mailto:jack@kuanlin.tw" data-contact-method="email">jack@kuanlin.tw</a></td></tr>
+                  <tr><th>LINE ID</th><td><a href="https://line.me/ti/p/~jack832552" target="_blank" rel="noopener" data-contact-method="line">jack832552</a></td></tr>
+                  <tr><th>公司地址</th><td>台北市士林區通河街 171 號 1 樓</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        """,
+    )
+    indexable_urls.append("/contact/")
+
+    # 16. 隱私政策 & 404
+    render_page(
+        path="/privacy/",
+        title="隱私政策｜寬林有限公司",
+        description="寬林有限公司官網個人資料蒐集、處理及利用告知事項。",
+        breadcrumbs=[("首頁", "/"), ("隱私政策", "/privacy/")],
+        noindex=True,
+        body_html="""
+        <section class="page-head">
+          <div class="container page-head-inner">
+            <h1>隱私政策與個資告知</h1>
+            <p>寬林有限公司重視您的個人資料保護，以下說明本網站蒐集與使用聯絡資料之原則。</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container section-frame" style="max-width:76ch;">
+            <h2>一、蒐集目的與資料類別</h2>
+            <p>本網站僅於您主動填寫「聯絡諮詢」表單時，蒐集必要之公司名稱、聯絡人姓名、電子信箱、電話及專案需求說明，用於專案評估、報價聯繫與後續服務溝通。</p>
+            <h2>二、利用期間、對象與方式</h2>
+            <p>您的資料僅限寬林有限公司內部業務與專案窗口於上述目的存續期間內使用，不會出售或提供予無關之第三方。</p>
+            <h2>三、當事人權利</h2>
+            <p>您可隨時透過電子信箱 <a href="mailto:jack@kuanlin.tw" style="text-decoration:underline;">jack@kuanlin.tw</a> 或致電 02-2885-6669 請求查詢、更正或刪除您的聯絡資料。</p>
+          </div>
+        </section>
+        """,
+    )
+
+    render_page(
+        path="/404.html",
+        title="找不到頁面｜寬林有限公司",
+        description="您造訪的頁面不存在或已移動，請返回寬林有限公司首頁或檢視整合服務。",
+        noindex=True,
+        body_html="""
+        <section class="page-head">
+          <div class="container page-head-inner">
+            <h1>找不到您要查看的頁面</h1>
+            <p>此網址可能已更新或移除，您可以返回首頁或直接瀏覽我們的整合服務。</p>
+            <div class="hero-actions" style="margin-top:24px;">
+              <a class="btn btn-primary" href="/">返回首頁</a>
+              <a class="btn btn-secondary" href="/services/">檢視整合服務</a>
+            </div>
+          </div>
+        </section>
+        """,
+    )
+
+    return indexable_urls
+
+
+def write_seo_files(urls: list[str]) -> None:
+    today = date.today().isoformat()
+    url_nodes = "\n".join(
+        f"  <url><loc>{SITE_URL}{u}</loc><lastmod>{today}</lastmod></url>"
+        for u in urls
+    )
+    sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{url_nodes}
+</urlset>
+"""
+    with open(os.path.join(BASE_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(sitemap)
+
+    robots = f"""User-agent: *
+Allow: /
+
+Sitemap: {SITE_URL}/sitemap.xml
+"""
+    with open(os.path.join(BASE_DIR, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(robots)
+
+
+if __name__ == "__main__":
+    urls = build_all()
+    write_seo_files(urls)
+    print(f"Generated {len(urls)} indexable pages + privacy + 404 + sitemap.xml + robots.txt")
