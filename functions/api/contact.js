@@ -10,6 +10,13 @@ export async function onRequestPost(context) {
 
   try {
     const formData = await request.formData();
+
+    // Anti-spam Honeypot: bots filling the hidden website_url field get a silent 200 without burning LINE quota
+    const honeypot = String(formData.get("website_url") || "").trim();
+    if (honeypot) {
+      return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+    }
+
     const company = String(formData.get("company") || "").trim();
     const contact = String(formData.get("contact") || "").trim();
     const email = String(formData.get("email") || "").trim();

@@ -77,6 +77,10 @@
               <div class="service-item">
                 <h3>專案需求諮詢表單</h3>
                 <form class="form-grid" action="/api/contact" method="post" data-contact-form novalidate>
+                  <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+                    <label for="website_url">請勿填寫此欄</label>
+                    <input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off">
+                  </div>
                   <div class="field">
                     <label for="company">公司名稱<span class="req">*</span></label>
                     <input id="company" name="company" type="text" required autocomplete="organization">
