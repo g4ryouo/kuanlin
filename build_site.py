@@ -124,7 +124,9 @@ def render_page(
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="{SITE_URL}/assets/img/kuanlin-logo.png">
+  <meta property="og:image" content="{SITE_URL}/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -244,20 +246,55 @@ def build_all() -> list[str]:
               <p class="hero-lead">從電力、照明與給排水介面，到結構化佈線、資訊機房、監視門禁、視聽與中央監控，寬林統整跨系統介面、施工管理與測試交付。</p>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="/contact/" data-cta="hero_consult">討論商空專案</a>
-                <a class="btn btn-secondary" href="/services/" data-cta="hero_services">檢視六大核心服務</a>
+                <a class="btn btn-secondary" href="/projects/" data-cta="hero_projects">檢視工程實績</a>
+              </div>
+              <div class="kpi-strip">
+                <div class="kpi-item">
+                  <strong class="num">1,600+ 坪</strong>
+                  <span>大型企業總部整合實績</span>
+                </div>
+                <div class="kpi-item">
+                  <strong class="num">6 大核心</strong>
+                  <span>MEP 機電 ＋ ELV 弱電</span>
+                </div>
+                <div class="kpi-item">
+                  <strong class="num">1 個窗口</strong>
+                  <span>從圖面介面到測試交付</span>
+                </div>
               </div>
             </div>
             <div class="hero-visual">
-              <div class="spec-frame">
-                <p class="spec-frame-title">專案整合範圍概要</p>
-                <ul class="spec-list">
-                  <li><span>核心場域</span><strong>企業總部、商辦空間、廠辦、資訊機房</strong></li>
-                  <li><span>整合架構</span><strong>MEP 機電 ＋ ELV 弱電單一窗口</strong></li>
-                  <li><span>六大服務</span><strong>電氣、佈線、機房、門禁、視聽、中控</strong></li>
-                  <li><span>專業協作</span><strong>空調與給排水夥伴介面統籌</strong></li>
-                  <li><span>交付標準</span><strong>分階段測試、竣工圖與文件交接</strong></li>
-                </ul>
+              <div class="hero-photo-wrap">
+                <img class="hero-photo" src="/assets/img/projects/andes-hq.webp" alt="晶心科技新竹總部機電與弱電系統整合實景" width="1280" height="960">
               </div>
+              <div class="hero-caption">
+                <strong>晶心科技新竹總部（7F–11F）</strong>
+                <span>電氣・弱電・視聽・中央監控整合</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container section-frame" style="padding-block:40px;">
+            <div class="section-header" style="margin-bottom:20px;">
+              <div>
+                <h2 style="font-size:18px;font-weight:700;color:var(--ink-secondary);">服務與合作企業場域實績</h2>
+              </div>
+            </div>
+            <div class="client-grid">
+              <div class="client-item">晶心科技</div>
+              <div class="client-item">東電化 TDK</div>
+              <div class="client-item">欣欣天然氣</div>
+              <div class="client-item">精誠資訊</div>
+              <div class="client-item">震旦集團</div>
+              <div class="client-item">廣明光電</div>
+              <div class="client-item">兆利科技</div>
+              <div class="client-item">互動資通</div>
+              <div class="client-item">東南旅行社</div>
+              <div class="client-item">宜得利家居</div>
+              <div class="client-item">壽司郎</div>
+              <div class="client-item">國立臺北科技大學</div>
             </div>
           </div>
         </section>
@@ -551,8 +588,18 @@ def build_all() -> list[str]:
         ),
     ]
 
+    service_photos = {
+        "/services/electrical/": "/assets/img/projects/jarlly-hq.webp",
+        "/services/network-cabling/": "/assets/img/projects/shinhsin-hq.webp",
+        "/services/it-room/": "/assets/img/projects/quanta-storage.webp",
+        "/services/security/": "/assets/img/projects/andes-hq.webp",
+        "/services/audiovisual/": "/assets/img/projects/tdk-hq.webp",
+        "/services/bms-monitoring/": "/assets/img/projects/nitori-retail.webp",
+    }
+
     for s_path, s_name, s_title, s_desc, s_h1, s_lead, s_items in services:
         cells = "".join(f'<div class="cell"><h3>{k}</h3><p>{v}</p></div>' for k, v in s_items)
+        s_photo = service_photos[s_path]
         render_page(
             path=s_path,
             title=s_title,
@@ -566,9 +613,17 @@ def build_all() -> list[str]:
             }],
             body_html=f"""
             <section class="page-head">
-              <div class="container page-head-inner">
-                <h1>{s_h1}</h1>
-                <p>{s_lead}</p>
+              <div class="container service-hero-grid">
+                <div class="service-hero-copy">
+                  <h1>{s_h1}</h1>
+                  <p>{s_lead}</p>
+                  <div class="hero-actions">
+                    <a class="btn btn-primary" href="/contact/" data-cta="service_hero_{s_name}">討論{s_name}需求</a>
+                  </div>
+                </div>
+                <div class="service-hero-media">
+                  <img src="{s_photo}" alt="{s_name}實際工程案例實景" width="1280" height="800">
+                </div>
               </div>
             </section>
             <section class="section section-subtle">
@@ -607,7 +662,37 @@ def build_all() -> list[str]:
         </section>
         <section class="section section-subtle">
           <div class="container section-frame">
-            <div class="section-header"><div><h2>機電整合承包與協作範圍</h2></div></div>
+            <div class="section-header"><div><h2>MEP ＋ ELV 單一窗口整合架構</h2><p>將分散於各工種的圖面、施工排程與測試介面，收斂至單一專案窗口統籌管理。</p></div></div>
+            <div class="arch-diagram" style="margin-bottom:32px;">
+              <svg viewBox="0 0 1120 300" role="img" aria-label="寬林 MEP 機電與 ELV 弱電單一窗口整合架構圖">
+                <rect x="1" y="1" width="1118" height="298" fill="#ffffff" stroke="#e5e7eb"/>
+                <rect x="28" y="36" width="320" height="228" fill="#fafafa" stroke="#d1d5db"/>
+                <text x="52" y="72" font-size="16" font-weight="700" fill="#123046">MEP 機電與建築設備介面</text>
+                <line x1="52" y1="88" x2="324" y2="88" stroke="#e5e7eb"/>
+                <text x="52" y="120" font-size="14" fill="#374151">• 高低壓配電、動力與盤體配置</text>
+                <text x="52" y="152" font-size="14" fill="#374151">• 辦公照明控制與插座迴路</text>
+                <text x="52" y="184" font-size="14" fill="#374151">• 空調工程（專業夥伴協作整合）</text>
+                <text x="52" y="216" font-size="14" fill="#374151">• 給排水工程介面協調</text>
+
+                <rect x="400" y="56" width="320" height="188" fill="#123046"/>
+                <rect x="400" y="56" width="320" height="5" fill="#ee8419"/>
+                <text x="560" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">寬林單一窗口整合交付</text>
+                <text x="560" y="142" text-anchor="middle" font-size="14" fill="#cbd5e1">需求盤點 → 圖面介面整合</text>
+                <text x="560" y="170" text-anchor="middle" font-size="14" fill="#cbd5e1">現場排程管理 → 測試驗收與竣工圖</text>
+                <text x="560" y="212" text-anchor="middle" font-size="13" font-weight="600" fill="#ee8419">系統可以很多，窗口只要一個</text>
+
+                <rect x="772" y="36" width="320" height="228" fill="#fafafa" stroke="#d1d5db"/>
+                <text x="796" y="72" font-size="16" font-weight="700" fill="#123046">ELV 弱電與智慧系統</text>
+                <line x1="796" y1="88" x2="1068" y2="88" stroke="#e5e7eb"/>
+                <text x="796" y="120" font-size="14" fill="#374151">• 結構化佈線與光纖骨幹</text>
+                <text x="796" y="152" font-size="14" fill="#374151">• 企業資訊機房與 UPS 環控</text>
+                <text x="796" y="184" font-size="14" fill="#374151">• 監視錄影與門禁讀卡系統</text>
+                <text x="796" y="216" font-size="14" fill="#374151">• 會議室視聽與中央監控平台</text>
+
+                <line x1="348" y1="150" x2="400" y2="150" stroke="#123046" stroke-width="2"/>
+                <line x1="720" y1="150" x2="772" y2="150" stroke="#123046" stroke-width="2"/>
+              </svg>
+            </div>
             <div class="matrix matrix-2">
               <div class="cell">
                 <h3>寬林核心自建與統籌</h3>
