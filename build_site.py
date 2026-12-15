@@ -261,8 +261,8 @@ def build_all() -> list[str]:
                 </div>
               </div>
             </div>
-            <div class="hero-visual">
-              <div class="hero-photo-wrap">
+            <div class="hero-media">
+              <div >
                 <img class="hero-photo" src="/assets/img/projects/andes-hq.webp" alt="晶心科技新竹總部機電與弱電系統整合實景" width="1280" height="960">
               </div>
               <div class="hero-caption">
@@ -274,31 +274,31 @@ def build_all() -> list[str]:
         </section>
 
         <section class="section">
-          <div class="container section-frame" style="padding-block:40px;">
+          <div class="container " style="padding-block:40px;">
             <div class="section-header" style="margin-bottom:20px;">
               <div>
                 <h2 style="font-size:18px;font-weight:700;color:var(--ink-secondary);">服務與合作企業場域實績</h2>
               </div>
             </div>
-            <div class="client-grid">
-              <div class="client-item">晶心科技</div>
-              <div class="client-item">東電化 TDK</div>
-              <div class="client-item">欣欣天然氣</div>
-              <div class="client-item">精誠資訊</div>
-              <div class="client-item">震旦集團</div>
-              <div class="client-item">廣明光電</div>
-              <div class="client-item">兆利科技</div>
-              <div class="client-item">互動資通</div>
-              <div class="client-item">東南旅行社</div>
-              <div class="client-item">宜得利家居</div>
-              <div class="client-item">壽司郎</div>
-              <div class="client-item">國立臺北科技大學</div>
+            <div class="client-list">
+              <div class="client-pill">晶心科技</div>
+              <div class="client-pill">東電化 TDK</div>
+              <div class="client-pill">欣欣天然氣</div>
+              <div class="client-pill">精誠資訊</div>
+              <div class="client-pill">震旦集團</div>
+              <div class="client-pill">廣明光電</div>
+              <div class="client-pill">兆利科技</div>
+              <div class="client-pill">互動資通</div>
+              <div class="client-pill">東南旅行社</div>
+              <div class="client-pill">宜得利家居</div>
+              <div class="client-pill">壽司郎</div>
+              <div class="client-pill">國立臺北科技大學</div>
             </div>
           </div>
         </section>
 
-        <section class="section section-subtle">
-          <div class="container section-frame">
+        <section class="section section-white">
+          <div class="container ">
             <div class="section-header">
               <div>
                 <h2>六大核心工程服務</h2>
@@ -306,43 +306,43 @@ def build_all() -> list[str]:
               </div>
               <a class="btn btn-secondary" href="/services/" data-cta="home_all_services">查看服務總覽</a>
             </div>
-            <div class="matrix matrix-3">
-              <a class="cell" href="/services/electrical/">
+            <div class="grid-3">
+              <a class="service-item" href="/services/electrical/">
                 <h3>電氣工程</h3>
                 <p>配電系統、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。</p>
-                <span class="cell-link">了解電氣工程</span>
+                <span class="text-link">了解電氣工程</span>
               </a>
-              <a class="cell" href="/services/network-cabling/">
+              <a class="service-item" href="/services/network-cabling/">
                 <h3>結構化佈線</h3>
                 <p>企業網路、語音、光纖骨幹與資訊點位規劃、理線施工、測試與標示。</p>
-                <span class="cell-link">了解結構化佈線</span>
+                <span class="text-link">了解結構化佈線</span>
               </a>
-              <a class="cell" href="/services/it-room/">
+              <a class="service-item" href="/services/it-room/">
                 <h3>企業資訊機房</h3>
                 <p>機櫃配置、供電與接地、UPS 不斷電系統、線路整理與空調環控介面。</p>
-                <span class="cell-link">了解資訊機房</span>
+                <span class="text-link">了解資訊機房</span>
               </a>
-              <a class="cell" href="/services/security/">
+              <a class="service-item" href="/services/security/">
                 <h3>監視與門禁系統</h3>
                 <p>影像監控、門禁讀卡管制、對講系統與企業出入口安全介面整合。</p>
-                <span class="cell-link">了解監視門禁</span>
+                <span class="text-link">了解監視門禁</span>
               </a>
-              <a class="cell" href="/services/audiovisual/">
+              <a class="service-item" href="/services/audiovisual/">
                 <h3>視聽系統工程</h3>
                 <p>會議室大型顯示、投影與電視安裝、擴聲收音、視訊會議與環控整合。</p>
-                <span class="cell-link">了解視聽系統</span>
+                <span class="text-link">了解視聽系統</span>
               </a>
-              <a class="cell" href="/services/bms-monitoring/">
+              <a class="service-item" href="/services/bms-monitoring/">
                 <h3>中央監控整合</h3>
                 <p>電力、設備、環境與空調監控平台整合，集中告警管理與運轉可視化。</p>
-                <span class="cell-link">了解中央監控</span>
+                <span class="text-link">了解中央監控</span>
               </a>
             </div>
           </div>
         </section>
 
         <section class="section">
-          <div class="container section-frame">
+          <div class="container ">
             <div class="section-header">
               <div>
                 <h2>代表工程實績</h2>
@@ -350,54 +350,54 @@ def build_all() -> list[str]:
               </div>
               <a class="btn btn-secondary" href="/projects/" data-cta="home_all_projects">檢視工程實績</a>
             </div>
-            <div class="matrix matrix-2">
-              <a class="cell" href="/projects/andes-hq/">
+            <div class="grid-2">
+              <a class="project-card" href="/projects/andes-hq/">
                 <img class="project-photo" src="/assets/img/projects/andes-hq.webp" alt="晶心科技新竹總部機電與弱電系統整合實景" width="1280" height="800" loading="lazy">
                 <h3>晶心科技新竹總部</h3>
                 <table class="meta-table">
                   <tr><th>場域規模</th><td class="num">企業總部｜約 1,600 坪（7F–11F）</td></tr>
                   <tr><th>整合範圍</th><td>電氣工程、弱電系統、視聽系統、中央監控</td></tr>
                 </table>
-                <span class="cell-link">檢視案例說明</span>
+                <span class="text-link">檢視案例說明</span>
               </a>
-              <a class="cell" href="/projects/shinhsin-hq/">
+              <a class="project-card" href="/projects/shinhsin-hq/">
                 <img class="project-photo" src="/assets/img/projects/shinhsin-hq.webp" alt="欣欣天然氣中和總部辦公空間機電與弱電整合實景" width="1280" height="800" loading="lazy">
                 <h3>欣欣天然氣中和總部</h3>
                 <table class="meta-table">
                   <tr><th>場域規模</th><td class="num">企業總部｜約 1,500 坪（4F / 8F / 9F）</td></tr>
                   <tr><th>整合範圍</th><td>電氣工程、弱電系統、給排水監控、視聽整合</td></tr>
                 </table>
-                <span class="cell-link">檢視案例說明</span>
+                <span class="text-link">檢視案例說明</span>
               </a>
             </div>
           </div>
         </section>
 
-        <section class="section section-navy">
-          <div class="container section-frame">
+        <section class="section section-dark">
+          <div class="container ">
             <div class="section-header">
               <div>
                 <h2>標準化專案執行流程</h2>
                 <p>系統可以很多，窗口只要一個。透過四個明確階段降低跨工種重工風險。</p>
               </div>
             </div>
-            <div class="matrix matrix-4">
-              <div class="cell">
+            <div class="grid-4">
+              <div class="service-item">
                 <span class="step-num">01</span>
                 <h3>需求盤點</h3>
                 <p>釐清空間用途、營運限制、工期條件與各系統介面範圍。</p>
               </div>
-              <div class="cell">
+              <div class="service-item">
                 <span class="step-num">02</span>
                 <h3>介面整合</h3>
                 <p>統整機電、弱電、空調與裝修圖面，界定工種分工與責任。</p>
               </div>
-              <div class="cell">
+              <div class="service-item">
                 <span class="step-num">03</span>
                 <h3>施工管理</h3>
                 <p>落實現場進度、管線與機櫃工藝品質，協調協力團隊同步施作。</p>
               </div>
-              <div class="cell">
+              <div class="service-item">
                 <span class="step-num">04</span>
                 <h3>測試交付</h3>
                 <p>完成點位與系統測試、線路標示、竣工圖與維運文件交接。</p>
@@ -407,7 +407,7 @@ def build_all() -> list[str]:
         </section>
 
         <section class="section">
-          <div class="container section-frame">
+          <div class="container ">
             <div class="section-header">
               <div>
                 <h2>您的專案，可以先從需求討論開始</h2>
@@ -429,24 +429,24 @@ def build_all() -> list[str]:
         breadcrumbs=[("首頁", "/"), ("關於寬林", "/about/")],
         body_html="""
         <section class="page-head">
-          <div class="container page-head-inner">
+          <div class="container ">
             <h1>以整合思維，面對企業工程需求</h1>
             <p>寬林專注於企業總部與商辦空間，透過需求溝通、專業分工與跨系統介面管理，協助業主、設計公司與總包商有序推進每一項工程。</p>
           </div>
         </section>
-        <section class="section section-subtle">
-          <div class="container section-frame">
+        <section class="section section-white">
+          <div class="container ">
             <div class="section-header"><div><h2>我們的核心價值</h2></div></div>
-            <div class="matrix matrix-3">
-              <div class="cell">
+            <div class="grid-3">
+              <div class="service-item">
                 <h3>整合專業團隊</h3>
                 <p>自有核心技術團隊搭配長期合作的機電、空調與弱電專業協力夥伴，針對不同規模專案彈性調度。</p>
               </div>
-              <div class="cell">
+              <div class="service-item">
                 <h3>管理工程介面</h3>
                 <p>在進場前明確界定電力、弱電、空調與裝修之間的圖面與責任界面，避免現場衝突與重工。</p>
               </div>
-              <div class="cell">
+              <div class="service-item">
                 <h3>確保完整交付</h3>
                 <p>依約完成線路標示、系統測試與竣工資料整理，讓空間交付後能長期穩定維運。</p>
               </div>
@@ -454,7 +454,7 @@ def build_all() -> list[str]:
           </div>
         </section>
         <section class="section">
-          <div class="container section-frame">
+          <div class="container ">
             <div class="section-header">
               <div>
                 <h2>公司基本資訊</h2>
@@ -483,20 +483,20 @@ def build_all() -> list[str]:
         breadcrumbs=[("首頁", "/"), ("整合服務", "/services/")],
         body_html="""
         <section class="page-head">
-          <div class="container page-head-inner">
+          <div class="container ">
             <h1>從基礎機電到智慧系統，整合每一個工程介面</h1>
             <p>專注於企業總部、商辦與廠辦空間的機電（MEP）與弱電（ELV）系統整合，提供規劃、施工協調到測試交付的一站式服務。</p>
           </div>
         </section>
-        <section class="section section-subtle">
-          <div class="container section-frame">
-            <div class="matrix matrix-3">
-              <a class="cell" href="/services/electrical/"><h3>電氣工程</h3><p>高低壓配電、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。</p><span class="cell-link">查看服務內容</span></a>
-              <a class="cell" href="/services/network-cabling/"><h3>結構化佈線</h3><p>企業級網路、語音、光纖骨幹、資訊點位建置、Fluke 測試與完整標示。</p><span class="cell-link">查看服務內容</span></a>
-              <a class="cell" href="/services/it-room/"><h3>企業資訊機房</h3><p>機櫃規劃、配電與接地、UPS 不斷電、線路整理與空調環控配套整合。</p><span class="cell-link">查看服務內容</span></a>
-              <a class="cell" href="/services/security/"><h3>監視與門禁系統</h3><p>影像監控、門禁讀卡管制、對講系統與企業安全出入管理整合。</p><span class="cell-link">查看服務內容</span></a>
-              <a class="cell" href="/services/audiovisual/"><h3>視聽系統工程</h3><p>會議室影音顯示、投影與大型電視安裝、擴聲收音、視訊會議與控制系統。</p><span class="cell-link">查看服務內容</span></a>
-              <a class="cell" href="/services/bms-monitoring/"><h3>中央監控整合</h3><p>電力、設備、環境、空調與建築設備之集中監控平台與告警介面整合。</p><span class="cell-link">查看服務內容</span></a>
+        <section class="section section-white">
+          <div class="container ">
+            <div class="grid-3">
+              <a class="service-item" href="/services/electrical/"><h3>電氣工程</h3><p>高低壓配電、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。</p><span class="text-link">查看服務內容</span></a>
+              <a class="service-item" href="/services/network-cabling/"><h3>結構化佈線</h3><p>企業級網路、語音、光纖骨幹、資訊點位建置、Fluke 測試與完整標示。</p><span class="text-link">查看服務內容</span></a>
+              <a class="service-item" href="/services/it-room/"><h3>企業資訊機房</h3><p>機櫃規劃、配電與接地、UPS 不斷電、線路整理與空調環控配套整合。</p><span class="text-link">查看服務內容</span></a>
+              <a class="service-item" href="/services/security/"><h3>監視與門禁系統</h3><p>影像監控、門禁讀卡管制、對講系統與企業安全出入管理整合。</p><span class="text-link">查看服務內容</span></a>
+              <a class="service-item" href="/services/audiovisual/"><h3>視聽系統工程</h3><p>會議室影音顯示、投影與大型電視安裝、擴聲收音、視訊會議與控制系統。</p><span class="text-link">查看服務內容</span></a>
+              <a class="service-item" href="/services/bms-monitoring/"><h3>中央監控整合</h3><p>電力、設備、環境、空調與建築設備之集中監控平台與告警介面整合。</p><span class="text-link">查看服務內容</span></a>
             </div>
           </div>
         </section>
@@ -596,7 +596,7 @@ def build_all() -> list[str]:
     }
 
     for s_path, s_name, s_title, s_desc, s_h1, s_lead, s_items in services:
-        cells = "".join(f'<div class="cell"><h3>{k}</h3><p>{v}</p></div>' for k, v in s_items)
+        cells = "".join(f'<div class="service-item"><h3>{k}</h3><p>{v}</p></div>' for k, v in s_items)
         s_photo = service_photos[s_path]
         render_page(
             path=s_path,
@@ -624,14 +624,14 @@ def build_all() -> list[str]:
                 </div>
               </div>
             </section>
-            <section class="section section-subtle">
-              <div class="container section-frame">
+            <section class="section section-white">
+              <div class="container ">
                 <div class="section-header"><div><h2>核心施作與整合項目</h2></div></div>
-                <div class="matrix matrix-3">{cells}</div>
+                <div class="grid-3">{cells}</div>
               </div>
             </section>
             <section class="section">
-              <div class="container section-frame">
+              <div class="container ">
                 <div class="section-header">
                   <div>
                     <h2>討論您的{s_name}需求</h2>
@@ -653,13 +653,13 @@ def build_all() -> list[str]:
         breadcrumbs=[("首頁", "/"), ("整合能力", "/capabilities/")],
         body_html="""
         <section class="page-head">
-          <div class="container page-head-inner">
+          <div class="container ">
             <h1>系統可以很多，窗口只要一個</h1>
             <p>商辦專案最耗時的是跨工種溝通。寬林統整機電（MEP）與弱電（ELV）核心工程，並透過專業協力夥伴整合空調與給排水介面，讓設計與施工一致。</p>
           </div>
         </section>
-        <section class="section section-subtle">
-          <div class="container section-frame">
+        <section class="section section-white">
+          <div class="container ">
             <div class="section-header"><div><h2>MEP ＋ ELV 單一窗口整合架構</h2><p>將分散於各工種的圖面、施工排程與測試介面，收斂至單一專案窗口統籌管理。</p></div></div>
             <div class="arch-diagram" style="margin-bottom:32px;">
               <svg viewBox="0 0 1120 300" role="img" aria-label="寬林 MEP 機電與 ELV 弱電單一窗口整合架構圖">
@@ -691,12 +691,12 @@ def build_all() -> list[str]:
                 <line x1="720" y1="150" x2="772" y2="150" stroke="#123046" stroke-width="2"/>
               </svg>
             </div>
-            <div class="matrix matrix-2">
-              <div class="cell">
+            <div class="grid-2">
+              <div class="service-item">
                 <h3>寬林核心自建與統籌</h3>
                 <p>電氣配電、照明控制、結構化佈線、企業資訊機房、監視門禁、視聽系統、中央監控與跨系統圖面介面管理。</p>
               </div>
-              <div class="cell">
+              <div class="service-item">
                 <h3>專業夥伴協作（空調與給排水）</h3>
                 <p>空調工程與給排水工程由長期合作之專業夥伴依約執行，寬林負責前置介面協調、進場排程整合與一致的交付品質控管。</p>
               </div>
@@ -715,33 +715,33 @@ def build_all() -> list[str]:
         breadcrumbs=[("首頁", "/"), ("適用場域", "/solutions/")],
         body_html="""
         <section class="page-head">
-          <div class="container page-head-inner">
+          <div class="container ">
             <h1>從空間使用需求出發，規劃專屬整合方案</h1>
             <p>不同企業場域對電力負載、網路架構、工期限制與安全等級各有要求，寬林依實際營運情境量身整合。</p>
           </div>
         </section>
-        <section class="section section-subtle">
-          <div class="container section-frame">
-            <div class="matrix matrix-2">
-              <div class="cell">
+        <section class="section section-white">
+          <div class="container ">
+            <div class="grid-2">
+              <div class="service-item">
                 <h3>企業總部與商辦空間</h3>
                 <p>多樓層跨層骨幹、開放辦公區電力與網路、主管會議室視聽整合、分區門禁與整體機電協調。</p>
-                <a class="cell-link" href="/projects/">檢視企業總部實績</a>
+                <a class="text-link" href="/projects/">檢視企業總部實績</a>
               </div>
-              <div class="cell">
+              <div class="service-item">
                 <h3>企業資訊機房</h3>
                 <p>高可靠度機櫃配置、雙迴路供電、UPS 不斷電、接地與環控告警系統建置。</p>
-                <a class="cell-link" href="/services/it-room/">檢視機房建置服務</a>
+                <a class="text-link" href="/services/it-room/">檢視機房建置服務</a>
               </div>
-              <div class="cell">
+              <div class="service-item">
                 <h3>廠辦與研發空間</h3>
                 <p>動力用電、機電監控、高密度結構化佈線與跨樓層分包進度統籌管理。</p>
-                <a class="cell-link" href="/contact/">討論廠辦專案</a>
+                <a class="text-link" href="/contact/">討論廠辦專案</a>
               </div>
-              <div class="cell">
+              <div class="service-item">
                 <h3>大型連鎖商業空間</h3>
                 <p>標準化快速進場、照明與配電、POS 網路、監視系統與多點位一致品質交付。</p>
-                <a class="cell-link" href="/contact/">討論商空專案</a>
+                <a class="text-link" href="/contact/">討論商空專案</a>
               </div>
             </div>
           </div>
@@ -762,8 +762,8 @@ def build_all() -> list[str]:
 
     project_cards = ""
     for slug, name, cats, space, scale, scope, drive_ref in projects_data:
-        link_open = f'<a class="cell" href="/projects/{slug}/" data-category="{cats}">' if slug in ("andes-hq", "shinhsin-hq") else f'<div class="cell" data-category="{cats}">'
-        link_close = '<span class="cell-link">檢視案例詳情</span></a>' if slug in ("andes-hq", "shinhsin-hq") else '</div>'
+        link_open = f'<a class="project-card" href="/projects/{slug}/" data-category="{cats}">' if slug in ("andes-hq", "shinhsin-hq") else f'<div class="project-card" data-category="{cats}">'
+        link_close = '<span class="text-link">檢視案例詳情</span></a>' if slug in ("andes-hq", "shinhsin-hq") else '</div>'
         project_cards += f"""
         {link_open}
           <img class="project-photo" src="/assets/img/projects/{slug}.webp" alt="{name} 工程實景" width="1280" height="800" loading="lazy">
@@ -783,13 +783,13 @@ def build_all() -> list[str]:
         breadcrumbs=[("首頁", "/"), ("工程實績", "/projects/")],
         body_html=f"""
         <section class="page-head">
-          <div class="container page-head-inner">
+          <div class="container ">
             <h1>用工程成果，呈現系統整合能力</h1>
             <p>我們不只展示完工照片，更呈現跨系統介面協調與可驗收、可維運的交付標準。（註：部分專案照片與名稱依客戶授權狀態陸續公開。）</p>
           </div>
         </section>
-        <section class="section section-subtle">
-          <div class="container section-frame">
+        <section class="section section-white">
+          <div class="container ">
             <div class="filter-bar" role="group" aria-label="案例分類篩選">
               <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部實績</button>
               <button class="filter-btn" type="button" data-filter="hq" aria-pressed="false">企業總部</button>
@@ -797,7 +797,7 @@ def build_all() -> list[str]:
               <button class="filter-btn" type="button" data-filter="av" aria-pressed="false">視聽空間</button>
               <button class="filter-btn" type="button" data-filter="retail" aria-pressed="false">商業空間</button>
             </div>
-            <div class="matrix matrix-2">
+            <div class="grid-2">
               {project_cards}
             </div>
           </div>
@@ -837,18 +837,18 @@ def build_all() -> list[str]:
             breadcrumbs=[("首頁", "/"), ("工程實績", "/projects/"), (c_name, c_path)],
             body_html=f"""
             <section class="page-head">
-              <div class="container page-head-inner">
+              <div class="container ">
                 <h1>{c_name}</h1>
                 <p>{c_desc}</p>
               </div>
             </section>
-            <section class="section section-subtle">
-              <div class="container section-frame">
+            <section class="section section-white">
+              <div class="container ">
                 <div style="margin-bottom:28px;">
                   <img class="project-photo-hero" src="/assets/img/projects/{c_path.strip('/').split('/')[-1]}.webp" alt="{c_name} 完工實景" width="1280" height="720">
                 </div>
-                <div class="matrix matrix-2">
-                  <div class="cell">
+                <div class="grid-2">
+                  <div class="service-item">
                     <h3>專案基本規格</h3>
                     <table class="meta-table">
                       <tr><th>專案名稱</th><td>{c_name}</td></tr>
@@ -856,7 +856,7 @@ def build_all() -> list[str]:
                       <tr><th>整合範圍</th><td>{c_scope}</td></tr>
                     </table>
                   </div>
-                  <div class="cell">
+                  <div class="service-item">
                     <h3>專案背景與介面挑戰</h3>
                     <p>{c_bg}</p>
                     <h3 style="margin-top:16px;">整合方式與交付成果</h3>
@@ -866,7 +866,7 @@ def build_all() -> list[str]:
               </div>
             </section>
             <section class="section">
-              <div class="container section-frame">
+              <div class="container ">
                 <div class="section-header">
                   <div>
                     <h2>有類似的企業總部或商辦專案？</h2>
@@ -911,13 +911,13 @@ def build_all() -> list[str]:
         extra_schema=[faq_schema],
         body_html=f"""
         <section class="page-head">
-          <div class="container page-head-inner">
+          <div class="container ">
             <h1>工程合作前，先釐清關鍵問題</h1>
             <p>整理企業業主、行政總務、IT 主管與設計公司在專案啟動前最常詢問的合作細節。</p>
           </div>
         </section>
         <section class="section">
-          <div class="container section-frame">
+          <div class="container ">
             <div class="faq-list">{faq_html}</div>
             <div style="margin-top:40px;">
               <a class="btn btn-primary" href="/contact/" data-cta="faq_consult">提出其他專案問題</a>
@@ -936,15 +936,15 @@ def build_all() -> list[str]:
         breadcrumbs=[("首頁", "/"), ("聯絡諮詢", "/contact/")],
         body_html="""
         <section class="page-head">
-          <div class="container page-head-inner">
+          <div class="container ">
             <h1>從一場需求討論，開始工程合作</h1>
             <p>填寫基本空間資訊與預計需求，由寬林專案窗口協助釐清系統介面與後續報價方向。</p>
           </div>
         </section>
-        <section class="section section-subtle">
-          <div class="container section-frame">
-            <div class="matrix matrix-2">
-              <div class="cell">
+        <section class="section section-white">
+          <div class="container ">
+            <div class="grid-2">
+              <div class="service-item">
                 <h3>專案需求諮詢表單</h3>
                 <form class="form-grid" data-contact-form novalidate>
                   <div class="field">
@@ -1041,13 +1041,13 @@ def build_all() -> list[str]:
         noindex=True,
         body_html="""
         <section class="page-head">
-          <div class="container page-head-inner">
+          <div class="container ">
             <h1>隱私政策與個資告知</h1>
             <p>寬林有限公司重視您的個人資料保護，以下說明本網站蒐集與使用聯絡資料之原則。</p>
           </div>
         </section>
         <section class="section">
-          <div class="container section-frame" style="max-width:76ch;">
+          <div class="container " style="max-width:76ch;">
             <h2>一、蒐集目的與資料類別</h2>
             <p>本網站僅於您主動填寫「聯絡諮詢」表單時，蒐集必要之公司名稱、聯絡人姓名、電子信箱、電話及專案需求說明，用於專案評估、報價聯繫與後續服務溝通。</p>
             <h2>二、利用期間、對象與方式</h2>
@@ -1066,7 +1066,7 @@ def build_all() -> list[str]:
         noindex=True,
         body_html="""
         <section class="page-head">
-          <div class="container page-head-inner">
+          <div class="container ">
             <h1>找不到您要查看的頁面</h1>
             <p>此網址可能已更新或移除，您可以返回首頁或直接瀏覽我們的整合服務。</p>
             <div class="hero-actions" style="margin-top:24px;">
