@@ -135,14 +135,11 @@ def render_page(
   {schema_tags}
 </head>
 <body>
+  <div class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="寬林有限公司首頁">
-        <img src="/assets/img/kuanlin-logo.png" alt="寬林有限公司 Logo" width="48" height="37">
-        <span class="brand-text">
-          <span class="brand-name">寬林有限公司</span>
-          <span class="brand-sub">企業總部・商辦機電與弱電系統整合</span>
-        </span>
+        <img src="/assets/img/kuanlin-logo.png" alt="寬林有限公司" height="34">
       </a>
       <nav class="nav-desktop" aria-label="主導覽">
         {nav_links}
@@ -163,11 +160,11 @@ def render_page(
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-title">寬林有限公司 KUANLIN</p>
-          <p style="margin:0;font-size:14px;color:var(--ink-inverse-muted);max-width:34ch;">
+          <img src="/assets/img/kuanlin-logo.png" alt="寬林有限公司" style="height:30px;width:auto;margin-bottom:14px;">
+          <p style="margin:0;font-size:14px;color:var(--muted);max-width:34ch;">
             專注於企業總部與商辦空間，以單一窗口整合機電、弱電與專業協力團隊，提供從需求盤點、介面協調到測試驗收的完整交付。
           </p>
         </div>
@@ -196,8 +193,8 @@ def render_page(
         <div>
           <p class="footer-title">聯絡資訊</p>
           <ul class="footer-links">
+            <li>窗口：<a href="https://jack.kuanlin.tw/" target="_blank" rel="noopener" data-contact-method="digital_card" style="color:var(--blue);font-weight:600;">陳冠璋 數位名片</a></li>
             <li>電話：<a href="tel:+886228856669" class="num" data-contact-method="phone">02-2885-6669</a></li>
-            <li>傳真：<span class="num">02-2885-5567</span></li>
             <li>信箱：<a href="mailto:jack@kuanlin.tw" data-contact-method="email">jack@kuanlin.tw</a></li>
             <li>地址：台北市士林區通河街 171 號 1 樓</li>
             <li>統編：<span class="num">23631768</span></li>
@@ -210,6 +207,7 @@ def render_page(
       </div>
     </div>
   </footer>
+  <div class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
   <script src="/assets/js/main.js" defer></script>
 </body>
@@ -1011,10 +1009,13 @@ def build_all() -> list[str]:
                   </div>
                 </form>
               </div>
-              <div class="cell">
-                <h3>直接聯繫寬林</h3>
-                <p>若您有緊急工程時程或需直接預約場勘，歡迎於上班時間來電或透過 LINE 聯繫。</p>
-                <table class="meta-table" style="margin-top:16px;">
+              <div class="cell panel">
+                <h3>直接聯繫專案經理 陳冠璋</h3>
+                <p style="color:var(--ink-secondary);margin-top:0;">您可以直接開啟陳冠璋的數位名片，一鍵複製電話、加入 LINE 或直接將聯絡資訊存入手機通訊錄。</p>
+                <div style="margin:18px 0 24px;">
+                  <a class="btn btn-primary" href="https://jack.kuanlin.tw/" target="_blank" rel="noopener" data-contact-method="digital_card">開啟陳冠璋數位名片（jack.kuanlin.tw）</a>
+                </div>
+                <table class="meta-table">
                   <tr><th>專案窗口</th><td>陳冠璋（專案經理）</td></tr>
                   <tr><th>公司電話</th><td class="num"><a href="tel:+886228856669" data-contact-method="phone">02-2885-6669</a></td></tr>
                   <tr><th>聯絡手機</th><td class="num"><a href="tel:+886928055351" data-contact-method="mobile">0928-055-351</a></td></tr>
