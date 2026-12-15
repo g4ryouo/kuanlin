@@ -22,6 +22,7 @@
   --dark-surface: #1f2225;
 
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --font-num: "Inter", "Noto Sans TC", system-ui, sans-serif;
   --max-w: 1180px;
   --radius: 8px;
@@ -53,6 +54,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
+}
+
+h1, h2 {
+  font-family: var(--font-serif);
 }
 
 .num {
