@@ -111,6 +111,23 @@ def render_page(
 
     robots_meta = '<meta name="robots" content="noindex, nofollow">' if noindex else '<meta name="robots" content="index, follow">'
 
+    direct_bar_html = ""
+    if path not in ("/contact/", "/404.html"):
+        direct_bar_html = """
+  <section class="direct-bar" aria-label="快速聯繫寬林與陳冠璋">
+    <div class="container direct-bar-inner">
+      <div>
+        <h2>有商辦機電、弱電或機房整合需求？</h2>
+        <p>由專案經理 <strong>陳冠璋</strong> 單一窗口對接｜公司電話 <a href="tel:+886228856669" class="num" style="text-decoration:underline;" data-contact-method="phone">02-2885-6669</a>｜手機 <a href="tel:+886928055351" class="num" style="text-decoration:underline;" data-contact-method="mobile">0928-055-351</a></p>
+      </div>
+      <div class="direct-bar-actions">
+        <a class="btn btn-primary" href="https://jack.kuanlin.tw/" target="_blank" rel="noopener" data-contact-method="digital_card">聯繫陳冠璋（數位名片）</a>
+        <a class="btn btn-secondary" href="/contact/" data-cta="direct_bar_form">填寫專案諮詢單</a>
+        <a class="btn btn-secondary" href="/" data-cta="direct_bar_home">回寬林首頁</a>
+      </div>
+    </div>
+  </section>"""
+
     html = f"""<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -160,6 +177,7 @@ def render_page(
   <main>
     {body_html}
   </main>
+  {direct_bar_html}
 
   <footer class="site-footer">
     <div class="container">

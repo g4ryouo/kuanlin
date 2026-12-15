@@ -715,6 +715,40 @@ a.service-item:hover {
 .form-status.is-error { border-color: #dc2626; color: #991b1b; background: #fef2f2; }
 .form-status.is-success { border-color: #16a34a; color: #166534; background: #f0fdf4; }
 
+/* Direct Contact Bar (shown on every SEO landing page above footer) */
+.direct-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+}
+
+.direct-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.direct-bar h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.direct-bar p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.direct-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 /* Footer */
 .site-footer {
   background: var(--surface);
