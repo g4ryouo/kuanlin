@@ -231,6 +231,12 @@ def render_page(
   </footer>
   <div class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
+  <nav class="mobile-dock" aria-label="手機快速聯繫">
+    <a href="tel:+886228856669" data-contact-method="mobile_dock_phone">撥打電話</a>
+    <a href="https://jack.kuanlin.tw/" target="_blank" rel="noopener" data-contact-method="mobile_dock_card">冠璋名片</a>
+    <a class="dock-primary" href="/contact/" data-cta="mobile_dock_form">專案諮詢</a>
+  </nav>
+
   <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
@@ -253,12 +259,96 @@ def render_page(
 def build_all() -> list[str]:
     indexable_urls: list[str] = []
 
+    service_cards_html = """
+            <div class="grid-3">
+              <a class="service-item" href="/services/electrical/">
+                <img class="service-thumb" src="/assets/img/projects/jarlly-hq.webp" alt="電氣工程與商辦照明配電實景" width="640" height="400" loading="lazy">
+                <h3>電氣工程</h3>
+                <p>配電系統、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。</p>
+                <div class="service-tags"><span class="service-tag">配電系統</span><span class="service-tag">動力設備</span><span class="service-tag">照明系統</span></div>
+                <span class="text-link">了解電氣工程</span>
+              </a>
+              <a class="service-item" href="/services/network-cabling/">
+                <img class="service-thumb" src="/assets/img/projects/shinhsin-hq.webp" alt="企業商辦結構化佈線與工作站實景" width="640" height="400" loading="lazy">
+                <h3>結構化佈線</h3>
+                <p>企業網路、語音、光纖骨幹與資訊點位規劃、理線施工、測試與標示。</p>
+                <div class="service-tags"><span class="service-tag">網路佈線</span><span class="service-tag">光纖骨幹</span><span class="service-tag">測試標示</span></div>
+                <span class="text-link">了解結構化佈線</span>
+              </a>
+              <a class="service-item" href="/services/it-room/">
+                <img class="service-thumb" src="/assets/img/projects/quanta-storage.webp" alt="企業資訊機房與總部建置實景" width="640" height="400" loading="lazy">
+                <h3>企業資訊機房</h3>
+                <p>機櫃配置、供電與接地、UPS 不斷電系統、線路整理與空調環控介面。</p>
+                <div class="service-tags"><span class="service-tag">機櫃系統</span><span class="service-tag">不斷電 UPS</span><span class="service-tag">空調環控</span></div>
+                <span class="text-link">了解資訊機房</span>
+              </a>
+              <a class="service-item" href="/services/security/">
+                <img class="service-thumb" src="/assets/img/services/security-reader.webp" alt="企業門禁讀卡與影像監控實景" width="640" height="400" loading="lazy">
+                <h3>監視與門禁系統</h3>
+                <p>影像監控、門禁讀卡管制、對講系統與企業出入口安全介面整合。</p>
+                <div class="service-tags"><span class="service-tag">影像監控</span><span class="service-tag">門禁管制</span><span class="service-tag">消防連動</span></div>
+                <span class="text-link">了解監視門禁</span>
+              </a>
+              <a class="service-item" href="/services/audiovisual/">
+                <img class="service-thumb" src="/assets/img/services/av-conference.webp" alt="企業會議室視聽顯示與視訊整合實景" width="640" height="400" loading="lazy">
+                <h3>視聽系統工程</h3>
+                <p>會議室大型顯示、投影與電視安裝、擴聲收音、視訊會議與環控整合。</p>
+                <div class="service-tags"><span class="service-tag">會議視聽</span><span class="service-tag">大型顯示</span><span class="service-tag">擴聲收音</span></div>
+                <span class="text-link">了解視聽系統</span>
+              </a>
+              <a class="service-item" href="/services/bms-monitoring/">
+                <img class="service-thumb" src="/assets/img/projects/nitori-retail.webp" alt="商業空間設備與中央監控整合實景" width="640" height="400" loading="lazy">
+                <h3>中央監控整合</h3>
+                <p>電力、設備、環境與空調監控平台整合，集中告警管理與運轉可視化。</p>
+                <div class="service-tags"><span class="service-tag">設備監控</span><span class="service-tag">告警管理</span><span class="service-tag">運轉分析</span></div>
+                <span class="text-link">了解中央監控</span>
+              </a>
+            </div>"""
+
+    single_window_band = """
+        <section class="section section-dark">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2>系統可以很多，窗口只要一個</h2>
+                <p>寬林負責整體規劃、跨工種介面協調與測試交付，同步整合空調、給排水等專業協力夥伴。</p>
+              </div>
+              <a class="btn btn-secondary" href="/capabilities/" data-cta="band_capabilities">了解整合能力</a>
+            </div>
+            <div class="window-strip">
+              <div class="window-group">
+                <h3>寬林核心執行（MEP ＋ ELV）</h3>
+                <div class="window-chips">
+                  <span class="window-chip">電氣配電</span>
+                  <span class="window-chip">照明控制</span>
+                  <span class="window-chip">結構化佈線</span>
+                  <span class="window-chip">資訊機房</span>
+                  <span class="window-chip">監視門禁</span>
+                  <span class="window-chip">視聽系統</span>
+                  <span class="window-chip">中央監控</span>
+                </div>
+              </div>
+              <div class="window-plus" aria-hidden="true">+</div>
+              <div class="window-group">
+                <h3>專業夥伴整合協作</h3>
+                <div class="window-chips">
+                  <span class="window-chip">空調工程協作</span>
+                  <span class="window-chip">給排水介面</span>
+                  <span class="window-chip">裝修封板配合</span>
+                  <span class="window-chip">消防連動介面</span>
+                </div>
+              </div>
+            </div>
+            <p class="window-foot">一站式整合規劃 ・ 工程介面協調 ・ 現場施工管理 ・ 完整測試與竣工交付</p>
+          </div>
+        </section>"""
+
     # 01. 首頁
     render_page(
         path="/",
         title="寬林有限公司｜企業總部與商辦機電・弱電系統整合",
         description="寬林聚焦企業總部及商辦空間的機電（MEP）與弱電（ELV）系統整合，以單一窗口協調電力、佈線、機房、門禁、視聽、中控與空調介面，提供完整專案交付。",
-        body_html="""
+        body_html=f"""
         <section class="hero">
           <div class="container hero-grid">
             <div class="hero-copy">
@@ -328,40 +418,11 @@ def build_all() -> list[str]:
               </div>
               <a class="btn btn-secondary" href="/services/" data-cta="home_all_services">查看服務總覽</a>
             </div>
-            <div class="grid-3">
-              <a class="service-item" href="/services/electrical/">
-                <h3>電氣工程</h3>
-                <p>配電系統、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。</p>
-                <span class="text-link">了解電氣工程</span>
-              </a>
-              <a class="service-item" href="/services/network-cabling/">
-                <h3>結構化佈線</h3>
-                <p>企業網路、語音、光纖骨幹與資訊點位規劃、理線施工、測試與標示。</p>
-                <span class="text-link">了解結構化佈線</span>
-              </a>
-              <a class="service-item" href="/services/it-room/">
-                <h3>企業資訊機房</h3>
-                <p>機櫃配置、供電與接地、UPS 不斷電系統、線路整理與空調環控介面。</p>
-                <span class="text-link">了解資訊機房</span>
-              </a>
-              <a class="service-item" href="/services/security/">
-                <h3>監視與門禁系統</h3>
-                <p>影像監控、門禁讀卡管制、對講系統與企業出入口安全介面整合。</p>
-                <span class="text-link">了解監視門禁</span>
-              </a>
-              <a class="service-item" href="/services/audiovisual/">
-                <h3>視聽系統工程</h3>
-                <p>會議室大型顯示、投影與電視安裝、擴聲收音、視訊會議與環控整合。</p>
-                <span class="text-link">了解視聽系統</span>
-              </a>
-              <a class="service-item" href="/services/bms-monitoring/">
-                <h3>中央監控整合</h3>
-                <p>電力、設備、環境與空調監控平台整合，集中告警管理與運轉可視化。</p>
-                <span class="text-link">了解中央監控</span>
-              </a>
-            </div>
+            {service_cards_html}
           </div>
         </section>
+
+        {single_window_band}
 
         <section class="section">
           <div class="container ">
@@ -395,12 +456,12 @@ def build_all() -> list[str]:
           </div>
         </section>
 
-        <section class="section section-dark">
+        <section class="section section-white">
           <div class="container ">
             <div class="section-header">
               <div>
                 <h2>標準化專案執行流程</h2>
-                <p>系統可以很多，窗口只要一個。透過四個明確階段降低跨工種重工風險。</p>
+                <p>透過四個明確階段，讓設計意圖、現場施作與竣工文件維持一致標準。</p>
               </div>
             </div>
             <div class="grid-4">
@@ -427,55 +488,58 @@ def build_all() -> list[str]:
             </div>
           </div>
         </section>
-
-        <section class="section">
-          <div class="container ">
-            <div class="section-header">
-              <div>
-                <h2>您的專案，可以先從需求討論開始</h2>
-                <p>無論是企業總部新建置、商辦改造或資訊機房規劃，歡迎提供基本資訊與我們討論工程範圍。</p>
-              </div>
-              <a class="btn btn-primary" href="/contact/" data-cta="home_bottom_consult">填寫專案需求</a>
-            </div>
-          </div>
-        </section>
         """,
     )
     indexable_urls.append("/")
 
-    # 02. 關於寬林
+    # 02. 關於寬林（融入「從士林出發，把路走寬」與四大價值）
     render_page(
         path="/about/",
-        title="關於寬林｜商辦機電與弱電系統整合",
-        description="認識寬林有限公司的企業工程定位、跨系統介面協調方式與專案交付原則。",
+        title="關於寬林｜從士林出發，企業總部機電與弱電系統整合",
+        description="認識寬林有限公司：從台北士林出發，專注企業總部與商辦空間機電（MEP）與弱電（ELV）系統整合，以精準、誠信、協作、可維運完成交付。",
         breadcrumbs=[("首頁", "/"), ("關於寬林", "/about/")],
-        body_html="""
+        body_html=f"""
         <section class="page-head">
           <div class="container ">
-            <h1>以整合思維，面對企業工程需求</h1>
-            <p>寬林專注於企業總部與商辦空間，透過需求溝通、專業分工與跨系統介面管理，協助業主、設計公司與總包商有序推進每一項工程。</p>
+            <h1>從士林出發，把路走寬</h1>
+            <p>寬林專注於企業總部與商辦空間的機電與弱電系統整合，透過需求溝通、專業分工與跨系統介面管理，協助業主、設計公司與總包商有序推進每一項工程。</p>
           </div>
         </section>
         <section class="section section-white">
           <div class="container ">
-            <div class="section-header"><div><h2>我們的核心價值</h2></div></div>
+            <div class="section-header"><div><h2>從士林出發，到破千坪企業總部整合夥伴</h2></div></div>
             <div class="grid-3">
               <div class="service-item">
-                <h3>整合專業團隊</h3>
-                <p>自有核心技術團隊搭配長期合作的機電、空調與弱電專業協力夥伴，針對不同規模專案彈性調度。</p>
+                <span class="step-num">01</span>
+                <h3>士林出發・穩健技術根基</h3>
+                <p>扎根台北士林，從弱電與機電現場實作累積紮實工法，建立穩定且高向心力的自有工程團隊。</p>
               </div>
               <div class="service-item">
-                <h3>管理工程介面</h3>
-                <p>在進場前明確界定電力、弱電、空調與裝修之間的圖面與責任界面，避免現場衝突與重工。</p>
+                <span class="step-num">02</span>
+                <h3>擴展整合・跨工種介面協調</h3>
+                <p>因應企業客戶「不想分開發包」的痛點，從弱電延伸至電力、照明、機房、視聽與空調給排水夥伴協作。</p>
               </div>
               <div class="service-item">
-                <h3>確保完整交付</h3>
-                <p>依約完成線路標示、系統測試與竣工資料整理，讓空間交付後能長期穩定維運。</p>
+                <span class="step-num">03</span>
+                <h3>企業總部・長期可信賴交付</h3>
+                <p>聚焦企業總部、商辦與廠辦空間，具備多筆破千坪跨樓層整合實績，以完整測試與竣工文件交付長期維運價值。</p>
               </div>
             </div>
           </div>
         </section>
+        {single_window_band}
         <section class="section">
+          <div class="container ">
+            <div class="section-header"><div><h2>我們的四大核心價值</h2></div></div>
+            <div class="grid-4">
+              <div class="service-item"><h3>精準</h3><p>進場前精準掌握空間需求、圖面介面與法規規範，落實於配盤、佈線與施工細節。</p></div>
+              <div class="service-item"><h3>誠信</h3><p>以誠信為合作基礎，清楚界定工程範圍與責任分工，重視承諾、如期如質完成。</p></div>
+              <div class="service-item"><h3>協作</h3><p>與企業窗口、室內設計公司、總包及各工種夥伴緊密協作，降低現場衝突與重工風險。</p></div>
+              <div class="service-item"><h3>可維運</h3><p>不只求完工，更講究清楚標示、測試紀錄與竣工圖面，讓企業資訊與總務人員日後輕鬆維運。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="section section-white">
           <div class="container ">
             <div class="section-header">
               <div>
@@ -503,7 +567,7 @@ def build_all() -> list[str]:
         title="整合服務｜六大核心機電與弱電系統｜寬林有限公司",
         description="完整了解寬林六大核心服務：電氣工程、結構化佈線、企業資訊機房、監視門禁、視聽系統與中央監控整合。",
         breadcrumbs=[("首頁", "/"), ("整合服務", "/services/")],
-        body_html="""
+        body_html=f"""
         <section class="page-head">
           <div class="container ">
             <h1>從基礎機電到智慧系統，整合每一個工程介面</h1>
@@ -512,16 +576,10 @@ def build_all() -> list[str]:
         </section>
         <section class="section section-white">
           <div class="container ">
-            <div class="grid-3">
-              <a class="service-item" href="/services/electrical/"><h3>電氣工程</h3><p>高低壓配電、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。</p><span class="text-link">查看服務內容</span></a>
-              <a class="service-item" href="/services/network-cabling/"><h3>結構化佈線</h3><p>企業級網路、語音、光纖骨幹、資訊點位建置、Fluke 測試與完整標示。</p><span class="text-link">查看服務內容</span></a>
-              <a class="service-item" href="/services/it-room/"><h3>企業資訊機房</h3><p>機櫃規劃、配電與接地、UPS 不斷電、線路整理與空調環控配套整合。</p><span class="text-link">查看服務內容</span></a>
-              <a class="service-item" href="/services/security/"><h3>監視與門禁系統</h3><p>影像監控、門禁讀卡管制、對講系統與企業安全出入管理整合。</p><span class="text-link">查看服務內容</span></a>
-              <a class="service-item" href="/services/audiovisual/"><h3>視聽系統工程</h3><p>會議室影音顯示、投影與大型電視安裝、擴聲收音、視訊會議與控制系統。</p><span class="text-link">查看服務內容</span></a>
-              <a class="service-item" href="/services/bms-monitoring/"><h3>中央監控整合</h3><p>電力、設備、環境、空調與建築設備之集中監控平台與告警介面整合。</p><span class="text-link">查看服務內容</span></a>
-            </div>
+            {service_cards_html}
           </div>
         </section>
+        {single_window_band}
         """,
     )
     indexable_urls.append("/services/")
@@ -725,6 +783,22 @@ def build_all() -> list[str]:
             </div>
           </div>
         </section>
+        <section class="section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2>主要交付成果</h2>
+                <p>提供完整、可追溯的工程與系統文件，確保企業營運與後續維運順利銜接。</p>
+              </div>
+            </div>
+            <div class="grid-4">
+              <div class="service-item"><h3>工程圖說</h3><p>整合後之平、立、剖面圖與各系統點位配置圖，避免現場誤差。</p></div>
+              <div class="service-item"><h3>測試報告</h3><p>各系統功能驗證、網路連線測試與跨系統整合測試結果紀錄。</p></div>
+              <div class="service-item"><h3>系統標示</h3><p>配電盤、機櫃、線纜雙端編碼與標籤規則清冊，查修一目了然。</p></div>
+              <div class="service-item"><h3>交付文件（As-built）</h3><p>竣工圖說、設備清冊、保固資訊與操作維護指引完整移交。</p></div>
+            </div>
+          </div>
+        </section>
         """,
     )
     indexable_urls.append("/capabilities/")
@@ -909,21 +983,45 @@ def build_all() -> list[str]:
                 <div style="margin-bottom:28px;">
                   <img class="project-photo-hero" src="/assets/img/projects/{c_path.strip('/').split('/')[-1]}.webp" alt="{c_name} 完工實景" width="1280" height="720">
                 </div>
-                <div class="grid-2">
+                <div class="spec-bar" style="margin-bottom:36px;">
+                  <div class="spec-bar-item"><span>專案名稱</span><strong>{c_name}</strong></div>
+                  <div class="spec-bar-item"><span>空間規模</span><strong class="num">{c_scale}</strong></div>
+                  <div class="spec-bar-item"><span>整合窗口</span><strong>寬林單一窗口統籌</strong></div>
+                  <div class="spec-bar-item"><span>交付標準</span><strong>測試報告 ＋ As-built 竣工圖</strong></div>
+                </div>
+                <div class="grid-2" style="margin-bottom:44px;">
                   <div class="service-item">
-                    <h3>專案基本規格</h3>
-                    <table class="meta-table">
-                      <tr><th>專案名稱</th><td>{c_name}</td></tr>
-                      <tr><th>空間規模</th><td class="num">{c_scale}</td></tr>
+                    <h3>專案背景與介面挑戰</h3>
+                    <p>{c_bg}</p>
+                    <table class="meta-table" style="margin-top:12px;">
                       <tr><th>整合範圍</th><td>{c_scope}</td></tr>
                     </table>
                   </div>
                   <div class="service-item">
-                    <h3>專案背景與介面挑戰</h3>
-                    <p>{c_bg}</p>
-                    <h3 style="margin-top:16px;">整合方式與交付成果</h3>
+                    <h3>系統整合方式與成果</h3>
                     <p>{c_sol}</p>
                   </div>
+                </div>
+                <div>
+                  <h2 style="font-size:20px;margin:0 0 8px;">專案整合交付流程</h2>
+                  <div class="flow-strip">
+                    <div class="flow-node"><span>01</span>需求盤點</div>
+                    <div class="flow-node"><span>02</span>圖面整合</div>
+                    <div class="flow-node"><span>03</span>介面協調</div>
+                    <div class="flow-node"><span>04</span>分區施工</div>
+                    <div class="flow-node"><span>05</span>測試驗收</div>
+                    <div class="flow-node"><span>06</span>文件交付</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="container">
+                <div class="section-header"><div><h2>驗收與可維運交付標準</h2></div></div>
+                <div class="grid-3">
+                  <div class="service-item"><h3>系統穩定運作</h3><p>各機電與弱電系統完成整合測試，投入營運後穩定支撐企業日常使用需求。</p></div>
+                  <div class="service-item"><h3>標示清楚完善</h3><p>機櫃、配電盤、管線與端點皆依規範標示編號，大幅降低日後查修成本。</p></div>
+                  <div class="service-item"><h3>完整測試與竣工文件</h3><p>交付系統測試紀錄、點位清冊與竣工圖說（As-built），作為後續維運依據。</p></div>
                 </div>
               </div>
             </section>
