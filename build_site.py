@@ -1008,7 +1008,7 @@ def build_all() -> list[str]:
             <div class="grid-2">
               <div class="service-item">
                 <h3>專案需求諮詢表單</h3>
-                <form class="form-grid" data-contact-form novalidate>
+                <form class="form-grid" action="/api/contact" method="post" data-contact-form novalidate>
                   <div class="field">
                     <label for="company">公司名稱<span class="req">*</span></label>
                     <input id="company" name="company" type="text" required autocomplete="organization">

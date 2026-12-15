@@ -89,9 +89,9 @@
         return;
       }
 
-      // If a backend endpoint (e.g. Cloudflare Workers / Formspree) is configured, POST to it.
+      // POST to Cloudflare Pages Function (/api/contact)
       var endpoint = form.getAttribute("action");
-      if (endpoint && endpoint.indexOf("http") === 0) {
+      if (endpoint) {
         submitBtn.disabled = true;
         status.textContent = "正在送出需求，請稍候...";
         status.className = "form-status is-visible";
@@ -102,32 +102,41 @@
           headers: { Accept: "application/json" }
         })
           .then(function (res) {
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            status.textContent = "已收到您的專案需求，寬林窗口將於 1–2 個工作日內與您聯繫。";
-            status.className = "form-status is-visible is-success";
-            form.reset();
-            trackEvent("generate_lead", { form_id: "project_inquiry" });
+            return res.json().then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (result.ok && result.data && result.data.ok) {
+              status.textContent = "已收到您的專案需求並同步通知寬林窗口，將於 1–2 個工作日內與您聯繫。";
+              status.className = "form-status is-visible is-success";
+              form.reset();
+              trackEvent("generate_lead", { form_id: "project_inquiry" });
+              return;
+            }
+            if (result.data && result.data.error === "LINE_NOT_CONFIGURED") {
+              var subject = encodeURIComponent("[官網專案諮詢] " + company + " - " + spaceType);
+              var body = encodeURIComponent(
+                "公司名稱：" + company + "\n" +
+                "聯絡人：" + contact + "\n" +
+                "Email：" + email + "\n" +
+                "場域類型：" + spaceType + "\n" +
+                "需求說明：\n" + message
+              );
+              status.textContent = "正在為您開啟郵件軟體寄送至 jack@kuanlin.tw，或可直接撥打 02-2885-6669。";
+              status.className = "form-status is-visible is-success";
+              window.location.href = "mailto:jack@kuanlin.tw?subject=" + subject + "&body=" + body;
+              return;
+            }
+            throw new Error("submit failed");
           })
           .catch(function () {
-            status.textContent = "表單暫時無法送出，請直接來電 02-2885-6669 或寄信至 jack@kuanlin.tw。";
+            status.textContent = "表單暫時無法送出，請直接來電 02-2885-6669 或開啟陳冠璋數位名片聯繫。";
             status.className = "form-status is-visible is-error";
           })
           .finally(function () {
             submitBtn.disabled = false;
           });
-      } else {
-        // Fallback mailto handoff when backend endpoint is not yet bound
-        var subject = encodeURIComponent("[官網專案諮詢] " + company + " - " + spaceType);
-        var body = encodeURIComponent(
-          "公司名稱：" + company + "\n" +
-          "聯絡人：" + contact + "\n" +
-          "Email：" + email + "\n" +
-          "場域類型：" + spaceType + "\n" +
-          "需求說明：\n" + message
-        );
-        status.textContent = "表單後端尚未綁定，正在為您開啟郵件軟體寄送至 jack@kuanlin.tw，或可直接撥打 02-2885-6669。";
-        status.className = "form-status is-visible is-success";
-        window.location.href = "mailto:jack@kuanlin.tw?subject=" + subject + "&body=" + body;
       }
     });
   }
