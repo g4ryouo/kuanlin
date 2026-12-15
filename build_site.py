@@ -269,7 +269,7 @@ def build_all() -> list[str]:
                 <span class="text-link">了解電氣工程</span>
               </a>
               <a class="service-item" href="/services/network-cabling/">
-                <img class="service-thumb" src="/assets/img/projects/shinhsin-hq.webp" alt="企業商辦結構化佈線與工作站實景" width="640" height="400" loading="lazy">
+                <img class="service-thumb" src="/assets/img/projects/andes-rack.webp" alt="企業機櫃結構化佈線與整齊跳線工藝實景" width="640" height="400" loading="lazy">
                 <h3>結構化佈線</h3>
                 <p>企業網路、語音、光纖骨幹與資訊點位規劃、理線施工、測試與標示。</p>
                 <div class="service-tags"><span class="service-tag">網路佈線</span><span class="service-tag">光纖骨幹</span><span class="service-tag">測試標示</span></div>
@@ -734,7 +734,7 @@ def build_all() -> list[str]:
 
     service_photos = {
         "/services/electrical/": "/assets/img/projects/jarlly-hq.webp",
-        "/services/network-cabling/": "/assets/img/projects/shinhsin-hq.webp",
+        "/services/network-cabling/": "/assets/img/projects/andes-rack.webp",
         "/services/it-room/": "/assets/img/projects/quanta-storage.webp",
         "/services/security/": "/assets/img/services/security-reader.webp",
         "/services/audiovisual/": "/assets/img/services/av-conference.webp",
@@ -1004,7 +1004,32 @@ def build_all() -> list[str]:
             "建立標準化商空進場與施工檢核流程，配合總包與裝修團隊高效率施作，確保各據點如期開幕並維持一致的維運品質。",
         ),
     ]
+    case_galleries = {
+        "/projects/andes-hq/": [
+            ("/assets/img/projects/andes-rack.webp", "結構化佈線機櫃實景：紅白跳線整齊理線與編號標示"),
+            ("/assets/img/projects/andes-office.webp", "開放辦公區完工實景：工作站電力、網路與 LED 照明整合"),
+        ],
+        "/projects/jarlly-hq/": [
+            ("/assets/img/projects/jarlly-roughin.webp", "施工階段紀錄：隔間配電箱配置與強弱電線路同步預埋"),
+            ("/assets/img/projects/jarlly-office.webp", "全室完工實景：辦公工作站、照明與空調天花板整合交付"),
+        ],
+    }
+
     for c_path, c_name, c_title, c_desc, c_scale, c_scope, c_bg, c_sol in case_details:
+        gallery_html = ""
+        if c_path in case_galleries:
+            figs = "".join(
+                f'<figure class="gallery-figure" data-zoom-src="{src}" data-zoom-caption="{cap}">'
+                f'<img src="{src}" alt="{cap}" width="960" height="600" loading="lazy">'
+                f'<figcaption>{cap}（點擊放大）</figcaption></figure>'
+                for src, cap in case_galleries[c_path]
+            )
+            gallery_html = f"""
+                <div style="margin-top:44px;" data-reveal>
+                  <h2 style="font-size:20px;margin:0 0 6px;">現場工藝與完工實景圖組</h2>
+                  <p style="margin:0;font-size:14px;color:var(--muted);">點擊任一照片可放大檢視現場施工與交付細節。</p>
+                  <div class="gallery-grid">{figs}</div>
+                </div>"""
         render_page(
             path=c_path,
             title=c_title,
@@ -1052,6 +1077,7 @@ def build_all() -> list[str]:
                     <div class="flow-node"><span>06</span>文件交付</div>
                   </div>
                 </div>
+                {gallery_html}
               </div>
             </section>
             <section class="section">
