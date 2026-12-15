@@ -189,6 +189,8 @@ def render_page(
             <li><a href="/projects/">工程實績</a></li>
             <li><a href="/about/">關於寬林</a></li>
             <li><a href="/faq/">常見問題</a></li>
+            <li><a href="/guides/office-mep-elv-checklist/">商辦機弱電檢核指南</a></li>
+            <li><a href="/guides/it-room-planning/">企業機房規劃指南</a></li>
             <li><a href="/privacy/">隱私政策</a></li>
           </ul>
         </div>
@@ -764,8 +766,8 @@ def build_all() -> list[str]:
 
     project_cards = ""
     for slug, name, cats, space, scale, scope, drive_ref in projects_data:
-        link_open = f'<a class="project-card" href="/projects/{slug}/" data-category="{cats}">' if slug in ("andes-hq", "shinhsin-hq") else f'<div class="project-card" data-category="{cats}">'
-        link_close = '<span class="text-link">檢視案例詳情</span></a>' if slug in ("andes-hq", "shinhsin-hq") else '</div>'
+        link_open = f'<a class="project-card" href="/projects/{slug}/" data-category="{cats}">'
+        link_close = '<span class="text-link">檢視案例詳情</span></a>'
         project_cards += f"""
         {link_open}
           <img class="project-photo" src="/assets/img/projects/{slug}.webp" alt="{name} 工程實景" width="1280" height="800" loading="lazy">
@@ -829,6 +831,46 @@ def build_all() -> list[str]:
             "電氣工程、弱電系統、給排水監控、視聽整合",
             "多樓層企業總部空間改造與機弱電整合，需兼顧既有建築設備介面與新設辦公、會議空間的穩定運作需求。",
             "前期完成各樓層平面圖與系統介面核對，明確界定電力、弱電、給排水監控與視聽分工，依階段完成點位測試與竣工文件交付。",
+        ),
+        (
+            "/projects/tdk-hq/",
+            "東電化（TDK）總部",
+            "東電化（TDK）總部機電弱電整合｜工程實績｜寬林有限公司",
+            "東電化（TDK）總部 12F–13F 辦公空間機電工程、結構化佈線與會議室視聽系統整合案例。",
+            "企業總部｜12F–13F",
+            "機電工程、弱電系統、會議室視聽顯示整合",
+            "跨樓層外商企業總部建置，需在裝修工期內精準對接天花板照明迴路、工作站電力與高規格視訊會議室視聽設備。",
+            "寬林於圖面階段同步整合機電、弱電與視聽點位，統一進場排程並完成大型顯示器壁掛、訊號整合與全室點位測試交付。",
+        ),
+        (
+            "/projects/jarlly-hq/",
+            "兆利科技五股總部",
+            "兆利科技五股總部整合工程｜工程實績｜寬林有限公司",
+            "兆利科技五股總部電氣配電、弱電網路、視聽與會議系統整合工程實績。",
+            "企業總部空間",
+            "電氣工程、弱電系統、視聽與會議系統整合",
+            "科技製造業總部辦公與會議空間整體改造，涉及隔間配管、洗孔、照明配電與多系統弱電同步施作。",
+            "由單一窗口統籌現場各階段配管與線路佈建，配合裝修細清節點完成系統測試與操作交接，降低跨工種協調成本。",
+        ),
+        (
+            "/projects/quanta-storage/",
+            "廣明光電林口總部",
+            "廣明光電林口總部企業資訊機房建置（N+1・75kW）｜寬林有限公司",
+            "廣明光電林口總部企業資訊機房建置，採 N+1 設計策略、最大負載 75kW，整合電氣與弱電系統。",
+            "企業總部｜N+1 機房・最大負載 75kW",
+            "企業資訊機房建置、電氣工程、弱電系統整合",
+            "高可靠度企業核心機房建置需求，需嚴格控管雙迴路供電、最大 75kW 負載分配、接地與機房環控介面。",
+            "依 N+1 冗餘設計原則完成機櫃配置、電力盤與 UPS 介面整合、結構化佈線與環境監測測試，確保企業核心系統穩定運作。",
+        ),
+        (
+            "/projects/nitori-retail/",
+            "大型連鎖商業空間整合（宜得利／壽司郎）",
+            "大型連鎖商業空間機電弱電整合｜工程實績｜寬林有限公司",
+            "宜得利家居、壽司郎等大型連鎖商業空間之商空配電、照明、弱電網路與監視門禁系統整合實績。",
+            "大型連鎖商業空間｜多據點門市",
+            "商空配電與照明、弱電網路、監視門禁整合",
+            "連鎖零售與餐飲商空對開幕工期要求極高，需在有限時間內完成大面積照明軌道、收銀 POS 網路與全場影像監控。",
+            "建立標準化商空進場與施工檢核流程，配合總包與裝修團隊高效率施作，確保各據點如期開幕並維持一致的維運品質。",
         ),
     ]
     for c_path, c_name, c_title, c_desc, c_scale, c_scope, c_bg, c_sol in case_details:
@@ -1033,6 +1075,70 @@ def build_all() -> list[str]:
         """,
     )
     indexable_urls.append("/contact/")
+
+    # 17–18. B2B SEO 專業工程指南頁（高價值長尾入口）
+    guides = [
+        (
+            "/guides/office-mep-elv-checklist/",
+            "企業總部與商辦搬遷：機電與弱電工程介面檢核清單",
+            "商辦裝修機電與弱電工程檢核清單｜企業搬遷統包指南｜寬林有限公司",
+            "企業承租商辦或新建置總部前，必看的電力配電、結構化佈線、門禁消防連動、會議室視聽與空調介面檢核重點。",
+            [
+                ("一、進場前先確認「單一窗口」與圖面介面", "多數商辦延期都源於水電、網路、門禁、視聽與空調分開發包，導致天花板橋架打架、會議室漏留線槽或電盤容量不足。進場前應由整合廠商統一核對燈迴、插座、弱電與空調圖面。"),
+                ("二、電力與照明負載預留", "除了工作站插座與照明迴路，務必提前盤點茶水間高功率設備、事務機專插、資訊機房雙迴路與UPS負載，避免交屋後跳電。"),
+                ("三、結構化佈線與跨樓層骨幹", "多樓層企業總部應規劃光纖骨幹連接各樓層弱電箱，並要求施工團隊逐點測試、貼妥雙端編號標籤與交付點位竣工圖。"),
+                ("四、門禁、消防與視聽連動細節", "門禁電鎖須與大樓消防系統完成緊急釋放連動；會議室則應於木作封板前確認大型顯示器壁掛補強、桌面線盒與收音麥克風走線。"),
+            ],
+        ),
+        (
+            "/guides/it-room-planning/",
+            "企業資訊機房建置規劃指南：機櫃、UPS、接地與空調介面",
+            "企業資訊機房建置規劃指南｜配電、UPS 與環控規格｜寬林有限公司",
+            "規劃企業伺服器機房的四大核心介面：機櫃冷熱通道、雙迴路配電與 N+1 UPS 不斷電系統、接地工程與機房環境監控。",
+            [
+                ("一、空間承重、高架地板與機櫃動線", "確認大樓樓板承重限制，規劃合理的機櫃前後維修通道與冷熱通道動線，並依線材量設計高架地板下或上方橋架路由。"),
+                ("二、電力配電、UPS 與 N+1 冗餘策略", "依伺服器與網路設備總負載（例如 30kW–75kW）規劃專屬機房配電盤、雙迴路供電與 N+1 不斷電系統，確保單點異常不影響營運。"),
+                ("三、接地工程與結構化理線", "落實機櫃與設備接地，並以標準化跳線管理與編號標示維持機櫃內氣流順暢，大幅降低 IT 人員日後查修時間。"),
+                ("四、機房專用空調與環境監控告警", "協調空調夥伴規劃精密空調與備援切換，並整合溫濕度、漏水偵測與電力狀態至中央監控平台，異常即時告警。"),
+            ],
+        ),
+    ]
+    for g_path, g_h1, g_title, g_desc, g_sections in guides:
+        sec_html = "".join(
+            f'<div class="service-item"><h3>{sh}</h3><p>{sb}</p></div>'
+            for sh, sb in g_sections
+        )
+        render_page(
+            path=g_path,
+            title=g_title,
+            description=g_desc,
+            breadcrumbs=[("首頁", "/"), ("工程指南", g_path)],
+            body_html=f"""
+            <section class="page-head">
+              <div class="container">
+                <h1>{g_h1}</h1>
+                <p>{g_desc}</p>
+              </div>
+            </section>
+            <section class="section section-white">
+              <div class="container">
+                <div class="grid-2">{sec_html}</div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="container">
+                <div class="section-header">
+                  <div>
+                    <h2>正在規劃企業總部、商辦或資訊機房？</h2>
+                    <p>歡迎提供平面圖或空間坪數，由寬林協助盤點機電與弱電工程介面。</p>
+                  </div>
+                  <a class="btn btn-primary" href="/contact/" data-cta="guide_consult">預約專案需求討論</a>
+                </div>
+              </div>
+            </section>
+            """,
+        )
+        indexable_urls.append(g_path)
 
     # 16. 隱私政策 & 404
     render_page(
