@@ -317,10 +317,7 @@ def build_all() -> list[str]:
             </div>
             <div class="matrix matrix-2">
               <a class="cell" href="/projects/andes-hq/">
-                <div class="photo-slot">
-                  <strong>晶心科技新竹總部（實景照片整備中）</strong>
-                  <span>對應素材：Google Drive / 辦公室 / 晶心科技（52 張）</span>
-                </div>
+                <img class="project-photo" src="/assets/img/projects/andes-hq.webp" alt="晶心科技新竹總部機電與弱電系統整合實景" width="1280" height="800" loading="lazy">
                 <h3>晶心科技新竹總部</h3>
                 <table class="meta-table">
                   <tr><th>場域規模</th><td class="num">企業總部｜約 1,600 坪（7F–11F）</td></tr>
@@ -329,10 +326,7 @@ def build_all() -> list[str]:
                 <span class="cell-link">檢視案例說明</span>
               </a>
               <a class="cell" href="/projects/shinhsin-hq/">
-                <div class="photo-slot">
-                  <strong>欣欣天然氣中和總部（實景照片整備中）</strong>
-                  <span>對應素材：Google Drive / 辦公室 / 欣欣瓦斯（26 張）</span>
-                </div>
+                <img class="project-photo" src="/assets/img/projects/shinhsin-hq.webp" alt="欣欣天然氣中和總部辦公空間機電與弱電整合實景" width="1280" height="800" loading="lazy">
                 <h3>欣欣天然氣中和總部</h3>
                 <table class="meta-table">
                   <tr><th>場域規模</th><td class="num">企業總部｜約 1,500 坪（4F / 8F / 9F）</td></tr>
@@ -689,10 +683,7 @@ def build_all() -> list[str]:
         link_close = '<span class="cell-link">檢視案例詳情</span></a>' if slug in ("andes-hq", "shinhsin-hq") else '</div>'
         project_cards += f"""
         {link_open}
-          <div class="photo-slot">
-            <strong>{name}</strong>
-            <span>實景素材：{drive_ref}</span>
-          </div>
+          <img class="project-photo" src="/assets/img/projects/{slug}.webp" alt="{name} 工程實景" width="1280" height="800" loading="lazy">
           <h3>{name}</h3>
           <table class="meta-table">
             <tr><th>場域類型</th><td>{space}</td></tr>
@@ -770,6 +761,9 @@ def build_all() -> list[str]:
             </section>
             <section class="section section-subtle">
               <div class="container section-frame">
+                <div style="margin-bottom:28px;">
+                  <img class="project-photo-hero" src="/assets/img/projects/{c_path.strip('/').split('/')[-1]}.webp" alt="{c_name} 完工實景" width="1280" height="720">
+                </div>
                 <div class="matrix matrix-2">
                   <div class="cell">
                     <h3>專案基本規格</h3>
