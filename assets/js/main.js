@@ -92,17 +92,30 @@
     }, { passive: true });
   }
 
-  // Top scroll progress hairline
+  // Top scroll progress hairline + scrolled header elevation + desktop back-to-top
   var header = document.querySelector(".site-header");
+  var backTop = document.createElement("button");
+  backTop.type = "button";
+  backTop.className = "back-to-top";
+  backTop.textContent = "回到頂部";
+  backTop.setAttribute("aria-label", "回到頁面頂部");
+  backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  });
+  document.body.appendChild(backTop);
+
   if (header) {
     var prog = document.createElement("div");
     prog.className = "scroll-progress";
     prog.setAttribute("aria-hidden", "true");
     header.appendChild(prog);
     window.addEventListener("scroll", function () {
+      var y = window.scrollY;
       var docH = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
       prog.style.width = pct.toFixed(1) + "%";
+      header.classList.toggle("is-scrolled", y > 12);
+      backTop.classList.toggle("is-visible", y > 560);
     }, { passive: true });
   }
 
