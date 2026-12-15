@@ -311,6 +311,8 @@ h1, h2 {
 
 .hero-media {
   position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
 }
 
 .hero-photo {
@@ -319,21 +321,43 @@ h1, h2 {
   object-fit: cover;
   border-radius: var(--radius);
   background: var(--bg);
+  will-change: transform;
+  transition: transform 600ms var(--ease);
 }
 
-.hero-caption {
-  margin-top: 12px;
+/* Tactile Glassmorphism Architectural Caption Overlay */
+.hero-glass-badge {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 8px;
+  padding: 14px 18px;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--ink-secondary);
 }
 
-.hero-caption strong {
+.hero-glass-badge strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.hero-glass-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-right: 8px;
+  vertical-align: middle;
 }
 
 /* Subpage Header */
@@ -444,6 +468,13 @@ a.service-item:hover {
   border-top-color: var(--ink);
 }
 
+.service-thumb-wrap,
+.project-photo-wrap {
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--line);
+}
+
 .service-thumb {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -451,6 +482,24 @@ a.service-item:hover {
   border-radius: 6px;
   background: var(--line);
   margin-bottom: 4px;
+  transition: transform 480ms var(--ease);
+}
+
+a.service-item:hover .service-thumb {
+  transform: scale(1.035);
+}
+
+.project-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--line);
+  transition: transform 480ms var(--ease);
+}
+
+a.project-card:hover .project-photo {
+  transform: scale(1.03);
 }
 
 .service-tags {
@@ -719,27 +768,46 @@ a.service-item:hover {
   color: #a1a6ad;
 }
 
-/* Client Logo Wall */
-.logo-wall {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
+/* Infinite Seamless Client Logo Marquee */
+.marquee-viewport {
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: kuanlin-marquee 34s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes kuanlin-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 8px)); }
 }
 
 .logo-tile {
+  flex: 0 0 176px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 18px 16px;
-  height: 76px;
+  padding: 16px 18px;
+  height: 74px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 160ms var(--ease);
+  transition: border-color 180ms var(--ease), transform 180ms var(--ease);
 }
 
 .logo-tile:hover {
-  border-color: #cccccc;
+  border-color: var(--ink);
+  transform: translateY(-2px);
 }
 
 .logo-tile img {
@@ -750,12 +818,45 @@ a.service-item:hover {
   object-fit: contain;
 }
 
-@media (max-width: 1024px) {
-  .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Editorial Animated Diagram (diagram-design aesthetic) */
+.diagram-flow-line {
+  stroke-dasharray: 6 6;
+  animation: diagram-dash 1.8s linear infinite;
 }
 
-@media (max-width: 640px) {
-  .logo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.diagram-flow-line-rev {
+  stroke-dasharray: 6 6;
+  animation: diagram-dash-rev 1.8s linear infinite;
+}
+
+@keyframes diagram-dash {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes diagram-dash-rev {
+  to { stroke-dashoffset: 24; }
+}
+
+.diagram-node {
+  transition: fill 180ms var(--ease), stroke 180ms var(--ease);
+  cursor: default;
+}
+
+.diagram-node:hover rect {
+  stroke: var(--orange);
+  fill: #ffffff;
+}
+
+/* Restrained Single-Pass Scroll Reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Filter Bar */
@@ -996,5 +1097,7 @@ a.service-item:hover {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  .marquee-track { flex-wrap: wrap; width: auto; justify-content: center; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
 }

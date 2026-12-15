@@ -305,41 +305,117 @@ def build_all() -> list[str]:
               </a>
             </div>"""
 
-    single_window_band = """
+    editorial_diagram_svg = """
+            <div class="arch-diagram" data-reveal>
+              <svg viewBox="0 0 1120 360" role="img" aria-label="寬林 MEP 機電與 ELV 弱電單一窗口整合架構圖">
+                <defs>
+                  <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#f0f0f0" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="1120" height="360" fill="#ffffff"/>
+                <rect x="1" y="1" width="1118" height="358" fill="url(#bp-grid)" stroke="#e4e4e4"/>
+
+                <!-- Left column: MEP & Building Interfaces -->
+                <text x="36" y="42" font-size="13" font-weight="700" fill="#686b6f" letter-spacing="1.5">MEP 機電與協力介面</text>
+                <g class="diagram-node">
+                  <rect x="36" y="60" width="272" height="54" rx="4" fill="#fafafa" stroke="#d4d4d4"/>
+                  <text x="54" y="84" font-size="15" font-weight="700" fill="#1a1a1a">電氣配電與動力迴路</text>
+                  <text x="54" y="103" font-size="12" fill="#686b6f">盤體配置・照明控制・工作站電力</text>
+                </g>
+                <g class="diagram-node">
+                  <rect x="36" y="128" width="272" height="54" rx="4" fill="#fafafa" stroke="#d4d4d4"/>
+                  <text x="54" y="152" font-size="15" font-weight="700" fill="#1a1a1a">空調工程夥伴協作</text>
+                  <text x="54" y="171" font-size="12" fill="#686b6f">機電介面協調・機房精密空調對接</text>
+                </g>
+                <g class="diagram-node">
+                  <rect x="36" y="196" width="272" height="54" rx="4" fill="#fafafa" stroke="#d4d4d4"/>
+                  <text x="54" y="220" font-size="15" font-weight="700" fill="#1a1a1a">給排水與建築介面</text>
+                  <text x="54" y="239" font-size="12" fill="#686b6f">給排水監控・裝修封板時程配合</text>
+                </g>
+                <g class="diagram-node">
+                  <rect x="36" y="264" width="272" height="54" rx="4" fill="#fafafa" stroke="#d4d4d4"/>
+                  <text x="54" y="288" font-size="15" font-weight="700" fill="#1a1a1a">消防安全連動介面</text>
+                  <text x="54" y="307" font-size="12" fill="#686b6f">門禁緊急釋放・廣播告警銜接</text>
+                </g>
+
+                <!-- Animated converging flow lines (Left -> Center) -->
+                <path class="diagram-flow-line" d="M 308 87 C 358 87, 358 156, 408 156" fill="none" stroke="#0288d1" stroke-width="1.6"/>
+                <path class="diagram-flow-line" d="M 308 155 C 354 155, 360 172, 408 172" fill="none" stroke="#0288d1" stroke-width="1.6"/>
+                <path class="diagram-flow-line" d="M 308 223 C 354 223, 360 192, 408 192" fill="none" stroke="#2eab5a" stroke-width="1.6"/>
+                <path class="diagram-flow-line" d="M 308 291 C 358 291, 358 210, 408 210" fill="none" stroke="#a9582a" stroke-width="1.6"/>
+
+                <!-- Center Hub: Kuanlin Single Window -->
+                <rect x="408" y="64" width="304" height="232" rx="6" fill="#16181a"/>
+                <rect x="408" y="64" width="100" height="5" fill="#0288d1"/>
+                <rect x="508" y="64" width="76" height="5" fill="#ee8419"/>
+                <rect x="584" y="64" width="68" height="5" fill="#2eab5a"/>
+                <rect x="652" y="64" width="60" height="5" fill="#a9582a"/>
+
+                <text x="560" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="#ee8419" letter-spacing="2">SINGLE WINDOW</text>
+                <text x="560" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">寬林單一窗口整合中樞</text>
+                <line x1="444" y1="162" x2="676" y2="162" stroke="#33373b"/>
+                <text x="560" y="192" text-anchor="middle" font-size="14" fill="#d1d5db">01 圖面介面核對與分工界定</text>
+                <text x="560" y="218" text-anchor="middle" font-size="14" fill="#d1d5db">02 現場跨工種施工排程統籌</text>
+                <text x="560" y="244" text-anchor="middle" font-size="14" fill="#d1d5db">03 點位測試・標示・As-built 竣工圖</text>
+                <text x="560" y="278" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">系統可以很多，窗口只要一個</text>
+
+                <!-- Animated converging flow lines (Right -> Center) -->
+                <path class="diagram-flow-line-rev" d="M 712 156 C 762 156, 762 87, 812 87" fill="none" stroke="#ee8419" stroke-width="1.6"/>
+                <path class="diagram-flow-line-rev" d="M 712 172 C 760 172, 766 155, 812 155" fill="none" stroke="#ee8419" stroke-width="1.6"/>
+                <path class="diagram-flow-line-rev" d="M 712 192 C 760 192, 766 223, 812 223" fill="none" stroke="#0288d1" stroke-width="1.6"/>
+                <path class="diagram-flow-line-rev" d="M 712 210 C 762 210, 762 291, 812 291" fill="none" stroke="#2eab5a" stroke-width="1.6"/>
+
+                <!-- Right column: ELV Smart Systems -->
+                <text x="812" y="42" font-size="13" font-weight="700" fill="#686b6f" letter-spacing="1.5">ELV 弱電與智慧系統</text>
+                <g class="diagram-node">
+                  <rect x="812" y="60" width="272" height="54" rx="4" fill="#fafafa" stroke="#d4d4d4"/>
+                  <text x="830" y="84" font-size="15" font-weight="700" fill="#1a1a1a">結構化佈線與光纖骨幹</text>
+                  <text x="830" y="103" font-size="12" fill="#686b6f">Cat.6A 點位・橋架理線・測試報告</text>
+                </g>
+                <g class="diagram-node">
+                  <rect x="812" y="128" width="272" height="54" rx="4" fill="#fafafa" stroke="#d4d4d4"/>
+                  <text x="830" y="152" font-size="15" font-weight="700" fill="#1a1a1a">企業資訊機房建置</text>
+                  <text x="830" y="171" font-size="12" fill="#686b6f">機櫃配置・N+1 UPS・接地與環控</text>
+                </g>
+                <g class="diagram-node">
+                  <rect x="812" y="196" width="272" height="54" rx="4" fill="#fafafa" stroke="#d4d4d4"/>
+                  <text x="830" y="220" font-size="15" font-weight="700" fill="#1a1a1a">監視門禁與安全管制</text>
+                  <text x="830" y="239" font-size="12" fill="#686b6f">讀卡門禁・影像監控・對講系統</text>
+                </g>
+                <g class="diagram-node">
+                  <rect x="812" y="264" width="272" height="54" rx="4" fill="#fafafa" stroke="#d4d4d4"/>
+                  <text x="830" y="288" font-size="15" font-weight="700" fill="#1a1a1a">會議室視聽與中央監控</text>
+                  <text x="830" y="307" font-size="12" fill="#686b6f">大型顯示・視訊擴聲・設備告警平台</text>
+                </g>
+              </svg>
+            </div>"""
+
+    client_logos_items = """
+              <div class="logo-tile"><img src="/assets/img/clients/andes.webp" alt="晶心科技" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/tdk.webp" alt="東電化 TDK" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/shinhsin.webp" alt="欣欣天然氣" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/systex.webp" alt="精誠資訊" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/aurora.webp" alt="震旦集團" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/teamplus.webp" alt="互動資通" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/settour.webp" alt="東南旅行社" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/nitori.webp" alt="宜得利家居" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/sushiro.webp" alt="壽司郎" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/kurasushi.webp" alt="藏壽司" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/matsuya.webp" alt="松屋 Matsuya" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/ntut.webp" alt="國立臺北科技大學" loading="lazy"></div>"""
+
+    single_window_band = f"""
         <section class="section section-dark">
           <div class="container">
-            <div class="section-header">
+            <div class="section-header" data-reveal>
               <div>
                 <h2>系統可以很多，窗口只要一個</h2>
                 <p>寬林負責整體規劃、跨工種介面協調與測試交付，同步整合空調、給排水等專業協力夥伴。</p>
               </div>
               <a class="btn btn-secondary" href="/capabilities/" data-cta="band_capabilities">了解整合能力</a>
             </div>
-            <div class="window-strip">
-              <div class="window-group">
-                <h3>寬林核心執行（MEP ＋ ELV）</h3>
-                <div class="window-chips">
-                  <span class="window-chip">電氣配電</span>
-                  <span class="window-chip">照明控制</span>
-                  <span class="window-chip">結構化佈線</span>
-                  <span class="window-chip">資訊機房</span>
-                  <span class="window-chip">監視門禁</span>
-                  <span class="window-chip">視聽系統</span>
-                  <span class="window-chip">中央監控</span>
-                </div>
-              </div>
-              <div class="window-plus" aria-hidden="true">+</div>
-              <div class="window-group">
-                <h3>專業夥伴整合協作</h3>
-                <div class="window-chips">
-                  <span class="window-chip">空調工程協作</span>
-                  <span class="window-chip">給排水介面</span>
-                  <span class="window-chip">裝修封板配合</span>
-                  <span class="window-chip">消防連動介面</span>
-                </div>
-              </div>
-            </div>
-            <p class="window-foot">一站式整合規劃 ・ 工程介面協調 ・ 現場施工管理 ・ 完整測試與竣工交付</p>
+            {editorial_diagram_svg}
           </div>
         </section>"""
 
@@ -374,12 +450,10 @@ def build_all() -> list[str]:
               </div>
             </div>
             <div class="hero-media">
-              <div >
-                <img class="hero-photo" src="/assets/img/projects/andes-hq.webp" alt="晶心科技新竹總部機電與弱電系統整合實景" width="1280" height="960">
-              </div>
-              <div class="hero-caption">
-                <strong>晶心科技新竹總部（7F–11F）</strong>
-                <span>電氣・弱電・視聽・中央監控整合</span>
+              <img class="hero-photo" src="/assets/img/projects/andes-hq.webp" alt="晶心科技新竹總部機電與弱電系統整合實景" width="1280" height="960" data-parallax>
+              <div class="hero-glass-badge">
+                <span><i class="hero-glass-dot" aria-hidden="true"></i><strong>晶心科技新竹總部</strong>（7F–11F・約 1,600 坪）</span>
+                <span>電氣・弱電・視聽・中控</span>
               </div>
             </div>
           </div>
@@ -392,24 +466,16 @@ def build_all() -> list[str]:
                 <h2 style="font-size:18px;font-weight:700;color:var(--ink-secondary);">服務與合作企業場域實績</h2>
               </div>
             </div>
-            <div class="logo-wall" aria-label="合作企業客戶 Logo">
-              <div class="logo-tile"><img src="/assets/img/clients/andes.webp" alt="晶心科技" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/tdk.webp" alt="東電化 TDK" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/shinhsin.webp" alt="欣欣天然氣" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/systex.webp" alt="精誠資訊" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/aurora.webp" alt="震旦集團" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/teamplus.webp" alt="互動資通" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/settour.webp" alt="東南旅行社" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/nitori.webp" alt="宜得利家居" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/sushiro.webp" alt="壽司郎" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/kurasushi.webp" alt="藏壽司" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/matsuya.webp" alt="松屋 Matsuya" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/ntut.webp" alt="國立臺北科技大學" loading="lazy"></div>
+            <div class="marquee-viewport" aria-label="合作企業客戶 Logo 輪播牆">
+              <div class="marquee-track">
+                {client_logos_items}
+                <div style="display:contents;" aria-hidden="true">{client_logos_items}</div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section class="section section-white">
+        <section class="section section-white" data-reveal>
           <div class="container ">
             <div class="section-header">
               <div>
@@ -731,7 +797,7 @@ def build_all() -> list[str]:
         title="MEP＋ELV 整合能力與空調工程協作｜寬林有限公司",
         description="寬林以單一窗口整合機電工程、弱電系統與空調、給排水專業夥伴協作，明確界定工程責任與交付標準。",
         breadcrumbs=[("首頁", "/"), ("整合能力", "/capabilities/")],
-        body_html="""
+        body_html=f"""
         <section class="page-head">
           <div class="container ">
             <h1>系統可以很多，窗口只要一個</h1>
@@ -741,35 +807,8 @@ def build_all() -> list[str]:
         <section class="section section-white">
           <div class="container ">
             <div class="section-header"><div><h2>MEP ＋ ELV 單一窗口整合架構</h2><p>將分散於各工種的圖面、施工排程與測試介面，收斂至單一專案窗口統籌管理。</p></div></div>
-            <div class="arch-diagram" style="margin-bottom:32px;">
-              <svg viewBox="0 0 1120 300" role="img" aria-label="寬林 MEP 機電與 ELV 弱電單一窗口整合架構圖">
-                <rect x="1" y="1" width="1118" height="298" fill="#ffffff" stroke="#e5e7eb"/>
-                <rect x="28" y="36" width="320" height="228" fill="#fafafa" stroke="#d1d5db"/>
-                <text x="52" y="72" font-size="16" font-weight="700" fill="#123046">MEP 機電與建築設備介面</text>
-                <line x1="52" y1="88" x2="324" y2="88" stroke="#e5e7eb"/>
-                <text x="52" y="120" font-size="14" fill="#374151">• 高低壓配電、動力與盤體配置</text>
-                <text x="52" y="152" font-size="14" fill="#374151">• 辦公照明控制與插座迴路</text>
-                <text x="52" y="184" font-size="14" fill="#374151">• 空調工程（專業夥伴協作整合）</text>
-                <text x="52" y="216" font-size="14" fill="#374151">• 給排水工程介面協調</text>
-
-                <rect x="400" y="56" width="320" height="188" fill="#123046"/>
-                <rect x="400" y="56" width="320" height="5" fill="#ee8419"/>
-                <text x="560" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">寬林單一窗口整合交付</text>
-                <text x="560" y="142" text-anchor="middle" font-size="14" fill="#cbd5e1">需求盤點 → 圖面介面整合</text>
-                <text x="560" y="170" text-anchor="middle" font-size="14" fill="#cbd5e1">現場排程管理 → 測試驗收與竣工圖</text>
-                <text x="560" y="212" text-anchor="middle" font-size="13" font-weight="600" fill="#ee8419">系統可以很多，窗口只要一個</text>
-
-                <rect x="772" y="36" width="320" height="228" fill="#fafafa" stroke="#d1d5db"/>
-                <text x="796" y="72" font-size="16" font-weight="700" fill="#123046">ELV 弱電與智慧系統</text>
-                <line x1="796" y1="88" x2="1068" y2="88" stroke="#e5e7eb"/>
-                <text x="796" y="120" font-size="14" fill="#374151">• 結構化佈線與光纖骨幹</text>
-                <text x="796" y="152" font-size="14" fill="#374151">• 企業資訊機房與 UPS 環控</text>
-                <text x="796" y="184" font-size="14" fill="#374151">• 監視錄影與門禁讀卡系統</text>
-                <text x="796" y="216" font-size="14" fill="#374151">• 會議室視聽與中央監控平台</text>
-
-                <line x1="348" y1="150" x2="400" y2="150" stroke="#123046" stroke-width="2"/>
-                <line x1="720" y1="150" x2="772" y2="150" stroke="#123046" stroke-width="2"/>
-              </svg>
+            <div style="margin-bottom:36px;">
+              {editorial_diagram_svg}
             </div>
             <div class="grid-2">
               <div class="service-item">

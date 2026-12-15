@@ -59,6 +59,39 @@
     });
   }
 
+  // Restrained single-pass scroll reveal & subtle hero parallax (respects prefers-reduced-motion)
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  if (revealEls.length) {
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach(function (el) { el.classList.add("is-revealed"); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+      revealEls.forEach(function (el) { io.observe(el); });
+    }
+  }
+
+  var heroPhoto = document.querySelector("[data-parallax]");
+  if (heroPhoto && !reducedMotion && window.innerWidth >= 1024) {
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, 500);
+        heroPhoto.style.transform = "scale(1.04) translateY(" + (y * 0.04).toFixed(1) + "px)";
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
   // Contact form handling (structured lead capture)
   var form = document.querySelector("[data-contact-form]");
   if (form) {
