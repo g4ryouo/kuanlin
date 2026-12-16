@@ -762,15 +762,47 @@ def build_all() -> list[str]:
           <div class="container ">
             <div class="section-header">
               <div>
-                <h2>公司基本資訊</h2>
-                <p>歡迎預約場勘或寄送圖面討論專案範圍。</p>
+                <h2>服務區域與合作對象</h2>
+                <p>以台北士林為基地，服務大台北、桃園與新竹科技與商辦核心聚落，專注純 B2B 企業與商業空間工程。</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="service-item">
+                <h3>主要服務區域</h3>
+                <p>涵蓋<strong>台北市（士林、內湖、南港、信義、中山等商辦區）、新北市（中和、五股、林口、板橋、新店）、桃園市（青埔、龜山、中壢）及新竹縣市（竹科與企業總部聚落）</strong>；多據點連鎖商業空間亦可依專案需求跨區統籌施作。</p>
+              </div>
+              <div class="service-item">
+                <h3>團隊運作與管理模式</h3>
+                <p>採「核心技術自建 ＋ 專業協力夥伴整合」分工：由自有核心工程團隊專責跨樓層骨幹、機房機櫃與關鍵系統整合，並依案場規模調度長期合作的機電、空調與給排水協力團隊，由單一窗口統籌進度、品質與竣工文件交付。</p>
+              </div>
+              <div class="service-item">
+                <h3>主要服務對象</h3>
+                <p>企業總部業主、行政總務窗口、企業 IT 資訊主管、商業空間室內設計公司及工程總包商。無論是 300 坪以上商辦搬遷、破千坪跨樓層總部新建置或 N+1 企業資訊機房，皆可提供完整整合規劃。</p>
+              </div>
+              <div class="service-item">
+                <h3>承作範圍界線</h3>
+                <p>寬林專注於企業總部、商辦空間、廠辦空間、企業資訊機房與連鎖商業空間之機電（MEP）與弱電（ELV）系統整合；不承接一般住宅水電維修或零星居家裝修，確保團隊能量集中於企業專案。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container ">
+            <div class="section-header">
+              <div>
+                <h2>公司基本資訊與官方聯絡管道</h2>
+                <p>歡迎預約現場勘查，或直接提供空間平面圖討論機電與弱電整合範圍。</p>
               </div>
               <a class="btn btn-primary" href="/contact/" data-cta="about_consult">討論合作需求</a>
             </div>
-            <table class="meta-table" style="max-width:640px;">
+            <table class="meta-table" style="max-width:720px;">
               <tr><th>公司名稱</th><td>寬林有限公司（KUANLIN）</td></tr>
               <tr><th>統一編號</th><td class="num">23631768</td></tr>
-              <tr><th>公司地址</th><td>台北市士林區通河街 171 號 1 樓</td></tr>
+              <tr><th>實戰資歷</th><td>深耕逾 10 年｜累積超過 300 家企業與商空實戰經驗</td></tr>
+              <tr><th>服務區域</th><td>台北市、新北市、桃園市、新竹市、新竹縣</td></tr>
+              <tr><th>營業時間</th><td class="num">週一至週五 08:30–17:30</td></tr>
+              <tr><th>公司地址</th><td><a href="{GOOGLE_MAPS_URL}" target="_blank" rel="noopener" style="text-decoration:underline;">台北市士林區通河街 171 號 1 樓（Google 地圖）</a></td></tr>
+              <tr><th>專案窗口</th><td>陳冠璋（專案經理）｜<a href="https://jack.kuanlin.tw/" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;">開啟數位名片</a></td></tr>
               <tr><th>聯絡電話</th><td class="num"><a href="tel:+886228856669">02-2885-6669</a></td></tr>
               <tr><th>電子信箱</th><td><a href="mailto:jack@kuanlin.tw">jack@kuanlin.tw</a></td></tr>
             </table>
