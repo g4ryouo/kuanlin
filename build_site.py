@@ -559,8 +559,8 @@ def build_all() -> list[str]:
                   <span>跨 5 樓層總部整合實績</span>
                 </div>
                 <div class="kpi-item">
-                  <strong class="num" data-count-to="75" data-count-suffix="kW">75kW</strong>
-                  <span>N+1 企業機房負載實績</span>
+                  <strong class="num" data-count-to="300" data-count-suffix="+ 家">300+ 家</strong>
+                  <span>企業與商空實戰經驗</span>
                 </div>
                 <div class="kpi-item">
                   <strong class="num" data-count-to="6" data-count-suffix=" 大系統">6 大系統</strong>
