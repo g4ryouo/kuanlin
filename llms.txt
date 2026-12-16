@@ -32,6 +32,10 @@
 - [兆利科技五股總部](https://www.kuanlin.tw/projects/jarlly-hq/)：企業總部，電氣、弱電、視聽與會議系統整合。
 - [廣明光電林口總部](https://www.kuanlin.tw/projects/quanta-storage/)：企業資訊機房建置（N+1 設計策略，最大負載 75kW）、電氣與弱電系統整合。
 - [大型連鎖商業空間](https://www.kuanlin.tw/projects/nitori-retail/)：宜得利家居、壽司郎等連鎖商業空間之配電、照明、弱電網路與監視門禁整合。
+- [精誠資訊企業辦公空間](https://www.kuanlin.tw/projects/systex-office/)：開放辦公空間工作站配電、LED 照明與結構化網路佈線整合。
+- [互動資通企業總部](https://www.kuanlin.tw/projects/teamplus-hq/)：企業接待大廳與辦公區電氣照明、門禁管制與弱電系統整合。
+- [東南旅行社企業總部](https://www.kuanlin.tw/projects/settour-hq/)：大型開放辦公樓層工作站供電、結構化網路佈線與裸頂照明整合。
+- [CBD 商辦資訊機房](https://www.kuanlin.tw/projects/cbd-it-room/)：商辦高密度機櫃結構化佈線理線工藝與點位測試標示。
 
 ## 企業裝修前必讀工程指南與常見問題
 - [企業總部與商辦搬遷：機電與弱電工程介面檢核清單](https://www.kuanlin.tw/guides/office-mep-elv-checklist/)
