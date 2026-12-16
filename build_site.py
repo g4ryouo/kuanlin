@@ -555,20 +555,20 @@ def build_all() -> list[str]:
               </div>
               <div class="kpi-strip">
                 <div class="kpi-item">
-                  <strong class="num" data-count-to="1600" data-count-suffix=" 坪">1,600 坪</strong>
-                  <span>跨 5 樓層總部整合實績</span>
+                  <strong class="num" data-count-to="10" data-count-suffix="+ 年">10+ 年</strong>
+                  <span>深耕商辦機弱電實戰</span>
                 </div>
                 <div class="kpi-item">
                   <strong class="num" data-count-to="300" data-count-suffix="+ 家">300+ 家</strong>
                   <span>企業與商空實戰經驗</span>
                 </div>
                 <div class="kpi-item">
-                  <strong class="num" data-count-to="6" data-count-suffix=" 大系統">6 大系統</strong>
-                  <span>MEP＋ELV 一站整合</span>
+                  <strong class="num" data-count-to="1600" data-count-suffix=" 坪">1,600 坪</strong>
+                  <span>跨 5 樓層總部整合實績</span>
                 </div>
                 <div class="kpi-item">
                   <strong class="num" data-count-to="1" data-count-suffix=" 個窗口">1 個窗口</strong>
-                  <span>取代 5+ 家分包對接</span>
+                  <span>整合 6 大核心系統</span>
                 </div>
               </div>
             </div>
@@ -721,7 +721,7 @@ def build_all() -> list[str]:
         <section class="page-head">
           <div class="container ">
             <h1>從士林出發，把路走寬</h1>
-            <p>寬林專注於企業總部與商辦空間的機電與弱電系統整合，透過需求溝通、專業分工與跨系統介面管理，協助業主、設計公司與總包商有序推進每一項工程。</p>
+            <p>寬林深耕台北士林超過 10 年，累積超過 300 家企業與商空實戰經驗，專注於企業總部與商辦空間的機電與弱電系統整合，透過需求溝通、專業分工與跨系統介面管理，協助業主、設計公司與總包商有序推進每一項工程。</p>
           </div>
         </section>
         <section class="section section-white">
