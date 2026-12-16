@@ -105,6 +105,7 @@
             </div>
             
             <div class="arch-diagram" data-reveal>
+              <div class="arch-diagram-desktop">
               <svg viewBox="0 0 1120 360" role="img" aria-label="寬林 MEP 機電與 ELV 弱電單一窗口整合架構圖">
                 <defs>
                   <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -187,6 +188,49 @@
                   <text x="830" y="307" font-size="12" fill="#686b6f">大型顯示・視訊擴聲・設備告警平台</text>
                 </g>
               </svg>
+              </div>
+
+              <div class="arch-diagram-mobile" aria-label="寬林 MEP 機電與 ELV 弱電單一窗口整合架構（行動版）">
+                <p class="m-diag-group-label">MEP 機電與協力介面</p>
+                <div class="m-diag-grid">
+                  <div class="m-diag-node"><strong>電氣配電與動力</strong><span>盤體・照明・工作站電力</span></div>
+                  <div class="m-diag-node"><strong>空調夥伴協作</strong><span>機電介面・機房精密空調</span></div>
+                  <div class="m-diag-node"><strong>給排水與建築介面</strong><span>給排水監控・裝修封板配合</span></div>
+                  <div class="m-diag-node"><strong>消防安全連動</strong><span>門禁緊急釋放・告警銜接</span></div>
+                </div>
+
+                <svg class="m-diag-connectors" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="diagram-flow-line" d="M 80 0 C 80 18, 130 14, 145 30" fill="none" stroke="#0288d1" stroke-width="1.6"/>
+                  <path class="diagram-flow-line" d="M 240 0 C 240 18, 190 14, 175 30" fill="none" stroke="#2eab5a" stroke-width="1.6"/>
+                </svg>
+
+                <div class="m-diag-hub">
+                  <div class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <div class="m-diag-hub-body">
+                    <div class="m-diag-hub-tag">SINGLE WINDOW</div>
+                    <h3>寬林單一窗口整合中樞</h3>
+                    <ul class="m-diag-hub-list">
+                      <li>01 圖面介面核對與分工界定</li>
+                      <li>02 現場跨工種施工排程統籌</li>
+                      <li>03 點位測試・標示・As-built 竣工圖</li>
+                    </ul>
+                    <p class="m-diag-hub-foot">系統可以很多，窗口只要一個</p>
+                  </div>
+                </div>
+
+                <svg class="m-diag-connectors" viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="diagram-flow-line-rev" d="M 145 0 C 130 16, 80 12, 80 30" fill="none" stroke="#ee8419" stroke-width="1.6"/>
+                  <path class="diagram-flow-line-rev" d="M 175 0 C 190 16, 240 12, 240 30" fill="none" stroke="#0288d1" stroke-width="1.6"/>
+                </svg>
+
+                <p class="m-diag-group-label">ELV 弱電與智慧系統</p>
+                <div class="m-diag-grid">
+                  <div class="m-diag-node"><strong>結構化佈線與光纖</strong><span>Cat.6A・橋架理線・測試</span></div>
+                  <div class="m-diag-node"><strong>企業資訊機房</strong><span>機櫃・N+1 UPS・環控</span></div>
+                  <div class="m-diag-node"><strong>監視門禁系統</strong><span>讀卡門禁・影像監控</span></div>
+                  <div class="m-diag-node"><strong>視聽與中央監控</strong><span>大型顯示・擴聲・設備告警</span></div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

@@ -1091,7 +1091,100 @@ a.project-card:hover .project-photo {
   padding: 24px;
 }
 
+.arch-diagram-desktop { display: block; }
+.arch-diagram-mobile { display: none; }
+
 .arch-diagram svg { width: 100%; height: auto; display: block; }
+
+/* Mobile vertical converging diagram (zero horizontal scroll) */
+.m-diag-group-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.m-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-diag-node {
+  background: var(--bg);
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  padding: 10px 10px;
+}
+
+.m-diag-node strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.m-diag-node span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+  margin-top: 3px;
+}
+
+.m-diag-connectors {
+  width: 100%;
+  height: 30px;
+  display: block;
+}
+
+.m-diag-hub {
+  background: var(--dark);
+  color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.m-diag-hub-body {
+  padding: 16px 14px 18px;
+}
+
+.m-diag-hub-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.16em;
+  margin-bottom: 4px;
+}
+
+.m-diag-hub h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.m-diag-hub-list {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #33373b;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: #d1d5db;
+}
+
+.m-diag-hub-foot {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
 
 /* FAQ Accordion */
 .faq-list { border-top: 1px solid var(--line); }
@@ -1397,15 +1490,13 @@ a.project-card:hover .project-photo {
   .grid-4 .service-item h3 { font-size: 16px; }
   .grid-4 .service-item p { font-size: 13px; line-height: 1.5; }
 
-  /* Compact horizontal scroll for architectural diagram on mobile */
+  /* Switch to zero-scroll vertical architectural diagram on mobile */
   .arch-diagram {
-    padding: 12px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    padding: 16px 14px;
+    overflow-x: visible;
   }
-  .arch-diagram svg {
-    min-width: 680px;
-  }
+  .arch-diagram-desktop { display: none; }
+  .arch-diagram-mobile { display: block; }
 
   /* Compact Direct Bar & 2-column mobile Footer (cuts huge vertical tail) */
   .direct-bar { padding: 28px 0; }
