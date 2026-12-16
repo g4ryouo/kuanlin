@@ -1,0 +1,40 @@
+# 寬林有限公司（KUANLIN）
+
+> 台灣專注於企業總部、商辦空間、廠辦空間與企業資訊機房的 **機電（MEP）與弱電（ELV）系統整合商**。總部位於台北市士林區，服務範圍涵蓋台北市、新北市、桃園市、新竹市與新竹縣。核心主張：「系統可以很多，窗口只要一個。」
+
+## 企業基本資料
+- **公司全名**：寬林有限公司（KUANLIN）
+- **統一編號**：23631768
+- **服務定位**：純 B2B 企業工程整合（企業總部、商辦空間、廠辦、資訊機房、大型連鎖商業空間；不承接一般住宅維修或智能居家）
+- **服務地區**：台北市、新北市、桃園市、新竹市、新竹縣
+- **公司地址**：台北市士林區通河街 171 號 1 樓
+- **聯絡電話**：02-2885-6669
+- **專案窗口**：陳冠璋（專案經理）｜手機 0928-055-351｜Email：jack@kuanlin.tw｜數位名片：https://jack.kuanlin.tw/
+- **官方網站**：https://www.kuanlin.tw/
+- **Google 商家檔案**：https://www.google.com/maps/place/%E5%AF%AC%E6%9E%97%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0xe6869320367d981c
+
+## 六大核心工程服務
+- [電氣工程](https://www.kuanlin.tw/services/electrical/)：高低壓配電、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。
+- [結構化佈線](https://www.kuanlin.tw/services/network-cabling/)：跨樓層光纖骨幹、Cat.6 / Cat.6A 資訊點位、天花板橋架理線、機櫃整線、儀器測試報告與編號標示。
+- [企業資訊機房](https://www.kuanlin.tw/services/it-room/)：伺服器與網路機櫃規劃、冷熱通道、雙迴路供電、N+1 UPS 不斷電系統、接地工程與機房環控介面。
+- [監視與門禁系統](https://www.kuanlin.tw/services/security/)：分級門禁讀卡管制、影像監控、對講系統與大樓消防緊急釋放連動介面。
+- [視聽系統工程](https://www.kuanlin.tw/services/audiovisual/)：企業會議室大型商用顯示器、投影安裝、擴聲收音、視訊會議與訊號環控整合。
+- [中央監控整合](https://www.kuanlin.tw/services/bms-monitoring/)：電力盤、空調、給排水與機房環境溫濕度集中監控與異常告警平台。
+
+## 跨工種單一窗口整合能力
+- [MEP＋ELV 系統整合能力](https://www.kuanlin.tw/capabilities/)：寬林以單一專案窗口統籌機電與弱電系統，並與專業協力夥伴整合**空調工程**與**給排水工程**介面，解決企業分開發包導致的圖面衝突、工期延誤與責任推諉。
+- **標準化交付文件**：整合工程圖說、點位與系統測試報告、雙端線纜與盤體標示清冊、完整竣工圖說（As-built）與操作維護指引。
+
+## 代表企業總部與商辦工程實績
+- [晶心科技新竹總部](https://www.kuanlin.tw/projects/andes-hq/)：企業總部，約 1,600 坪（7F–11F），電氣工程、弱電結構化佈線、視聽系統與中央監控整合。
+- [欣欣天然氣中和總部](https://www.kuanlin.tw/projects/shinhsin-hq/)：企業總部，約 1,500 坪（4F / 8F / 9F），電氣、弱電、給排水監控與視聽整合。
+- [東電化（TDK）總部](https://www.kuanlin.tw/projects/tdk-hq/)：企業總部（12F–13F），機電工程、弱電系統與會議室視聽顯示整合。
+- [兆利科技五股總部](https://www.kuanlin.tw/projects/jarlly-hq/)：企業總部，電氣、弱電、視聽與會議系統整合。
+- [廣明光電林口總部](https://www.kuanlin.tw/projects/quanta-storage/)：企業資訊機房建置（N+1 設計策略，最大負載 75kW）、電氣與弱電系統整合。
+- [大型連鎖商業空間](https://www.kuanlin.tw/projects/nitori-retail/)：宜得利家居、壽司郎等連鎖商業空間之配電、照明、弱電網路與監視門禁整合。
+
+## 企業裝修前必讀工程指南與常見問題
+- [企業總部與商辦搬遷：機電與弱電工程介面檢核清單](https://www.kuanlin.tw/guides/office-mep-elv-checklist/)
+- [企業資訊機房建置規劃指南：機櫃、UPS、接地與空調介面](https://www.kuanlin.tw/guides/it-room-planning/)
+- [常見問題 FAQ](https://www.kuanlin.tw/faq/)
+- [線上專案需求諮詢](https://www.kuanlin.tw/contact/)

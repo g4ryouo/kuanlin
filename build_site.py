@@ -24,6 +24,28 @@ ORG_SCHEMA = {
     "image": f"{SITE_URL}/assets/img/og-cover.png",
     "telephone": "+886-2-2885-6669",
     "email": "jack@kuanlin.tw",
+    "taxID": "23631768",
+    "description": "專注於企業總部、商辦空間與廠辦之機電（MEP）與弱電（ELV）系統整合工程，以單一窗口提供電氣、結構化佈線、企業資訊機房、監視門禁、視聽系統、中央監控與空調夥伴協作整合交付。",
+    "knowsAbout": [
+        "商辦機電工程 (MEP)",
+        "企業弱電系統整合 (ELV)",
+        "結構化佈線與光纖骨幹",
+        "企業資訊機房建置 (N+1 UPS 與環控)",
+        "企業監視與門禁讀卡系統",
+        "會議室視聽與視訊系統整合",
+        "商辦中央監控系統 (BMS)",
+        "空調與給排水工程介面協作",
+        "As-built 竣工圖與測試報告交付",
+    ],
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "name": "陳冠璋（專案經理）",
+        "telephone": "+886-2-2885-6669",
+        "email": "jack@kuanlin.tw",
+        "areaServed": "TW",
+        "availableLanguage": ["zh-Hant"],
+    },
     "hasMap": GOOGLE_MAPS_URL,
     "sameAs": [
         "https://jack.kuanlin.tw/",
@@ -85,6 +107,8 @@ def render_page(
     breadcrumbs: list[tuple[str, str]] | None = None,
     extra_schema: list[dict] | None = None,
     noindex: bool = False,
+    og_image: str | None = None,
+    preload_hero: str | None = None,
 ) -> None:
     canonical = f"{SITE_URL}{path}"
     schemas = [ORG_SCHEMA]
@@ -133,7 +157,9 @@ def render_page(
         )
         bc_html = f'<nav class="breadcrumb" aria-label="麵包屑導覽"><div class="container"><ol>{items}</ol></div></nav>'
 
-    robots_meta = '<meta name="robots" content="noindex, nofollow">' if noindex else '<meta name="robots" content="index, follow">'
+    robots_meta = '<meta name="robots" content="noindex, nofollow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
+    og_img_url = f"{SITE_URL}{og_image}" if og_image else f"{SITE_URL}/assets/img/og-cover.png"
+    preload_tag = f'<link rel="preload" as="image" href="{preload_hero}" fetchpriority="high">' if preload_hero else ""
 
     direct_bar_html = ""
     if path not in ("/contact/", "/404.html"):
@@ -162,14 +188,23 @@ def render_page(
   {robots_meta}
   <meta name="google-site-verification" content="{GSC_META_CONTENT}">
   <link rel="canonical" href="{canonical}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="寬林有限公司">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="{SITE_URL}/assets/img/og-cover.png">
+  <meta property="og:image" content="{og_img_url}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{description}">
+  <meta name="twitter:image" content="{og_img_url}">
+  {preload_tag}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
@@ -506,6 +541,7 @@ def build_all() -> list[str]:
         path="/",
         title="寬林有限公司｜企業總部與商辦機電・弱電系統整合",
         description="寬林聚焦企業總部及商辦空間的機電（MEP）與弱電（ELV）系統整合，以單一窗口協調電力、佈線、機房、門禁、視聽、中控與空調介面，提供完整專案交付。",
+        preload_hero="/assets/img/projects/andes-hq.webp",
         body_html=f"""
         <section class="hero">
           <div class="container hero-grid">
@@ -1143,11 +1179,22 @@ def build_all() -> list[str]:
                   <p style="margin:0;font-size:14px;color:var(--muted);">點擊任一照片可放大檢視現場施工與交付細節。</p>
                   <div class="gallery-grid">{figs}</div>
                 </div>"""
+        slug_id = c_path.strip('/').split('/')[-1]
         render_page(
             path=c_path,
             title=c_title,
             description=c_desc,
+            og_image=f"/assets/img/projects/{slug_id}.webp",
             breadcrumbs=[("首頁", "/"), ("工程實績", "/projects/"), (c_name, c_path)],
+            extra_schema=[{
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": c_title,
+                "description": c_desc,
+                "image": f"{SITE_URL}/assets/img/projects/{slug_id}.webp",
+                "author": {"@type": "Organization", "name": "寬林有限公司", "url": SITE_URL},
+                "publisher": {"@type": "Organization", "name": "寬林有限公司", "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/img/kuanlin-logo.png"}},
+            }],
             body_html=f"""
             <section class="page-head">
               <div class="container ">
@@ -1504,7 +1551,24 @@ def write_seo_files(urls: list[str]) -> None:
     robots = f"""User-agent: *
 Allow: /
 
+# Explicitly allow major AI Search / GEO crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: {SITE_URL}/sitemap.xml
+# AI-readable company summary: {SITE_URL}/llms.txt
 """
     with open(os.path.join(BASE_DIR, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
