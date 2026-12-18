@@ -200,7 +200,8 @@ def render_page(
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fafafa">
   <title>{title}</title>
   <meta name="description" content="{description}">
   {robots_meta}
@@ -1744,13 +1745,15 @@ def build_all() -> list[str]:
             """
             <div style="margin-top:40px;">
               <h2 style="font-size:20px;margin:0 0 12px;">分開發包 vs. 寬林單一窗口整合比較</h2>
-              <table class="meta-table">
+              <div class="table-scroll">
+              <table class="meta-table meta-table-compare">
                 <tr><th>比較項目</th><td><strong>傳統分開發包（多家廠商）</strong></td><td><strong>寬林單一窗口（MEP＋ELV 整合）</strong></td></tr>
                 <tr><th>圖面介面協調</th><td>水電、弱電、視聽、空調各自繪圖，封板前才發現衝突</td><td>進場前統一疊圖核對，先消滅管線打架與漏項</td></tr>
                 <tr><th>施工進度與責任</th><td>工期延誤易互推責任，業主與設計師溝通成本高</td><td>單一專案窗口統籌排程，明確界定分工與驗收節點</td></tr>
                 <tr><th>機櫃與盤體工藝</th><td>各系統各自拉線，機櫃雜亂且缺少統一編號</td><td>魔鬼氈分束理線、配電盤與弱電雙端一致編碼標示</td></tr>
                 <tr><th>竣工文件與維運</th><td>文件分散零碎，日後查修找不到原始負責廠商</td><td>完整交付點位測試報告、清冊與 As-built 竣工圖說</td></tr>
               </table>
+              </div>
             </div>
             <div style="margin-top:36px;">
               <h2 style="font-size:20px;margin:0 0 12px;">商辦工程三階段關鍵檢核點</h2>
@@ -1788,13 +1791,15 @@ def build_all() -> list[str]:
             """
             <div style="margin-top:40px;">
               <h2 style="font-size:20px;margin:0 0 12px;">企業資訊機房規模與架構配置參考表</h2>
-              <table class="meta-table">
+              <div class="table-scroll">
+              <table class="meta-table meta-table-compare">
                 <tr><th>規劃項目</th><td><strong>中小型商辦機房（約 10–30kW）</strong></td><td><strong>企業總部核心機房（約 30–75kW）</strong></td></tr>
                 <tr><th>供電與 UPS 策略</th><td>機房專用獨立配電盤 ＋ 單組在線式 UPS（預留旁路）</td><td>A/B 雙迴路供電 ＋ N+1 模組化 UPS ＋ 雙路 PDU</td></tr>
                 <tr><th>機櫃與氣流配置</th><td>2–6 座標準 42U 機櫃，重視前後散熱動線與盲板封閉</td><td>高密度機櫃群、明確冷熱通道區隔與高架地板下送風</td></tr>
                 <tr><th>網路骨幹佈線</th><td>Cat.6A 水平匯聚 ＋ 樓層多模光纖骨幹</td><td>跨樓層雙路由光纖骨幹 ＋ 高密度魔鬼氈理線架</td></tr>
                 <tr><th>空調與環境監控</th><td>獨立分離式／機房空調（1 主 1 備）＋ 溫濕度與漏水告警</td><td>精密空調 N+1 備援 ＋ 整合電力／UPS／門禁中央監控</td></tr>
               </table>
+              </div>
             </div>
             """,
             [

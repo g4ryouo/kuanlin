@@ -35,6 +35,7 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -48,8 +49,14 @@ body {
 }
 
 img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; text-decoration: none; }
+a { color: inherit; text-decoration: none; touch-action: manipulation; }
 button, input, select, textarea { font: inherit; color: inherit; }
+button, [role="button"], .btn, .nav-cta, .filter-btn, .mobile-pill-tab, .mobile-dock a, .lightbox-close, summary {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
 
 :focus-visible {
   outline: 2px solid var(--blue);
@@ -111,10 +118,12 @@ p {
   left: 0;
   bottom: -1px;
   height: 2px;
-  width: 0%;
+  width: 100%;
   background: linear-gradient(90deg, var(--blue) 0%, var(--orange) 55%, var(--green) 100%);
   pointer-events: none;
-  transition: width 60ms linear;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 /* Native Editorial Photo Lightbox */
@@ -123,13 +132,40 @@ p {
   border: 0;
   background: transparent;
   max-width: min(92vw, 1120px);
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow: visible;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease), overlay 200ms allow-discrete, display 200ms allow-discrete;
+}
+
+.lightbox-dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@starting-style {
+  .lightbox-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 
 .lightbox-dialog::backdrop {
   background: rgba(16, 18, 20, 0.82);
   backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 200ms var(--ease), overlay 200ms allow-discrete, display 200ms allow-discrete;
+}
+
+.lightbox-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .lightbox-dialog[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 .lightbox-inner {
@@ -142,7 +178,7 @@ p {
 .lightbox-inner img {
   display: block;
   max-width: 100%;
-  max-height: 76vh;
+  max-height: 76dvh;
   object-fit: contain;
   border-radius: 6px;
 }
@@ -1242,7 +1278,7 @@ a.project-card:hover .project-photo {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
-  font-size: 15px;
+  font-size: 16px;
   transition: border-color 160ms var(--ease), background 160ms var(--ease);
 }
 
@@ -1419,6 +1455,7 @@ a.project-card:hover .project-photo {
     display: flex;
     gap: 6px;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     padding-bottom: 12px;
     margin-bottom: 8px;
@@ -1457,6 +1494,7 @@ a.project-card:hover .project-photo {
   .mobile-carousel {
     display: flex !important;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     gap: 14px;
     padding-bottom: 8px;
@@ -1516,6 +1554,60 @@ a.project-card:hover .project-photo {
 
   .grid-2, .grid-3, .form-grid { grid-template-columns: 1fr; gap: 22px; }
   .panel { padding: 20px; }
+}
+
+/* Responsive comparison tables & tactile press feedback (emil-design-eng + mobile-native) */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.meta-table-compare {
+  min-width: 560px;
+}
+
+.meta-table-compare th,
+.meta-table-compare td {
+  padding: 11px 14px 11px 0;
+}
+
+.nav-cta,
+.filter-btn,
+.mobile-pill-tab,
+.mobile-dock a,
+.lightbox-close,
+.back-to-top {
+  transition: transform 120ms var(--ease), background 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease), opacity 200ms var(--ease);
+}
+
+.nav-cta:active,
+.filter-btn:active,
+.mobile-pill-tab:active,
+.mobile-dock a:active,
+.lightbox-close:active,
+.back-to-top:active {
+  transform: scale(0.97);
+}
+
+/* Prevent sticky hover lift/zoom on touch-only devices */
+@media (hover: none) {
+  .gallery-figure:hover img,
+  a.service-item:hover .service-thumb,
+  a.project-card:hover .project-photo {
+    transform: none;
+  }
+  a.service-item:hover {
+    border-color: var(--line);
+  }
+  .btn-primary:hover {
+    background: var(--ink);
+  }
+  .btn-secondary:hover {
+    background: var(--surface);
+    border-color: var(--line);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

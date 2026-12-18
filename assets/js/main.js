@@ -113,8 +113,8 @@
     window.addEventListener("scroll", function () {
       var y = window.scrollY;
       var docH = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
-      prog.style.width = pct.toFixed(1) + "%";
+      var pct = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+      prog.style.transform = "scaleX(" + pct.toFixed(4) + ")";
       header.classList.toggle("is-scrolled", y > 12);
       backTop.classList.toggle("is-visible", y > 560);
     }, { passive: true });

@@ -2,7 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fafafa">
   <title>企業資訊機房建置規劃指南｜配電、N+1 UPS 與環控規格｜寬林有限公司</title>
   <meta name="description" content="規劃企業伺服器機房的完整實務指南：樓板承重、冷熱通道、雙迴路配電、N+1 UPS 不斷電系統（10kW–75kW）、等電位接地、精密空調與環控告警介面。">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -92,13 +93,15 @@
                 
             <div style="margin-top:40px;">
               <h2 style="font-size:20px;margin:0 0 12px;">企業資訊機房規模與架構配置參考表</h2>
-              <table class="meta-table">
+              <div class="table-scroll">
+              <table class="meta-table meta-table-compare">
                 <tr><th>規劃項目</th><td><strong>中小型商辦機房（約 10–30kW）</strong></td><td><strong>企業總部核心機房（約 30–75kW）</strong></td></tr>
                 <tr><th>供電與 UPS 策略</th><td>機房專用獨立配電盤 ＋ 單組在線式 UPS（預留旁路）</td><td>A/B 雙迴路供電 ＋ N+1 模組化 UPS ＋ 雙路 PDU</td></tr>
                 <tr><th>機櫃與氣流配置</th><td>2–6 座標準 42U 機櫃，重視前後散熱動線與盲板封閉</td><td>高密度機櫃群、明確冷熱通道區隔與高架地板下送風</td></tr>
                 <tr><th>網路骨幹佈線</th><td>Cat.6A 水平匯聚 ＋ 樓層多模光纖骨幹</td><td>跨樓層雙路由光纖骨幹 ＋ 高密度魔鬼氈理線架</td></tr>
                 <tr><th>空調與環境監控</th><td>獨立分離式／機房空調（1 主 1 備）＋ 溫濕度與漏水告警</td><td>精密空調 N+1 備援 ＋ 整合電力／UPS／門禁中央監控</td></tr>
               </table>
+              </div>
             </div>
             
               </div>
