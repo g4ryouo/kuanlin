@@ -38,7 +38,9 @@
 - [CBD 商辦資訊機房](https://www.kuanlin.tw/projects/cbd-it-room/)：商辦高密度機櫃結構化佈線理線工藝與點位測試標示。
 
 ## 企業裝修前必讀工程指南與常見問題
+- [工程規劃指南總覽](https://www.kuanlin.tw/guides/)
 - [企業總部與商辦搬遷：機電與弱電工程介面檢核清單](https://www.kuanlin.tw/guides/office-mep-elv-checklist/)
 - [企業資訊機房建置規劃指南：機櫃、UPS、接地與空調介面](https://www.kuanlin.tw/guides/it-room-planning/)
 - [常見問題 FAQ](https://www.kuanlin.tw/faq/)
 - [線上專案需求諮詢](https://www.kuanlin.tw/contact/)
+- [完整 AI 知識庫（llms-full.txt）](https://www.kuanlin.tw/llms-full.txt)

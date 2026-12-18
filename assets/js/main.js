@@ -47,6 +47,7 @@
     filterBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var target = btn.getAttribute("data-filter");
+        trackEvent("project_filter", { filter_category: target, page_path: window.location.pathname });
         filterBtns.forEach(function (b) {
           b.setAttribute("aria-pressed", String(b === btn));
         });
@@ -209,6 +210,31 @@
     }, { passive: true });
   });
 
+  // FAQ accordion expand tracking + Guide 75% read depth tracking
+  document.querySelectorAll("details.faq-item").forEach(function (det) {
+    det.addEventListener("toggle", function () {
+      if (det.open) {
+        var summary = det.querySelector("summary");
+        trackEvent("faq_toggle", {
+          question: summary ? summary.textContent.trim().slice(0, 80) : "",
+          page_path: window.location.pathname
+        });
+      }
+    });
+  });
+
+  if (window.location.pathname.indexOf("/guides/") === 0 && window.location.pathname !== "/guides/") {
+    var guideReadSent = false;
+    window.addEventListener("scroll", function () {
+      if (guideReadSent) return;
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (docH > 0 && (window.scrollY / docH) >= 0.75) {
+        guideReadSent = true;
+        trackEvent("guide_read", { page_path: window.location.pathname });
+      }
+    }, { passive: true });
+  }
+
   // Contact form handling (structured lead capture)
   var form = document.querySelector("[data-contact-form]");
   if (form) {
@@ -275,6 +301,8 @@
               );
               status.textContent = "正在為您開啟郵件軟體寄送至 jack@kuanlin.tw，或可直接撥打 02-2885-6669。";
               status.className = "form-status is-visible is-success";
+              trackEvent("generate_lead", { form_id: "project_inquiry", method: "mailto_fallback" });
+              trackEvent("contact_click", { contact_method: "email_fallback", page_path: window.location.pathname });
               window.location.href = "mailto:jack@kuanlin.tw?subject=" + subject + "&body=" + body;
               return;
             }

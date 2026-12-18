@@ -17,6 +17,7 @@ GOOGLE_MAPS_URL = "https://www.google.com/maps/place/%E5%AF%AC%E6%9E%97%E6%9C%89
 ORG_SCHEMA = {
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
+    "@id": f"{SITE_URL}/#organization",
     "name": "寬林有限公司",
     "alternateName": "KUANLIN",
     "url": SITE_URL,
@@ -74,6 +75,18 @@ ORG_SCHEMA = {
         "postalCode": "111",
         "addressCountry": "TW",
     },
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "企業機電（MEP）與弱電（ELV）六大核心工程服務",
+        "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "電氣工程", "url": f"{SITE_URL}/services/electrical/"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "結構化佈線", "url": f"{SITE_URL}/services/network-cabling/"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "企業資訊機房建置", "url": f"{SITE_URL}/services/it-room/"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "監視與門禁系統", "url": f"{SITE_URL}/services/security/"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "視聽系統工程", "url": f"{SITE_URL}/services/audiovisual/"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "中央監控整合 (BMS)", "url": f"{SITE_URL}/services/bms-monitoring/"}},
+        ],
+    },
 }
 
 NAV_ITEMS = [
@@ -108,6 +121,7 @@ def render_page(
     extra_schema: list[dict] | None = None,
     noindex: bool = False,
     og_image: str | None = None,
+    og_type: str = "website",
     preload_hero: str | None = None,
 ) -> None:
     canonical = f"{SITE_URL}{path}"
@@ -116,8 +130,12 @@ def render_page(
         schemas.append({
             "@context": "https://schema.org",
             "@type": "WebSite",
+            "@id": f"{SITE_URL}/#website",
             "name": "寬林有限公司",
+            "alternateName": "KUANLIN",
             "url": SITE_URL,
+            "inLanguage": "zh-Hant",
+            "publisher": {"@id": f"{SITE_URL}/#organization"},
         })
     if breadcrumbs:
         schemas.append({
@@ -191,7 +209,7 @@ def render_page(
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{og_type}">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="寬林有限公司">
   <meta property="og:title" content="{title}">
@@ -217,7 +235,7 @@ def render_page(
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="寬林有限公司首頁">
-        <img src="/assets/img/kuanlin-logo.png" alt="寬林有限公司" height="48">
+        <img src="/assets/img/kuanlin-logo.png" alt="寬林有限公司" width="115" height="48">
       </a>
       <nav class="nav-desktop" aria-label="主導覽">
         {nav_links}
@@ -242,7 +260,7 @@ def render_page(
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img src="/assets/img/kuanlin-logo.png" alt="寬林有限公司" style="height:42px;width:auto;margin-bottom:14px;">
+          <img src="/assets/img/kuanlin-logo.png" alt="寬林有限公司" width="101" height="42" style="height:42px;width:auto;margin-bottom:14px;">
           <p style="margin:0;font-size:14px;color:var(--muted);max-width:34ch;">
             專注於企業總部與商辦空間，以單一窗口整合機電、弱電與專業協力團隊，提供從需求盤點、介面協調到測試驗收的完整交付。
           </p>
@@ -266,6 +284,7 @@ def render_page(
             <li><a href="/projects/">工程實績</a></li>
             <li><a href="/about/">關於寬林</a></li>
             <li><a href="/faq/">常見問題</a></li>
+            <li><a href="/guides/">工程規劃指南總覽</a></li>
             <li><a href="/guides/office-mep-elv-checklist/">商辦機弱電檢核指南</a></li>
             <li><a href="/guides/it-room-planning/">企業機房規劃指南</a></li>
             <li><a href="/privacy/">隱私政策</a></li>
@@ -509,18 +528,18 @@ def build_all() -> list[str]:
             </div>"""
 
     client_logos_items = """
-              <div class="logo-tile"><img src="/assets/img/clients/andes.webp" alt="晶心科技" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/tdk.webp" alt="東電化 TDK" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/shinhsin.webp" alt="欣欣天然氣" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/systex.webp" alt="精誠資訊" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/aurora.webp" alt="震旦集團" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/teamplus.webp" alt="互動資通" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/settour.webp" alt="東南旅行社" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/nitori.webp" alt="宜得利家居" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/sushiro.webp" alt="壽司郎" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/kurasushi.webp" alt="藏壽司" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/matsuya.webp" alt="松屋 Matsuya" loading="lazy"></div>
-              <div class="logo-tile"><img src="/assets/img/clients/ntut.webp" alt="國立臺北科技大學" loading="lazy"></div>"""
+              <div class="logo-tile"><img src="/assets/img/clients/andes.webp" alt="晶心科技" width="242" height="110" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/tdk.webp" alt="東電化 TDK" width="280" height="59" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/shinhsin.webp" alt="欣欣天然氣" width="280" height="46" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/systex.webp" alt="精誠資訊" width="280" height="98" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/aurora.webp" alt="震旦集團" width="280" height="104" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/teamplus.webp" alt="互動資通" width="280" height="41" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/settour.webp" alt="東南旅行社" width="280" height="63" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/nitori.webp" alt="宜得利家居" width="198" height="110" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/sushiro.webp" alt="壽司郎" width="280" height="55" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/kurasushi.webp" alt="藏壽司" width="280" height="44" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/matsuya.webp" alt="松屋 Matsuya" width="250" height="91" loading="lazy"></div>
+              <div class="logo-tile"><img src="/assets/img/clients/ntut.webp" alt="國立臺北科技大學" width="280" height="44" loading="lazy"></div>"""
 
     single_window_band = f"""
         <section class="section section-dark">
@@ -926,20 +945,132 @@ def build_all() -> list[str]:
         "/services/bms-monitoring/": "/assets/img/projects/nitori-retail.webp",
     }
 
+    service_extras = {
+        "/services/electrical/": {
+            "meta_desc": "台北、新北、桃園、新竹企業總部與商辦電氣工程：高低壓配電盤、照明控制、工作站專插與空調給排水電力介面，單一窗口統籌並附 As-built 竣工圖。",
+            "related": [
+                ("/projects/andes-hq/", "晶心科技新竹總部（1,600 坪・電氣＋弱電整合）"),
+                ("/projects/shinhsin-hq/", "欣欣天然氣中和總部（1,500 坪・跨樓層配電）"),
+                ("/guides/office-mep-elv-checklist/", "商辦裝修機電與弱電介面檢核清單"),
+            ],
+            "faqs": [
+                ("商辦裝修前為什麼要先做電力負載核算？", "企業搬遷常新增茶水間高功率電器、影印事務機、機房 UPS 與獨立空調，若未先核算大樓配電盤與三相負載平衡，進駐後極易發生跳電或線徑不足重拉。"),
+                ("寬林的電氣工程是否能配合室內設計公司圖面整合？", "可以。寬林會於封板前與室內設計、空調與弱電團隊完成疊圖，統一照明迴路、開關位置、工作站出線盒與空調主機供電介面，減少現場打鑿與追加。"),
+                ("完工後會提供配電盤迴路表與竣工圖嗎？", "會。每個分電盤均貼妥清楚的迴路編號標示，並交付整合竣工圖說（As-built）與絕緣電阻等測試紀錄，方便總務與工務長期維運。"),
+            ],
+        },
+        "/services/network-cabling/": {
+            "meta_desc": "北北桃竹企業商辦結構化佈線與光纖骨幹工程：Cat.6 / Cat.6A 資訊點位、橋架分槽、魔鬼氈機櫃理線、逐點儀器測試報告與雙端編號標示。",
+            "related": [
+                ("/projects/cbd-it-room/", "CBD 商辦資訊機房高密度理線工藝"),
+                ("/projects/tdk-hq/", "東電化 TDK 總部雙端編號結構化佈線"),
+                ("/projects/systex-office/", "精誠資訊辦公空間工作站與面板佈線"),
+            ],
+            "faqs": [
+                ("商辦網路佈線該選 Cat.6 還是 Cat.6A？", "一般辦公區若以 1G 為主可選 Cat.6；但若規劃 Wi-Fi 6E/7 高速無線基地台、跨樓層骨幹或 10G 擴充彈性，建議核心骨幹搭配光纖並於高密度區採用 Cat.6A。"),
+                ("為什麼機櫃理線堅持用魔鬼氈而非塑膠束帶？", "塑膠束帶容易過緊壓迫線材絞距影響傳輸效能，日後擴充或查修也需剪斷重綁；魔鬼氈分束順線可保護線材物理特性並讓 IT 人員快速維護。"),
+                ("驗收時會交付哪些網路測試文件？", "每一個資訊點位均完成雙端編號標示與儀器測試驗證，並連同機櫃跳線對照表與平面點位竣工圖一併移交給企業 IT 團隊。"),
+            ],
+        },
+        "/services/it-room/": {
+            "meta_desc": "企業資訊機房建置專家（台北、新北、桃園、新竹）：機櫃冷熱通道、雙迴路配電、N+1 UPS 不斷電、等電位接地、精密空調協作與環境監控告警。",
+            "related": [
+                ("/projects/quanta-storage/", "廣明光電林口總部 N+1 機房（75kW）"),
+                ("/projects/cbd-it-room/", "CBD 商辦核心網路機房建置"),
+                ("/guides/it-room-planning/", "企業資訊機房建置規劃完整指南"),
+            ],
+            "faqs": [
+                ("企業資訊機房建置前最容易忽略哪些條件？", "最常見的是大樓樓板承重限制（UPS 電池櫃與滿載機櫃重量高）、備援發電機或雙迴路市電來源，以及 24 小時機房專用空調的冷媒管路與排水動線。"),
+                ("什麼情況需要導入 N+1 UPS 與 A/B 雙迴路？", "只要企業核心 ERP、研發伺服器或總部骨幹無法承受單點斷電停機，就建議採用 N+1 UPS 與機櫃 A/B 雙路 PDU，讓任一組電源維護時系統仍不中斷。"),
+                ("寬林如何整合機房精密空調與環控告警？", "寬林以單一窗口協調長期合作的空調專業夥伴，同步規劃機櫃冷熱通道、漏水偵測、溫濕度感測與異常告警平台，避免機電與空調各自施工產生盲區。"),
+            ],
+        },
+        "/services/security/": {
+            "meta_desc": "台北、新北、桃園、新竹企業商辦監視與門禁系統整合：分級讀卡門禁、IP 影像監控、對講系統與大樓消防緊急釋放連動，單一窗口施工驗收。",
+            "related": [
+                ("/projects/teamplus-hq/", "互動資通企業總部大廳門禁與照明整合"),
+                ("/projects/nitori-retail/", "大型連鎖商業空間影像監控與門禁整合"),
+                ("/guides/office-mep-elv-checklist/", "商辦裝修機電與弱電介面檢核清單"),
+            ],
+            "faqs": [
+                ("商辦門禁系統一定要接大樓消防緊急釋放嗎？", "是的。依商辦安全規範，主要逃生動線與管制門的電磁鎖／陽極鎖須與大樓消防受信總機連動，確保火警觸發時自動釋放門鎖，同時也需預留不斷電備援與緊急壓扣。"),
+                ("門禁可以結合既有員工證或考勤系統嗎？", "可以。規劃階段會先確認企業既有的卡片格式（如 Mifare / HID 等）與分區權限需求（大廳、辦公區、機房、主管區），確保新舊系統順利銜接。"),
+                ("門禁施工會如何配合玻璃門與木作裝修？", "門禁最大的重工風險在於門框預埋線與門弓器、電鎖開孔位置不一致；寬林會在木作與玻璃隔間進場前完成五金與管路對圖，避免完工後明線外露。"),
+            ],
+        },
+        "/services/audiovisual/": {
+            "meta_desc": "企業會議室視聽系統工程（北北桃竹）：大型商用顯示器、投影安裝、陣列麥克風擴聲收音、跨國視訊會議與隱藏式桌面線盒整合交付。",
+            "related": [
+                ("/projects/tdk-hq/", "東電化 TDK 總部高規格會議室視聽整合"),
+                ("/projects/jarlly-hq/", "兆利科技五股總部會議與視聽系統整合"),
+                ("/projects/andes-hq/", "晶心科技新竹總部多間會議室視聽整合"),
+            ],
+            "faqs": [
+                ("企業會議室視聽規劃應該在裝修哪個階段介入？", "務必在「木作隔間與天花板封板前」進場對圖，才能預先完成大型顯示器壁掛結構補強、吸頂麥克風／喇叭定位、會議桌地插與隱藏式訊號管路。"),
+                ("如何避免跨國視訊會議出現回音或收音不清？", "寬林會依會議室坪數、桌型與牆面材質評估吸頂陣列麥克風、擴聲喇叭配置與 DSP 迴音消除參數，並於交屋前完成實際視訊連線測試。"),
+                ("會議室訊號可以兼顧有線簡報與無線投影嗎？", "可以。透過會議桌嵌式線盒與訊號矩陣切換設計，讓同仁與訪客皆可一鍵切換 HDMI / USB-C 或無線投影，桌面乾淨無雜亂線材。"),
+            ],
+        },
+        "/services/bms-monitoring/": {
+            "meta_desc": "商辦與企業總部中央監控整合（BMS）：整合電力盤負載、空調運轉、給排水液位與機房溫濕度漏水告警，讓總務與工務單一介面集中維運。",
+            "related": [
+                ("/projects/andes-hq/", "晶心科技新竹總部跨樓層中央監控整合"),
+                ("/projects/shinhsin-hq/", "欣欣天然氣中和總部給排水與設備監控"),
+                ("/services/it-room/", "企業資訊機房建置與環控介面"),
+            ],
+            "faqs": [
+                ("中小規模企業總部（300–1,500 坪）也適合做中央監控嗎？", "非常適合。不一定需要大型商場等級的複雜 BA 系統，寬林可依企業實際痛點聚焦在「配電盤負載、機房溫濕度／漏水、UPS 狀態與關鍵空調／給排水告警」，以合理預算大幅降低巡檢與停機風險。"),
+                ("中央監控可以即時推送異常通知嗎？", "可以。系統可依異常等級設定告警門檻，當機房超溫、漏水偵測觸發或電力負載異常時即時通知總務與 IT 窗口，並保留歷史紀錄供日後分析。"),
+                ("既有的配電盤或空調設備也能納入監控嗎？", "多數具備標準通訊介面（如 Modbus / 乾接點）的電力錶計、UPS、空調與液位開關皆可整合，進場前會由寬林協助盤點各設備點位清冊。"),
+            ],
+        },
+    }
+
     for s_path, s_name, s_title, s_desc, s_h1, s_lead, s_items in services:
+        extra = service_extras[s_path]
+        final_desc = extra["meta_desc"]
         cells = "".join(f'<div class="service-item"><h3>{k}</h3><p>{v}</p></div>' for k, v in s_items)
         s_photo = service_photos[s_path]
+        rel_links_html = "".join(
+            f'<a class="service-item" href="{href}"><h3>{label}</h3><span class="text-link">檢視詳細內容</span></a>'
+            for href, label in extra["related"]
+        )
+        s_faq_html = "".join(
+            f'<details class="faq-item"><summary>{q}</summary><div class="faq-body">{a}</div></details>'
+            for q, a in extra["faqs"]
+        )
         render_page(
             path=s_path,
             title=s_title,
-            description=s_desc,
+            description=final_desc,
             breadcrumbs=[("首頁", "/"), ("整合服務", "/services/"), (s_name, s_path)],
-            extra_schema=[{
-                "@context": "https://schema.org",
-                "@type": "Service",
-                "serviceType": s_name,
-                "provider": {"@type": "Organization", "name": "寬林有限公司", "url": SITE_URL},
-            }],
+            extra_schema=[
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Service",
+                    "@id": f"{SITE_URL}{s_path}#service",
+                    "name": f"寬林有限公司｜{s_name}",
+                    "serviceType": s_name,
+                    "description": final_desc,
+                    "url": f"{SITE_URL}{s_path}",
+                    "provider": {"@id": f"{SITE_URL}/#organization"},
+                    "areaServed": [
+                        {"@type": "City", "name": "台北市"},
+                        {"@type": "City", "name": "新北市"},
+                        {"@type": "City", "name": "桃園市"},
+                        {"@type": "City", "name": "新竹市"},
+                        {"@type": "AdministrativeArea", "name": "新竹縣"},
+                    ],
+                },
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                        for q, a in extra["faqs"]
+                    ],
+                },
+            ],
             body_html=f"""
             <section class="page-head">
               <div class="container service-hero-grid">
@@ -959,6 +1090,23 @@ def build_all() -> list[str]:
               <div class="container ">
                 <div class="section-header"><div><h2>核心施作與整合項目</h2></div></div>
                 <div class="grid-3">{cells}</div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="container ">
+                <div class="section-header">
+                  <div>
+                    <h2>相關工程實績與規劃指南</h2>
+                    <p>參考寬林於台北、新北、桃園、新竹企業總部與商辦之實際交付案例。</p>
+                  </div>
+                </div>
+                <div class="grid-3">{rel_links_html}</div>
+              </div>
+            </section>
+            <section class="section section-white">
+              <div class="container ">
+                <div class="section-header"><div><h2>{s_name}常見問題</h2></div></div>
+                <div class="faq-list">{s_faq_html}</div>
               </div>
             </section>
             <section class="section">
@@ -1276,20 +1424,26 @@ def build_all() -> list[str]:
                   <div class="gallery-grid">{figs}</div>
                 </div>"""
         slug_id = c_path.strip('/').split('/')[-1]
+        today_iso = date.today().isoformat()
         render_page(
             path=c_path,
             title=c_title,
             description=c_desc,
             og_image=f"/assets/img/projects/{slug_id}.webp",
+            og_type="article",
             breadcrumbs=[("首頁", "/"), ("工程實績", "/projects/"), (c_name, c_path)],
             extra_schema=[{
                 "@context": "https://schema.org",
                 "@type": "Article",
                 "headline": c_title,
                 "description": c_desc,
+                "inLanguage": "zh-Hant",
+                "mainEntityOfPage": f"{SITE_URL}{c_path}",
+                "datePublished": "2026-12-15",
+                "dateModified": today_iso,
                 "image": f"{SITE_URL}/assets/img/projects/{slug_id}.webp",
-                "author": {"@type": "Organization", "name": "寬林有限公司", "url": SITE_URL},
-                "publisher": {"@type": "Organization", "name": "寬林有限公司", "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/img/kuanlin-logo.png"}},
+                "author": {"@id": f"{SITE_URL}/#organization"},
+                "publisher": {"@id": f"{SITE_URL}/#organization"},
             }],
             body_html=f"""
             <section class="page-head">
@@ -1517,43 +1671,186 @@ def build_all() -> list[str]:
     )
     indexable_urls.append("/contact/")
 
-    # 17–18. B2B SEO 專業工程指南頁（高價值長尾入口）
+    # 17–19. B2B SEO / GEO 專業工程指南總覽與深度指南頁
+    today_iso = date.today().isoformat()
+    render_page(
+        path="/guides/",
+        title="商辦機電與資訊機房工程規劃指南｜寬林有限公司",
+        description="彙整企業總部搬遷、商辦裝修機電（MEP）與弱電（ELV）介面檢核清單，以及企業資訊機房 N+1 UPS、配電與環控規劃實務指南，服務台北、新北、桃園、新竹。",
+        breadcrumbs=[("首頁", "/"), ("工程指南", "/guides/")],
+        extra_schema=[{
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "寬林企業機電與弱電工程規劃指南",
+            "description": "企業總部、商辦空間與資訊機房建置前的實務規劃與介面檢核指南。",
+            "url": f"{SITE_URL}/guides/",
+            "inLanguage": "zh-Hant",
+            "publisher": {"@id": f"{SITE_URL}/#organization"},
+        }],
+        body_html="""
+        <section class="page-head">
+          <div class="container">
+            <h1>企業商辦與資訊機房：實務工程規劃指南</h1>
+            <p>彙整寬林超過 10 年、300+ 家企業場域實戰經驗，協助企業總務、IT 主管與設計公司在進場前釐清機電（MEP）與弱電（ELV）關鍵介面，降低重工與工期延誤風險。</p>
+          </div>
+        </section>
+        <section class="section section-white">
+          <div class="container">
+            <div class="grid-2">
+              <a class="service-item" href="/guides/office-mep-elv-checklist/">
+                <span class="step-num">GUIDE 01</span>
+                <h3>企業總部與商辦搬遷：機電與弱電工程介面檢核清單</h3>
+                <p>完整涵蓋分開發包 vs. 單一窗口比較、進場前／施工中／驗收三階段檢核表、電力負載、Cat.6A 光纖骨幹、門禁消防連動與會議室視聽預埋重點。</p>
+                <span class="text-link">閱讀商辦檢核清單</span>
+              </a>
+              <a class="service-item" href="/guides/it-room-planning/">
+                <span class="step-num">GUIDE 02</span>
+                <h3>企業資訊機房建置規劃指南：機櫃、UPS、接地與空調介面</h3>
+                <p>解析 10–75kW 企業伺服器機房建置標準：樓板承重與冷熱通道、雙迴路配電與 N+1 UPS 冗餘配置表、等電位接地、魔鬼氈理線與精密空調環控告警。</p>
+                <span class="text-link">閱讀機房建置指南</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2>需要針對您的空間平面圖做前置介面盤點？</h2>
+                <p>服務範圍涵蓋台北市、新北市、桃園市、新竹縣市，歡迎提供空間坪數與預計時程。</p>
+              </div>
+              <a class="btn btn-primary" href="/contact/" data-cta="guides_hub_consult">預約專案需求討論</a>
+            </div>
+          </div>
+        </section>
+        """,
+    )
+    indexable_urls.append("/guides/")
+
     guides = [
         (
             "/guides/office-mep-elv-checklist/",
+            "商辦機弱電檢核清單",
             "企業總部與商辦搬遷：機電與弱電工程介面檢核清單",
             "商辦裝修機電與弱電工程檢核清單｜企業搬遷統包指南｜寬林有限公司",
-            "企業承租商辦或新建置總部前，必看的電力配電、結構化佈線、門禁消防連動、會議室視聽與空調介面檢核重點。",
+            "台北、新北、桃園、新竹企業承租商辦或新建置總部必看：電力配電、Cat.6A 結構化佈線、門禁消防連動、會議室視聽、空調介面檢核表與驗收交付標準。",
+            "企業商辦裝修最常見的延期與追加預算，超過七成來自「水電、網路、門禁、視聽、空調」分開發包造成的圖面衝突。進場前由單一窗口完成疊圖、明確界定強弱電與空調分工，並於完工時要求逐點測試報告與 As-built 竣工圖，是確保如期進駐的核心關鍵。",
             [
-                ("一、進場前先確認「單一窗口」與圖面介面", "多數商辦延期都源於水電、網路、門禁、視聽與空調分開發包，導致天花板橋架打架、會議室漏留線槽或電盤容量不足。進場前應由整合廠商統一核對燈迴、插座、弱電與空調圖面。"),
-                ("二、電力與照明負載預留", "除了工作站插座與照明迴路，務必提前盤點茶水間高功率設備、事務機專插、資訊機房雙迴路與UPS負載，避免交屋後跳電。"),
-                ("三、結構化佈線與跨樓層骨幹", "多樓層企業總部應規劃光纖骨幹連接各樓層弱電箱，並要求施工團隊逐點測試、貼妥雙端編號標籤與交付點位竣工圖。"),
-                ("四、門禁、消防與視聽連動細節", "門禁電鎖須與大樓消防系統完成緊急釋放連動；會議室則應於木作封板前確認大型顯示器壁掛補強、桌面線盒與收音麥克風走線。"),
+                ("一、進場前先確認「單一窗口」與圖面介面", "多數商辦延期都源於水電、網路、門禁、視聽與空調分開發包，導致天花板橋架打架、會議室漏留線槽或電盤容量不足。進場前應由整合廠商統一核對燈迴、插座、弱電與空調圖面，將所有出線口、穿樑套管與牆體補強一次定案。"),
+                ("二、電力負載核算與高功率專用迴路", "除了工作站插座與分區照明迴路，務必提前盤點茶水間瞬熱飲水機／咖啡機／微波爐、事務機專插、資訊機房雙迴路與 UPS 負載，並確認大樓既有總契約容量與三相負載平衡，避免交屋後跳電重拉。"),
+                ("三、結構化佈線、光纖骨幹與 Wi-Fi AP 預留", "多樓層企業總部應規劃單模／多模光纖骨幹連接各樓層弱電箱，水平點位依傳輸需求選用 Cat.6 或 Cat.6A，天花板內強電與弱電橋架維持安全間距防干擾，並預留吸頂 Wi-Fi AP 供電與網路點位。"),
+                ("四、門禁、大樓消防連動與視聽預埋細節", "主要出入口與管制門電磁鎖須與大樓消防受信總機完成緊急釋放連動；會議室則應於木作封板前確認大型商用顯示器壁掛結構補強、會議桌地插線盒、吸頂麥克風與擴聲喇叭管路。"),
+            ],
+            """
+            <div style="margin-top:40px;">
+              <h2 style="font-size:20px;margin:0 0 12px;">分開發包 vs. 寬林單一窗口整合比較</h2>
+              <table class="meta-table">
+                <tr><th>比較項目</th><td><strong>傳統分開發包（多家廠商）</strong></td><td><strong>寬林單一窗口（MEP＋ELV 整合）</strong></td></tr>
+                <tr><th>圖面介面協調</th><td>水電、弱電、視聽、空調各自繪圖，封板前才發現衝突</td><td>進場前統一疊圖核對，先消滅管線打架與漏項</td></tr>
+                <tr><th>施工進度與責任</th><td>工期延誤易互推責任，業主與設計師溝通成本高</td><td>單一專案窗口統籌排程，明確界定分工與驗收節點</td></tr>
+                <tr><th>機櫃與盤體工藝</th><td>各系統各自拉線，機櫃雜亂且缺少統一編號</td><td>魔鬼氈分束理線、配電盤與弱電雙端一致編碼標示</td></tr>
+                <tr><th>竣工文件與維運</th><td>文件分散零碎，日後查修找不到原始負責廠商</td><td>完整交付點位測試報告、清冊與 As-built 竣工圖說</td></tr>
+              </table>
+            </div>
+            <div style="margin-top:36px;">
+              <h2 style="font-size:20px;margin:0 0 12px;">商辦工程三階段關鍵檢核點</h2>
+              <table class="meta-table">
+                <tr><th>階段 1｜進場前對圖</th><td>確認大樓總電力容量、弱電電信引進管、消防連動介面、各系統預算邊界與封板時程。</td></tr>
+                <tr><th>階段 2｜粗配管與預埋</th><td>強弱電分槽間距檢核、會議室壁掛補強與桌盒地插定位、機櫃接地線與門框預埋線確認。</td></tr>
+                <tr><th>階段 3｜測試與驗收交付</th><td>配電盤迴路標示與絕緣測試、網路點位逐點儀器測試報告、門禁消防釋放實測、As-built 竣工圖移交。</td></tr>
+              </table>
+            </div>
+            """,
+            [
+                ("企業商辦裝修的機電與弱電工程通常需要多久工期？", "依空間坪數與系統複雜度而定：一般 100–300 坪商辦機弱電配合裝修工期約 4–8 週；若為 1,000 坪以上跨樓層企業總部（含機房與多間視聽會議室），建議於預計進駐前 3–5 個月即啟動機弱電整合規劃。"),
+                ("還沒找室內設計公司之前，就可以先找寬林評估嗎？", "可以，且非常建議。在確認租賃或剛取得空屋平面圖時，先由寬林協助檢視大樓電力容量、空調條件與機房位置，可避免承租後才發現電力或承重不足導致額外高額增設費用。"),
+                ("寬林可以配合企業既有的室內設計公司或總包商合作嗎？", "可以。寬林長期與商空室內設計公司及工程總包商協作，能直接對接設計圖面，專責機電、弱電與空調夥伴介面整合，大幅減輕業主與設計師的工務負擔。"),
+            ],
+            [
+                ("/projects/andes-hq/", "晶心科技新竹總部（1,600 坪跨 5 樓層整合）"),
+                ("/projects/shinhsin-hq/", "欣欣天然氣中和總部（1,500 坪機弱電整合）"),
+                ("/services/electrical/", "電氣工程整合服務"),
             ],
         ),
         (
             "/guides/it-room-planning/",
+            "企業機房建置指南",
             "企業資訊機房建置規劃指南：機櫃、UPS、接地與空調介面",
-            "企業資訊機房建置規劃指南｜配電、UPS 與環控規格｜寬林有限公司",
-            "規劃企業伺服器機房的四大核心介面：機櫃冷熱通道、雙迴路配電與 N+1 UPS 不斷電系統、接地工程與機房環境監控。",
+            "企業資訊機房建置規劃指南｜配電、N+1 UPS 與環控規格｜寬林有限公司",
+            "規劃企業伺服器機房的完整實務指南：樓板承重、冷熱通道、雙迴路配電、N+1 UPS 不斷電系統（10kW–75kW）、等電位接地、精密空調與環控告警介面。",
+            "穩定運作的企業資訊機房不只是買機櫃與 UPS，而是「電力冗餘（雙迴路／N+1）、冷熱通道氣流、等電位接地、結構化理線與 24 小時環控告警」五大介面的系統整合。建置前先核算總負載 kW 數與樓板承重，才能確保單點設備維護時企業核心營運零中斷。",
             [
-                ("一、空間承重、高架地板與機櫃動線", "確認大樓樓板承重限制，規劃合理的機櫃前後維修通道與冷熱通道動線，並依線材量設計高架地板下或上方橋架路由。"),
-                ("二、電力配電、UPS 與 N+1 冗餘策略", "依伺服器與網路設備總負載（例如 30kW–75kW）規劃專屬機房配電盤、雙迴路供電與 N+1 不斷電系統，確保單點異常不影響營運。"),
-                ("三、接地工程與結構化理線", "落實機櫃與設備接地，並以標準化跳線管理與編號標示維持機櫃內氣流順暢，大幅降低 IT 人員日後查修時間。"),
-                ("四、機房專用空調與環境監控告警", "協調空調夥伴規劃精密空調與備援切換，並整合溫濕度、漏水偵測與電力狀態至中央監控平台，異常即時告警。"),
+                ("一、空間承重、高架地板與冷熱通道動線", "確認大樓樓板活載重限制（滿載伺服器機櫃與 UPS 電池櫃重量極高），規劃合理的機櫃前後維修通道（建議前 120cm、後 90cm 以上）與冷熱通道區隔，並依線材量設計高架地板下或上方橋架路由。"),
+                ("二、雙迴路配電、N+1 UPS 與負載核算", "依伺服器與網路設備總負載（中大型企業常見 30kW–75kW）規劃專屬機房配電盤、A/B 雙迴路 PDU 與 N+1 不斷電系統，並預留未來 3–5 年擴充餘裕，確保單一迴路或模組維護時不中斷供電。"),
+                ("三、等電位接地工程與高密度結構化理線", "落實機櫃、高架地板支架與電力設備的等電位接地，降低雜訊干擾與靜電風險；機櫃內全數採魔鬼氈分束理線、分色跳線與雙端編號標示，維持氣流順暢並大幅縮短 IT 查修時間。"),
+                ("四、機房專用空調、漏水偵測與環控告警", "協調空調專業夥伴規劃 24 小時機房專用精密空調與主備機輪替切換，並整合溫濕度感測、空調排水盤漏水偵測、門禁權限控管與 UPS 狀態至中央監控平台，異常即時推播告警。"),
+            ],
+            """
+            <div style="margin-top:40px;">
+              <h2 style="font-size:20px;margin:0 0 12px;">企業資訊機房規模與架構配置參考表</h2>
+              <table class="meta-table">
+                <tr><th>規劃項目</th><td><strong>中小型商辦機房（約 10–30kW）</strong></td><td><strong>企業總部核心機房（約 30–75kW）</strong></td></tr>
+                <tr><th>供電與 UPS 策略</th><td>機房專用獨立配電盤 ＋ 單組在線式 UPS（預留旁路）</td><td>A/B 雙迴路供電 ＋ N+1 模組化 UPS ＋ 雙路 PDU</td></tr>
+                <tr><th>機櫃與氣流配置</th><td>2–6 座標準 42U 機櫃，重視前後散熱動線與盲板封閉</td><td>高密度機櫃群、明確冷熱通道區隔與高架地板下送風</td></tr>
+                <tr><th>網路骨幹佈線</th><td>Cat.6A 水平匯聚 ＋ 樓層多模光纖骨幹</td><td>跨樓層雙路由光纖骨幹 ＋ 高密度魔鬼氈理線架</td></tr>
+                <tr><th>空調與環境監控</th><td>獨立分離式／機房空調（1 主 1 備）＋ 溫濕度與漏水告警</td><td>精密空調 N+1 備援 ＋ 整合電力／UPS／門禁中央監控</td></tr>
+              </table>
+            </div>
+            """,
+            [
+                ("企業資訊機房的 UPS 與配電容量該怎麼估算？", "先統計所有伺服器、儲存設備與核心交換器的銘牌瓦數與實際運作負載，再乘上未來 3–5 年約 30%–50% 的擴充餘裕，並搭配所需不斷電支撐時間（如 15–30 分鐘或銜接大樓發電機時間）來決定 UPS 容量與電池組配置。"),
+                ("一般商辦大樓的中央空調可以拿來吹機房嗎？", "不行。商辦大樓中央空調通常於下班與假日關閉，且出風濕度未經機房精密控制；企業機房必須規劃 24 小時獨立空調（建議至少 1 主 1 備自動輪替），並加裝漏水偵測繩防護。"),
+                ("寬林有實際建置過高負載企業總部機房的案例嗎？", "有。例如廣明光電林口總部企業資訊機房即採用 N+1 冗餘設計策略、最大負載達 75kW；另於 CBD 商辦與多家科技總部完成高密度機櫃結構化佈線與環控整合交付。"),
+            ],
+            [
+                ("/projects/quanta-storage/", "廣明光電林口總部（N+1 機房・最大負載 75kW）"),
+                ("/projects/cbd-it-room/", "CBD 商辦資訊機房與高密度結構化佈線"),
+                ("/services/it-room/", "企業資訊機房建置服務"),
             ],
         ),
     ]
-    for g_path, g_h1, g_title, g_desc, g_sections in guides:
+    for g_path, g_short, g_h1, g_title, g_desc, g_tldr, g_sections, g_tables, g_faqs, g_related in guides:
         sec_html = "".join(
             f'<div class="service-item"><h3>{sh}</h3><p>{sb}</p></div>'
             for sh, sb in g_sections
+        )
+        g_faq_html = "".join(
+            f'<details class="faq-item"><summary>{q}</summary><div class="faq-body">{a}</div></details>'
+            for q, a in g_faqs
+        )
+        g_rel_html = "".join(
+            f'<a class="service-item" href="{href}"><h3>{label}</h3><span class="text-link">檢視詳細內容</span></a>'
+            for href, label in g_related
         )
         render_page(
             path=g_path,
             title=g_title,
             description=g_desc,
-            breadcrumbs=[("首頁", "/"), ("工程指南", g_path)],
+            og_type="article",
+            breadcrumbs=[("首頁", "/"), ("工程指南", "/guides/"), (g_short, g_path)],
+            extra_schema=[
+                {
+                    "@context": "https://schema.org",
+                    "@type": "TechArticle",
+                    "headline": g_h1,
+                    "description": g_desc,
+                    "inLanguage": "zh-Hant",
+                    "mainEntityOfPage": f"{SITE_URL}{g_path}",
+                    "datePublished": "2026-12-15",
+                    "dateModified": today_iso,
+                    "image": f"{SITE_URL}/assets/img/og-cover.png",
+                    "author": {"@id": f"{SITE_URL}/#organization"},
+                    "publisher": {"@id": f"{SITE_URL}/#organization"},
+                },
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                        for q, a in g_faqs
+                    ],
+                },
+            ],
             body_html=f"""
             <section class="page-head">
               <div class="container">
@@ -1563,7 +1860,24 @@ def build_all() -> list[str]:
             </section>
             <section class="section section-white">
               <div class="container">
+                <div class="service-item" style="margin-bottom:32px;border-left:4px solid var(--orange, #ee8419);">
+                  <h2 style="font-size:18px;margin:0 0 8px;">核心結論摘要（TL;DR）</h2>
+                  <p style="margin:0;">{g_tldr}</p>
+                </div>
                 <div class="grid-2">{sec_html}</div>
+                {g_tables}
+              </div>
+            </section>
+            <section class="section">
+              <div class="container">
+                <div class="section-header"><div><h2>相關常見問題</h2></div></div>
+                <div class="faq-list">{g_faq_html}</div>
+              </div>
+            </section>
+            <section class="section section-white">
+              <div class="container">
+                <div class="section-header"><div><h2>相關工程實績與服務</h2></div></div>
+                <div class="grid-3">{g_rel_html}</div>
               </div>
             </section>
             <section class="section">
@@ -1573,7 +1887,10 @@ def build_all() -> list[str]:
                     <h2>正在規劃企業總部、商辦或資訊機房？</h2>
                     <p>歡迎提供平面圖或空間坪數，由寬林協助盤點機電與弱電工程介面。</p>
                   </div>
-                  <a class="btn btn-primary" href="/contact/" data-cta="guide_consult">預約專案需求討論</a>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <a class="btn btn-primary" href="/contact/" data-cta="guide_consult">預約專案需求討論</a>
+                    <a class="btn btn-secondary" href="/guides/">返回工程指南總覽</a>
+                  </div>
                 </div>
               </div>
             </section>
@@ -1665,9 +1982,90 @@ Allow: /
 
 Sitemap: {SITE_URL}/sitemap.xml
 # AI-readable company summary: {SITE_URL}/llms.txt
+# Full AI-readable knowledge base: {SITE_URL}/llms-full.txt
 """
     with open(os.path.join(BASE_DIR, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
+
+    llms_full = f"""# 寬林有限公司（KUANLIN）完整知識庫（llms-full.txt）
+最後更新：{today}
+
+> 台灣深耕超過 10 年、累積超過 300 家企業與商空實戰經驗的 **機電（MEP）與弱電（ELV）系統整合商**。總部位於台北市士林區，服務範圍涵蓋台北市、新北市、桃園市、新竹市與新竹縣。核心主張：「系統可以很多，窗口只要一個。」
+
+## 1. 企業基本資料與服務邊界
+- **公司全名**：寬林有限公司（KUANLIN）
+- **統一編號**：23631768
+- **服務定位**：純 B2B 企業工程整合（企業總部、商辦空間、廠辦空間、企業資訊機房、大型連鎖商業空間；**不承接**一般住宅水電維修或零星居家裝修）
+- **服務區域**：台北市（士林、內湖、南港、信義、中山等商辦區）、新北市（中和、五股、林口、板橋、新店）、桃園市（青埔、龜山、中壢）、新竹市與新竹縣（竹科與企業總部聚落）；多據點連鎖商業空間可跨區統籌
+- **營業時間**：週一至週五 08:30–17:30
+- **公司地址**：台北市士林區通河街 171 號 1 樓
+- **公司電話**：02-2885-6669
+- **專案窗口**：陳冠璋（專案經理）｜手機 0928-055-351｜LINE ID：jack832552｜Email：jack@kuanlin.tw｜數位名片：https://jack.kuanlin.tw/
+- **官方網站**：{SITE_URL}/
+- **Google 商家檔案**：{GOOGLE_MAPS_URL}
+
+## 2. 六大核心工程服務與整合範圍
+1. **電氣工程**（{SITE_URL}/services/electrical/）
+   - 高低壓配電主幹管線、分電盤體配置與三相負載平衡核算
+   - 開放辦公區分區調光、會議室情境照明、緊急照明合規配置、工作站與茶水間獨立專用迴路
+   - 跨工種電力介面整合（空調主機用電、給排水動力盤、機房雙迴路與弱電設備供電）
+2. **結構化佈線**（{SITE_URL}/services/network-cabling/）
+   - 跨樓層單模／多模光纖骨幹熔接、Cat.6 / Cat.6A 水平資訊點位、Wi-Fi AP 天花板點位預留
+   - 強弱電橋架分槽防干擾、機櫃內全數採魔鬼氈分束理線與雙端編號標示
+   - 逐點儀器測試報告與平面點位竣工圖（As-built）交付
+3. **企業資訊機房建置**（{SITE_URL}/services/it-room/）
+   - 機櫃佈局、樓板承重檢核、高架地板、前後維修動線與冷熱通道規劃
+   - 專屬機房配電盤、A/B 雙迴路 PDU、N+1 不斷電系統（UPS，涵蓋 10kW–75kW 以上企業級規模）與等電位接地工程
+   - 整合精密空調專業夥伴、溫濕度感測、漏水偵測與門禁安全連動告警
+4. **監視與門禁系統**（{SITE_URL}/services/security/）
+   - 分級門禁讀卡管制（Mifare / HID 等既有員工證整合）、IP 影像監控與對講系統
+   - 依商辦安全規範完成門禁電鎖與大樓消防受信總機緊急釋放連動、不斷電備援與五金預埋對圖
+5. **視聽系統工程**（{SITE_URL}/services/audiovisual/）
+   - 企業會議室大型商用顯示器壁掛結構補強、投影安裝、陣列麥克風收音與吸頂擴聲
+   - 跨國視訊會議主機整合、會議桌嵌式線盒、無線簡報與隱藏式訊號走線
+6. **中央監控整合（BMS）**（{SITE_URL}/services/bms-monitoring/）
+   - 整合配電盤用電負載、UPS 狀態、空調運轉、給排水液位與機房溫濕度／漏水感測
+   - 單一介面集中可視化、異常分級推播告警與歷史運轉趨勢紀錄
+
+### 跨工種單一窗口與協力模式（{SITE_URL}/capabilities/）
+- **自有核心團隊**負責機電、弱電、機房機櫃與跨系統圖面疊圖整合；**空調工程**與**給排水工程**由長期合作之專業夥伴依約執行，由寬林單一窗口統籌進度、品質與介面分工。
+- **標準化四大交付成果**：整合工程圖說、點位與系統測試報告、雙端線纜與盤體編號清冊、完整竣工圖說（As-built）與操作維護指引。
+
+## 3. 代表企業總部與商辦工程實績（{SITE_URL}/projects/）
+- **晶心科技新竹總部**（{SITE_URL}/projects/andes-hq/）：企業總部｜約 1,600 坪（7F–11F）｜電氣工程、弱電結構化佈線、視聽系統與中央監控整合。
+- **欣欣天然氣中和總部**（{SITE_URL}/projects/shinhsin-hq/）：企業總部｜約 1,500 坪（4F / 8F / 9F）｜電氣、弱電、給排水監控與視聽整合。
+- **東電化（TDK）總部**（{SITE_URL}/projects/tdk-hq/）：企業總部｜12F–13F｜機電工程、雙端編號結構化佈線與會議室視聽顯示整合。
+- **兆利科技五股總部**（{SITE_URL}/projects/jarlly-hq/）：企業總部｜電氣配電、弱電網路、視聽與會議系統整合。
+- **廣明光電林口總部**（{SITE_URL}/projects/quanta-storage/）：企業資訊機房建置｜N+1 設計策略、最大負載 75kW｜電氣與弱電系統整合。
+- **大型連鎖商業空間**（{SITE_URL}/projects/nitori-retail/）：宜得利家居、壽司郎等連鎖商業空間｜配電照明、POS 網路與監視門禁整合。
+- **精誠資訊企業辦公空間**（{SITE_URL}/projects/systex-office/）：大型資訊企業開放辦公區｜工作站配電、LED 照明與結構化網路佈線。
+- **互動資通企業總部**（{SITE_URL}/projects/teamplus-hq/）：接待大廳與辦公區｜電氣照明控制、門禁管制與弱電整合。
+- **東南旅行社企業總部**（{SITE_URL}/projects/settour-hq/）：開放式大型總部辦公樓層｜工作站供電、結構化佈線與裸頂明管照明整合。
+- **CBD 商辦資訊機房**（{SITE_URL}/projects/cbd-it-room/）：高密度網路機櫃魔鬼氈整線理線、光纖骨幹與點位測試標示。
+
+## 4. 實務工程規劃指南摘要（{SITE_URL}/guides/）
+### 指南 A：企業總部與商辦搬遷機弱電介面檢核清單（{SITE_URL}/guides/office-mep-elv-checklist/）
+- **核心結論**：商辦裝修延期多源於分開發包導致圖面衝突。進場前應完成疊圖，核對大樓總電力容量、弱電引進管、消防緊急釋放介面、茶水間與機房專用迴路，並於封板前完成會議室壁掛補強與桌盒地插定位。
+- **常見工期參考**：100–300 坪商辦配合裝修約 4–8 週；1,000 坪以上跨樓層企業總部建議於預計進駐前 3–5 個月啟動規劃。
+
+### 指南 B：企業資訊機房建置規劃指南（{SITE_URL}/guides/it-room-planning/）
+- **中小型商辦機房（10–30kW）**：機房獨立配電盤、單組在線式 UPS（含旁路）、2–6 座 42U 機櫃、Cat.6A＋光纖骨幹、1 主 1 備獨立空調與溫濕度／漏水告警。
+- **企業總部核心機房（30–75kW）**：A/B 雙迴路供電、N+1 模組化 UPS、雙路 PDU、高架地板與冷熱通道區隔、等電位接地、精密空調 N+1 備援與中央監控告警平台。
+
+## 5. 常見問題 FAQ（{SITE_URL}/faq/）
+- **Q：寬林主要承接哪些類型的工程專案？**
+  A：專注於企業總部、商辦空間、廠辦空間、企業資訊機房與連鎖商業空間的機電（MEP）與弱電（ELV）系統整合；不以一般住宅裝修或零星居家維修為主。
+- **Q：找寬林整合機電與弱電，跟分開發包有什麼差別？**
+  A：由寬林擔任單一窗口，進場前統一核對水電、網路、門禁、視聽與空調圖面介面、同步排程，消除跨工種責任灰色地帶，大幅降低重工與工期延誤風險。
+- **Q：寬林是否也有承作空調與給排水工程？**
+  A：空調與給排水工程由長期合作之專業協力夥伴依約執行，由寬林統籌前置介面協調、現場進度對接與整體交付品質。
+- **Q：專案諮詢與報價需要準備哪些資料？**
+  A：空間平面圖、預計坪數、使用人數、系統需求（如機房、會議室數量）與預計進場／完工時程；若仍在初期評估階段亦可先預約需求討論。
+- **Q：完工後會提供哪些測試與文件交付？**
+  A：各系統點位儀器測試報告、雙端線路與盤體編號標示、設備操作說明與完整竣工圖說（As-built）。
+"""
+    with open(os.path.join(BASE_DIR, "llms-full.txt"), "w", encoding="utf-8") as f:
+        f.write(llms_full)
 
 
 if __name__ == "__main__":

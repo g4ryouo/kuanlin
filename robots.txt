@@ -19,3 +19,4 @@ Allow: /
 
 Sitemap: https://www.kuanlin.tw/sitemap.xml
 # AI-readable company summary: https://www.kuanlin.tw/llms.txt
+# Full AI-readable knowledge base: https://www.kuanlin.tw/llms-full.txt
