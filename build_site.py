@@ -206,9 +206,9 @@ def render_page(
   {robots_meta}
   <meta name="google-site-verification" content="{GSC_META_CONTENT}">
   <link rel="canonical" href="{canonical}">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon-48.png?v=2" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180">
   <meta property="og:type" content="{og_type}">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="寬林有限公司">
