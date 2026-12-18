@@ -1,6 +1,6 @@
 # 寬林有限公司（KUANLIN）
 
-> 台灣深耕超過 10 年、累積超過 300 家企業與商空實戰經驗的 **機電（MEP）與弱電（ELV）系統整合商**。總部位於台北市士林區，服務範圍涵蓋台北市、新北市、桃園市、新竹市與新竹縣。核心主張：「系統可以很多，窗口只要一個。」
+> 台灣深耕超過 10 年、累積超過 300 家企業與商空實戰經驗的 **機電（MEP）與弱電（ELV）系統整合商**。總部位於台北市士林區，服務範圍涵蓋台北市、新北市、桃園市、新竹市、新竹縣。核心主張：「系統可以很多，窗口只要一個。」
 
 ## 企業基本資料
 - **公司全名**：寬林有限公司（KUANLIN）
@@ -14,28 +14,24 @@
 - **Google 商家檔案**：https://www.google.com/maps/place/%E5%AF%AC%E6%9E%97%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0xe6869320367d981c
 
 ## 六大核心工程服務
-- [電氣工程](https://www.kuanlin.tw/services/electrical/)：高低壓配電、動力用電、照明控制、插座迴路、盤體配置與商空電力介面。
-- [結構化佈線](https://www.kuanlin.tw/services/network-cabling/)：跨樓層光纖骨幹、Cat.6 / Cat.6A 資訊點位、天花板橋架理線、機櫃整線、儀器測試報告與編號標示。
-- [企業資訊機房](https://www.kuanlin.tw/services/it-room/)：伺服器與網路機櫃規劃、冷熱通道、雙迴路供電、N+1 UPS 不斷電系統、接地工程與機房環控介面。
-- [監視與門禁系統](https://www.kuanlin.tw/services/security/)：分級門禁讀卡管制、影像監控、對講系統與大樓消防緊急釋放連動介面。
-- [視聽系統工程](https://www.kuanlin.tw/services/audiovisual/)：企業會議室大型商用顯示器、投影安裝、擴聲收音、視訊會議與訊號環控整合。
-- [中央監控整合](https://www.kuanlin.tw/services/bms-monitoring/)：電力盤、空調、給排水與機房環境溫濕度集中監控與異常告警平台。
-
-## 跨工種單一窗口整合能力
-- [MEP＋ELV 系統整合能力](https://www.kuanlin.tw/capabilities/)：寬林以單一專案窗口統籌機電與弱電系統，並與專業協力夥伴整合**空調工程**與**給排水工程**介面，解決企業分開發包導致的圖面衝突、工期延誤與責任推諉。
-- **標準化交付文件**：整合工程圖說、點位與系統測試報告、雙端線纜與盤體標示清冊、完整竣工圖說（As-built）與操作維護指引。
+- [電氣工程](https://www.kuanlin.tw/services/electrical/)：台北、新北、桃園、新竹企業總部與商辦電氣工程：高低壓配電盤、照明控制、工作站專插與空調給排水電力介面，單一窗口統籌並附 As-built 竣工圖。
+- [結構化佈線](https://www.kuanlin.tw/services/network-cabling/)：北北桃竹企業商辦結構化佈線與光纖骨幹工程：Cat.6 / Cat.6A 資訊點位、橋架分槽、魔鬼氈機櫃理線、逐點儀器測試報告與雙端編號標示。
+- [企業資訊機房](https://www.kuanlin.tw/services/it-room/)：企業資訊機房建置專家（台北、新北、桃園、新竹）：機櫃冷熱通道、雙迴路配電、N+1 UPS 不斷電、等電位接地、精密空調協作與環境監控告警。
+- [監視與門禁系統](https://www.kuanlin.tw/services/security/)：台北、新北、桃園、新竹企業商辦監視與門禁系統整合：分級讀卡門禁、IP 影像監控、對講系統與大樓消防緊急釋放連動，單一窗口施工驗收。
+- [視聽系統工程](https://www.kuanlin.tw/services/audiovisual/)：企業會議室視聽系統工程（北北桃竹）：大型商用顯示器、投影安裝、陣列麥克風擴聲收音、跨國視訊會議與隱藏式桌面線盒整合交付。
+- [中央監控整合](https://www.kuanlin.tw/services/bms-monitoring/)：商辦與企業總部中央監控整合（BMS）：整合電力盤負載、空調運轉、給排水液位與機房溫濕度漏水告警，讓總務與工務單一介面集中維運。
 
 ## 代表企業總部與商辦工程實績
-- [晶心科技新竹總部](https://www.kuanlin.tw/projects/andes-hq/)：企業總部，約 1,600 坪（7F–11F），電氣工程、弱電結構化佈線、視聽系統與中央監控整合。
-- [欣欣天然氣中和總部](https://www.kuanlin.tw/projects/shinhsin-hq/)：企業總部，約 1,500 坪（4F / 8F / 9F），電氣、弱電、給排水監控與視聽整合。
-- [東電化（TDK）總部](https://www.kuanlin.tw/projects/tdk-hq/)：企業總部（12F–13F），機電工程、弱電系統與會議室視聽顯示整合。
-- [兆利科技五股總部](https://www.kuanlin.tw/projects/jarlly-hq/)：企業總部，電氣、弱電、視聽與會議系統整合。
-- [廣明光電林口總部](https://www.kuanlin.tw/projects/quanta-storage/)：企業資訊機房建置（N+1 設計策略，最大負載 75kW）、電氣與弱電系統整合。
-- [大型連鎖商業空間](https://www.kuanlin.tw/projects/nitori-retail/)：宜得利家居、壽司郎等連鎖商業空間之配電、照明、弱電網路與監視門禁整合。
-- [精誠資訊企業辦公空間](https://www.kuanlin.tw/projects/systex-office/)：開放辦公空間工作站配電、LED 照明與結構化網路佈線整合。
-- [互動資通企業總部](https://www.kuanlin.tw/projects/teamplus-hq/)：企業接待大廳與辦公區電氣照明、門禁管制與弱電系統整合。
-- [東南旅行社企業總部](https://www.kuanlin.tw/projects/settour-hq/)：大型開放辦公樓層工作站供電、結構化網路佈線與裸頂照明整合。
-- [CBD 商辦資訊機房](https://www.kuanlin.tw/projects/cbd-it-room/)：商辦高密度機櫃結構化佈線理線工藝與點位測試標示。
+- [晶心科技新竹總部](https://www.kuanlin.tw/projects/andes-hq/)：企業總部，約 1,600 坪・7F–11F，電氣工程、弱電系統、視聽系統、中央監控。
+- [欣欣天然氣中和總部](https://www.kuanlin.tw/projects/shinhsin-hq/)：企業總部，約 1,500 坪・4F / 8F / 9F，電氣工程、弱電系統、給排水監控、視聽整合。
+- [東電化（TDK）總部](https://www.kuanlin.tw/projects/tdk-hq/)：企業總部，12F–13F，機電工程、弱電系統、會議室視聽顯示整合。
+- [兆利科技五股總部](https://www.kuanlin.tw/projects/jarlly-hq/)：企業總部，總部空間，電氣工程、弱電系統、視聽與會議系統整合。
+- [廣明光電林口總部](https://www.kuanlin.tw/projects/quanta-storage/)：企業總部／資訊機房，N+1 機房・最大負載 75kW，企業資訊機房建置、電氣工程、弱電系統整合。
+- [大型連鎖商業空間整合（宜得利／壽司郎）](https://www.kuanlin.tw/projects/nitori-retail/)：商業空間，多據點門市，商空配電與照明、弱電網路、監視門禁整合。
+- [精誠資訊企業辦公空間](https://www.kuanlin.tw/projects/systex-office/)：商辦空間，大型資訊企業辦公區，商辦配電、LED 照明迴路、結構化網路佈線。
+- [互動資通企業總部](https://www.kuanlin.tw/projects/teamplus-hq/)：企業總部，企業接待大廳與辦公區，電氣與照明控制、門禁管制、弱電系統整合。
+- [東南旅行社企業總部](https://www.kuanlin.tw/projects/settour-hq/)：企業總部，開放式大型總部辦公空間，工作站配電、結構化網路佈線、明管與照明整合。
+- [CBD 商辦資訊機房與結構化佈線](https://www.kuanlin.tw/projects/cbd-it-room/)：商辦空間／資訊機房，高密度機櫃結構化佈線，資訊機房機櫃、結構化佈線理線、測試與標示。
 
 ## 企業裝修前必讀工程指南與常見問題
 - [工程規劃指南總覽](https://www.kuanlin.tw/guides/)

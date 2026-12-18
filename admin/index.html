@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fafafa">
+  <meta name="robots" content="noindex, nofollow">
+  <title>寬林官網管理後台｜KUANLIN Admin</title>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon-48.png?v=2" sizes="48x48">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #1a1a1a;
+      --ink-2: #4a4d50;
+      --muted: #686b6f;
+      --line: #e4e4e4;
+      --blue: #0288d1;
+      --orange: #ee8419;
+      --green: #2eab5a;
+      --brown: #a9582a;
+      --danger: #c62828;
+      --radius: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    .brand-bars { display: flex; height: 4px; width: 100%; }
+    .brand-bars i:nth-child(1) { flex: 33; background: var(--blue); }
+    .brand-bars i:nth-child(2) { flex: 25; background: var(--orange); }
+    .brand-bars i:nth-child(3) { flex: 19; background: var(--green); }
+    .brand-bars i:nth-child(4) { flex: 9; background: var(--brown); }
+
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 120ms var(--ease), background 150ms var(--ease), border-color 150ms var(--ease), opacity 150ms var(--ease);
+    }
+    button:active, .btn:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    input[type="text"], input[type="password"], input[type="email"], select, textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+    textarea { resize: vertical; min-height: 82px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-ai { background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 6px; }
+
+    /* Login screen */
+    .login-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.04);
+    }
+    .login-card h1 { font-size: 20px; margin: 12px 0 6px; }
+    .login-card p { font-size: 14px; color: var(--muted); margin: 0 0 20px; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .topbar-brand img { height: 30px; width: auto; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dirty-dot {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9a3412;
+      background: #ffedd5;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .dirty-dot.show { display: inline-flex; }
+
+    /* Main layout */
+    .shell { max-width: 1240px; margin: 0 auto; padding: 20px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .side-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .side-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .side-item:hover { background: var(--bg); }
+    .side-item.active { background: #f0f9ff; border-color: #bae6fd; color: #0369a1; font-weight: 700; }
+    .side-sub { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 17px; margin: 0 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card h3 { font-size: 15px; margin: 16px 0 10px; color: var(--ink-2); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+
+    .hero-preview {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #f3f4f6;
+      margin-bottom: 10px;
+    }
+    .gallery-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+    @media (max-width: 680px) { .gallery-list { grid-template-columns: 1fr; } }
+    .gal-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gal-item img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #e5e7eb;
+    }
+    .gal-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .check-row { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+    .check-row label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; cursor: pointer; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      max-width: 380px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.err { background: var(--danger); }
+    .toast.ok { background: #166534; }
+    .ai-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .ai-box p { margin: 0 0 8px; font-size: 13px; color: #9a3412; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <!-- Login View -->
+  <div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <img src="/assets/img/kuanlin-logo.png" alt="寬林有限公司" style="height:36px;width:auto;">
+      <h1>寬林官網管理後台</h1>
+      <p>可管理各公司工程照片、新增工程實績、修改全站文字，並使用 AI 一鍵潤稿。</p>
+      <div class="field">
+        <label for="pwInput">後台管理密碼</label>
+        <input id="pwInput" type="password" placeholder="請輸入管理密碼" required autocomplete="current-password">
+      </div>
+      <button id="loginBtn" class="btn btn-primary" type="submit" style="width:100%;">登入後台</button>
+      <p id="loginErr" style="color:var(--danger);font-size:13px;margin:10px 0 0;"></p>
+    </form>
+  </div>
+
+  <!-- App View -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <img src="/assets/img/kuanlin-logo.png" alt="寬林">
+          <span>官網管理後台</span>
+          <span id="dirtyBadge" class="dirty-dot">尚有未發布修改</span>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-sm" href="/" target="_blank" rel="noopener">預覽官網</a>
+          <button id="saveBtn" class="btn btn-primary" type="button">儲存並發布到官網</button>
+          <button id="logoutBtn" class="btn btn-sm" type="button">登出</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="projects" type="button">📸 工程實績與照片（含新增案例）</button>
+        <button class="tab-btn" data-tab="services" type="button">🛠️ 六大服務與照片</button>
+        <button class="tab-btn" data-tab="pages" type="button">✏️ 全站文字與公司資訊</button>
+        <button class="tab-btn" data-tab="faq" type="button">❓ 常見問題與指南</button>
+      </nav>
+
+      <div id="tabContent"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const state = {
+        password: sessionStorage.getItem("kl_admin_pw") || "",
+        sha: "",
+        content: null,
+        hasAi: false,
+        activeTab: "projects",
+        selectedProjectIdx: 0,
+        selectedServiceIdx: 0,
+        selectedPageKey: "home",
+        dirty: false,
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const loginView = $("loginView");
+      const appView = $("appView");
+      const tabContent = $("tabContent");
+      const dirtyBadge = $("dirtyBadge");
+      const toastEl = $("toast");
+
+      let toastTimer = null;
+      function showToast(msg, type = "") {
+        toastEl.textContent = msg;
+        toastEl.className = "toast show" + (type ? " " + type : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.className = "toast"; }, 4200);
+      }
+
+      function markDirty() {
+        state.dirty = true;
+        dirtyBadge.classList.add("show");
+      }
+
+      function esc(s) {
+        return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      async function api(path, options = {}) {
+        const res = await fetch(path, {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Password": state.password,
+            ...(options.headers || {}),
+          },
+        });
+        const data = await res.json().catch(() => ({ ok: false, message: "伺服器回應格式錯誤" }));
+        if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+        return data;
+      }
+
+      // Compress image in browser -> WebP base64
+      function fileToWebpBase64(file, maxWidth = 1600, quality = 0.84) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("讀取圖片失敗"));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("不支援的圖片格式"));
+            img.onload = () => {
+              let w = img.naturalWidth;
+              let h = img.naturalHeight;
+              if (w > maxWidth) {
+                h = Math.round((h * maxWidth) / w);
+                w = maxWidth;
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL("image/webp", quality);
+              resolve(dataUrl);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function uploadImageFile(file, targetPath) {
+        showToast(`正在壓縮並上傳 ${file.name}...`);
+        const dataUrl = await fileToWebpBase64(file);
+        const res = await api("/api/admin/upload", {
+          method: "POST",
+          body: JSON.stringify({
+            path: targetPath,
+            base64: dataUrl,
+            message: `Upload ${targetPath} via Kuanlin Admin [skip ci]`,
+          }),
+        });
+        return res.url;
+      }
+
+      async function loadContent() {
+        const res = await api("/api/admin/content");
+        state.content = res.content;
+        state.sha = res.sha;
+        state.hasAi = Boolean(res.hasAi);
+        state.dirty = false;
+        dirtyBadge.classList.remove("show");
+        loginView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        render();
+      }
+
+      async function saveAll() {
+        const btn = $("saveBtn");
+        btn.disabled = true;
+        btn.textContent = "發布中...";
+        try {
+          const res = await api("/api/admin/content", {
+            method: "POST",
+            body: JSON.stringify({
+              sha: state.sha,
+              content: state.content,
+              message: "Update site content & photos via Kuanlin Admin",
+            }),
+          });
+          state.sha = res.sha;
+          state.dirty = false;
+          dirtyBadge.classList.remove("show");
+          showToast("✅ 已儲存至 GitHub！官網約 1 分鐘內自動更新上線。", "ok");
+        } catch (err) {
+          showToast("❌ 發布失敗：" + err.message, "err");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "儲存並發布到官網";
+        }
+      }
+
+      async function aiPolishText(fieldLabel, currentText, onResult, btnEl) {
+        if (!currentText || !currentText.trim()) {
+          showToast("請先輸入一些草稿或重點再按 AI 潤稿", "err");
+          return;
+        }
+        const orig = btnEl.textContent;
+        btnEl.disabled = true;
+        btnEl.textContent = "✨ 潤稿中...";
+        try {
+          const res = await api("/api/admin/ai-polish", {
+            method: "POST",
+            body: JSON.stringify({ mode: "text", input: { fieldLabel, text: currentText } }),
+          });
+          onResult(res.text);
+          markDirty();
+          showToast("✨ AI 潤稿完成！確認後記得按右上角「儲存並發布」。", "ok");
+        } catch (err) {
+          showToast("❌ " + err.message, "err");
+        } finally {
+          btnEl.disabled = false;
+          btnEl.textContent = orig;
+        }
+      }
+
+      function render() {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === state.activeTab);
+        });
+        if (state.activeTab === "projects") renderProjectsTab();
+        else if (state.activeTab === "services") renderServicesTab();
+        else if (state.activeTab === "pages") renderPagesTab();
+        else if (state.activeTab === "faq") renderFaqTab();
+      }
+
+      // ================= TAB 1: PROJECTS & PHOTOS =================
+      function renderProjectsTab() {
+        const projects = state.content.projects;
+        if (state.selectedProjectIdx >= projects.length) state.selectedProjectIdx = 0;
+        const p = projects[state.selectedProjectIdx];
+        const catsSet = new Set((p.cats || "").split(",").filter(Boolean));
+        const catOptions = [
+          ["hq", "企業總部"],
+          ["office", "商辦空間"],
+          ["it-room", "資訊機房"],
+          ["av", "視聽空間"],
+          ["retail", "商業空間"],
+        ];
+
+        tabContent.innerHTML = `
+          <div class="split">
+            <aside class="sidebar">
+              <button id="addProjectBtn" class="btn btn-primary" type="button" style="width:100%;">＋ 新增工程案例</button>
+              <div class="side-list">
+                ${projects.map((item, idx) => `
+                  <button class="side-item ${idx === state.selectedProjectIdx ? "active" : ""}" data-pidx="${idx}" type="button">
+                    <span>${esc(item.name)}<br><span class="side-sub">${(item.gallery || []).length + 1} 張照片</span></span>
+                  </button>
+                `).join("")}
+              </div>
+            </aside>
+
+            <div>
+              <div class="card">
+                <h2>
+                  <span>📸 指定照片管理：${esc(p.name)}</span>
+                  <button id="delProjectBtn" class="btn btn-danger btn-sm" type="button">刪除此案例</button>
+                </h2>
+
+                <h3>1. 案例封面主圖</h3>
+                <img id="heroPreview" class="hero-preview" src="${esc(p.heroPhoto)}?t=${Date.now()}" alt="${esc(p.name)}">
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                  <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                    更換封面主圖（自動轉 WebP）
+                    <input id="heroFileInput" type="file" accept="image/*" style="display:none;">
+                  </label>
+                  <span style="font-size:12px;color:var(--muted);">目前路徑：<code>${esc(p.heroPhoto)}</code></span>
+                </div>
+
+                <h3>2. 現場工藝與完工實景圖組（共 ${(p.gallery || []).length} 張）</h3>
+                <div style="margin-bottom:10px;">
+                  <label class="btn btn-sm" style="cursor:pointer;">
+                    ＋ 上傳現場照片（可一次選多張，自動轉 WebP）
+                    <input id="galleryFilesInput" type="file" accept="image/*" multiple style="display:none;">
+                  </label>
+                </div>
+                <div class="gallery-list">
+                  ${(p.gallery || []).map((g, gi) => `
+                    <div class="gal-item">
+                      <img src="${esc(g.src)}?t=${Date.now()}" alt="">
+                      <input type="text" data-gal-cap="${gi}" value="${esc(g.caption)}" placeholder="輸入這張照片的施工說明">
+                      <div class="gal-actions">
+                        <button class="btn btn-sm" type="button" data-gal-up="${gi}" ${gi === 0 ? "disabled" : ""}>↑ 上移</button>
+                        <button class="btn btn-sm" type="button" data-gal-down="${gi}" ${gi === p.gallery.length - 1 ? "disabled" : ""}>↓ 下移</button>
+                        <button class="btn btn-danger btn-sm" type="button" data-gal-del="${gi}">刪除照片</button>
+                      </div>
+                    </div>
+                  `).join("") || '<p style="font-size:13px;color:var(--muted);">此案例尚未加入額外實景圖組，點擊上方按鈕即可上傳。</p>'}
+                </div>
+              </div>
+
+              <div class="card">
+                <h2>
+                  <span>✏️ 案例文字與規格</span>
+                </h2>
+                <div class="ai-box">
+                  <p><strong>✨ 一鍵 AI 潤稿：</strong>隨手輸入幾句這個案場的重點筆記，AI 會自動幫你整理成專業的「專案背景、整合成果、SEO 標題與摘要」。</p>
+                  <textarea id="aiProjNotes" rows="2" placeholder="例如：幫某某科技做 800 坪新總部，包含 3 層樓配電、機房 N+1 UPS 跟 4 間視訊會議室，趕在兩個月內準時交屋"></textarea>
+                  <div style="margin-top:8px;">
+                    <button id="aiProjBtn" class="btn btn-ai btn-sm" type="button">✨ 用 AI 一鍵產生／潤飾此案例文案</button>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field"><label>公司／案場名稱</label><input data-pf="name" type="text" value="${esc(p.name)}"></div>
+                  <div class="field"><label>網址代碼（英數連字號，如 acme-hq）</label><input data-pf="slug" type="text" value="${esc(p.slug)}"></div>
+                  <div class="field"><label>場域類型</label><input data-pf="space" type="text" value="${esc(p.space)}"></div>
+                  <div class="field"><label>空間規模（內頁顯示）</label><input data-pf="scale" type="text" value="${esc(p.scale)}"></div>
+                  <div class="field"><label>規模條件（列表卡片顯示）</label><input data-pf="listScale" type="text" value="${esc(p.listScale)}"></div>
+                  <div class="field"><label>整合範圍</label><input data-pf="scope" type="text" value="${esc(p.scope)}"></div>
+                </div>
+
+                <div class="field">
+                  <label>案例分類標籤（可複選）</label>
+                  <div class="check-row">
+                    ${catOptions.map(([val, lbl]) => `
+                      <label><input type="checkbox" data-pcat="${val}" ${catsSet.has(val) ? "checked" : ""}> ${lbl}</label>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div class="field"><label>專案背景與介面挑戰</label><textarea data-pf="bg">${esc(p.bg)}</textarea></div>
+                <div class="field"><label>系統整合方式與成果</label><textarea data-pf="sol">${esc(p.sol)}</textarea></div>
+                <div class="field"><label>SEO 頁面標題</label><input data-pf="title" type="text" value="${esc(p.title)}"></div>
+                <div class="field"><label>SEO Meta Description 摘要</label><textarea data-pf="description" rows="2">${esc(p.description)}</textarea></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Events
+        tabContent.querySelectorAll("[data-pidx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedProjectIdx = Number(btn.dataset.pidx);
+            renderProjectsTab();
+          });
+        });
+
+        $("addProjectBtn").addEventListener("click", () => {
+          const slug = "project-" + Date.now().toString().slice(-5);
+          state.content.projects.unshift({
+            slug,
+            name: "新工程案例（請修改名稱）",
+            cats: "hq,office",
+            space: "企業總部",
+            scale: "約 500 坪",
+            listScale: "約 500 坪",
+            scope: "電氣工程、結構化佈線、視聽系統",
+            listScope: "電氣工程、結構化佈線、視聽系統",
+            title: "新工程案例｜工程實績｜寬林有限公司",
+            description: "企業總部機電與弱電系統整合案例說明。",
+            bg: "請描述業主痛點與現場介面挑戰。",
+            sol: "請描述寬林以單一窗口整合施作與測試交付之成果。",
+            heroPhoto: "/assets/img/projects/andes-hq.webp",
+            gallery: [],
+          });
+          state.selectedProjectIdx = 0;
+          markDirty();
+          renderProjectsTab();
+          showToast("已新增空白案例，請修改名稱與上傳照片！", "ok");
+        });
+
+        $("delProjectBtn").addEventListener("click", () => {
+          if (projects.length <= 1) return showToast("至少須保留一筆案例", "err");
+          if (!confirm(`確定要刪除「${p.name}」嗎？`)) return;
+          projects.splice(state.selectedProjectIdx, 1);
+          state.selectedProjectIdx = 0;
+          markDirty();
+          renderProjectsTab();
+        });
+
+        $("heroFileInput").addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const safeSlug = (p.slug || "case").toLowerCase().replace(/[^a-z0-9_-]/g, "-");
+            const target = `assets/img/projects/${safeSlug}-${Date.now().toString().slice(-4)}.webp`;
+            const url = await uploadImageFile(file, target);
+            p.heroPhoto = url;
+            markDirty();
+            renderProjectsTab();
+            showToast("✅ 封面主圖已上傳！記得按右上角「儲存並發布」。", "ok");
+          } catch (err) {
+            showToast("❌ 上傳失敗：" + err.message, "err");
+          }
+        });
+
+        $("galleryFilesInput").addEventListener("change", async (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          const safeSlug = (p.slug || "case").toLowerCase().replace(/[^a-z0-9_-]/g, "-");
+          p.gallery = p.gallery || [];
+          try {
+            for (let i = 0; i < files.length; i++) {
+              const target = `assets/img/projects/${safeSlug}-g${Date.now().toString().slice(-4)}${i}.webp`;
+              const url = await uploadImageFile(files[i], target);
+              p.gallery.push({ src: url, caption: `${p.name} 現場施工與完工實景` });
+            }
+            markDirty();
+            renderProjectsTab();
+            showToast(`✅ 已上傳 ${files.length} 張現場照片！記得按「儲存並發布」。`, "ok");
+          } catch (err) {
+            showToast("❌ 上傳失敗：" + err.message, "err");
+          }
+        });
+
+        tabContent.querySelectorAll("[data-gal-cap]").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            p.gallery[Number(inp.dataset.galCap)].caption = inp.value;
+            markDirty();
+          });
+        });
+        tabContent.querySelectorAll("[data-gal-up]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.dataset.galUp);
+            if (i > 0) {
+              [p.gallery[i - 1], p.gallery[i]] = [p.gallery[i], p.gallery[i - 1]];
+              markDirty();
+              renderProjectsTab();
+            }
+          });
+        });
+        tabContent.querySelectorAll("[data-gal-down]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.dataset.galDown);
+            if (i < p.gallery.length - 1) {
+              [p.gallery[i + 1], p.gallery[i]] = [p.gallery[i], p.gallery[i + 1]];
+              markDirty();
+              renderProjectsTab();
+            }
+          });
+        });
+        tabContent.querySelectorAll("[data-gal-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            p.gallery.splice(Number(btn.dataset.galDel), 1);
+            markDirty();
+            renderProjectsTab();
+          });
+        });
+
+        tabContent.querySelectorAll("[data-pf]").forEach((el) => {
+          el.addEventListener("input", () => {
+            const key = el.dataset.pf;
+            p[key] = el.value;
+            if (key === "scope") p.listScope = el.value;
+            markDirty();
+          });
+        });
+        tabContent.querySelectorAll("[data-pcat]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const checked = Array.from(tabContent.querySelectorAll("[data-pcat]:checked")).map((x) => x.dataset.pcat);
+            p.cats = checked.join(",");
+            markDirty();
+          });
+        });
+
+        $("aiProjBtn").addEventListener("click", async () => {
+          const btn = $("aiProjBtn");
+          btn.disabled = true;
+          btn.textContent = "✨ AI 撰寫中...";
+          try {
+            const res = await api("/api/admin/ai-polish", {
+              method: "POST",
+              body: JSON.stringify({
+                mode: "project",
+                input: {
+                  name: p.name,
+                  space: p.space,
+                  scale: p.scale,
+                  scope: p.scope,
+                  bg: p.bg,
+                  sol: p.sol,
+                  notes: $("aiProjNotes").value,
+                },
+              }),
+            });
+            if (res.result) {
+              if (res.result.title) p.title = res.result.title;
+              if (res.result.description) p.description = res.result.description;
+              if (res.result.bg) p.bg = res.result.bg;
+              if (res.result.sol) p.sol = res.result.sol;
+              markDirty();
+              renderProjectsTab();
+              showToast("✨ AI 潤稿完成！請檢查內容並按「儲存並發布」。", "ok");
+            }
+          } catch (err) {
+            showToast("❌ " + err.message, "err");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "✨ 用 AI 一鍵產生／潤飾此案例文案";
+          }
+        });
+      }
+
+      // ================= TAB 2: SERVICES & PHOTOS =================
+      function renderServicesTab() {
+        const services = state.content.services;
+        const s = services[state.selectedServiceIdx] || services[0];
+        tabContent.innerHTML = `
+          <div class="split">
+            <aside class="sidebar">
+              <div style="font-weight:700;font-size:14px;padding:4px 8px;">六大核心服務</div>
+              <div class="side-list">
+                ${services.map((item, idx) => `
+                  <button class="side-item ${idx === state.selectedServiceIdx ? "active" : ""}" data-sidx="${idx}" type="button">
+                    <span>${esc(item.name)}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </aside>
+            <div class="card">
+              <h2>🛠️ ${esc(s.name)}</h2>
+              <h3>服務代表照片</h3>
+              <img class="hero-preview" src="${esc(s.photo)}?t=${Date.now()}" alt="${esc(s.name)}">
+              <div style="margin-bottom:16px;">
+                <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                  更換此服務照片（自動轉 WebP）
+                  <input id="svcFileInput" type="file" accept="image/*" style="display:none;">
+                </label>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>服務名稱</label><input data-sf="name" type="text" value="${esc(s.name)}"></div>
+                <div class="field"><label>SEO 標題</label><input data-sf="title" type="text" value="${esc(s.title)}"></div>
+              </div>
+              <div class="field"><label>主標 H1</label><input data-sf="h1" type="text" value="${esc(s.h1)}"></div>
+              <div class="field">
+                <div class="field-row"><label>引言說明</label><button class="btn btn-ai btn-sm" data-ai-sf="lead" type="button">✨ AI 潤稿</button></div>
+                <textarea data-sf="lead">${esc(s.lead)}</textarea>
+              </div>
+              <div class="field"><label>列表卡片簡介</label><textarea data-sf="cardDesc" rows="2">${esc(s.cardDesc)}</textarea></div>
+              <div class="field"><label>SEO Meta Description</label><textarea data-sf="description" rows="2">${esc(s.description)}</textarea></div>
+
+              <h3>三大核心施作項目</h3>
+              ${s.items.map((it, i) => `
+                <div class="grid-2">
+                  <div class="field"><label>項目 ${i + 1} 標題</label><input data-sit-t="${i}" type="text" value="${esc(it.title)}"></div>
+                  <div class="field"><label>項目 ${i + 1} 說明</label><textarea data-sit-d="${i}" rows="2">${esc(it.desc)}</textarea></div>
+                </div>
+              `).join("")}
+
+              <h3>此服務專屬 FAQ</h3>
+              ${(s.faqs || []).map((f, i) => `
+                <div class="grid-2">
+                  <div class="field"><label>問題 ${i + 1}</label><input data-sfaq-q="${i}" type="text" value="${esc(f.q)}"></div>
+                  <div class="field"><label>回答 ${i + 1}</label><textarea data-sfaq-a="${i}" rows="2">${esc(f.a)}</textarea></div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        tabContent.querySelectorAll("[data-sidx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedServiceIdx = Number(btn.dataset.sidx);
+            renderServicesTab();
+          });
+        });
+        $("svcFileInput").addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const target = `assets/img/services/${s.slug}-${Date.now().toString().slice(-4)}.webp`;
+            s.photo = await uploadImageFile(file, target);
+            markDirty();
+            renderServicesTab();
+            showToast("✅ 服務照片已更換！記得按「儲存並發布」。", "ok");
+          } catch (err) {
+            showToast("❌ 上傳失敗：" + err.message, "err");
+          }
+        });
+        tabContent.querySelectorAll("[data-sf]").forEach((el) => {
+          el.addEventListener("input", () => { s[el.dataset.sf] = el.value; markDirty(); });
+        });
+        tabContent.querySelectorAll("[data-sit-t]").forEach((el) => {
+          el.addEventListener("input", () => { s.items[Number(el.dataset.sitT)].title = el.value; markDirty(); });
+        });
+        tabContent.querySelectorAll("[data-sit-d]").forEach((el) => {
+          el.addEventListener("input", () => { s.items[Number(el.dataset.sitD)].desc = el.value; markDirty(); });
+        });
+        tabContent.querySelectorAll("[data-sfaq-q]").forEach((el) => {
+          el.addEventListener("input", () => { s.faqs[Number(el.dataset.sfaqQ)].q = el.value; markDirty(); });
+        });
+        tabContent.querySelectorAll("[data-sfaq-a]").forEach((el) => {
+          el.addEventListener("input", () => { s.faqs[Number(el.dataset.sfaqA)].a = el.value; markDirty(); });
+        });
+        tabContent.querySelectorAll("[data-ai-sf]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.aiSf;
+            aiPolishText(`${s.name} - ${key}`, s[key], (txt) => { s[key] = txt; renderServicesTab(); }, btn);
+          });
+        });
+      }
+
+      // ================= TAB 3: SITE PAGES & COMPANY =================
+      function renderPagesTab() {
+        const pageTabs = [
+          ["home", "首頁文案與主圖"],
+          ["about", "關於寬林"],
+          ["capabilities", "整合能力"],
+          ["solutions", "適用場域"],
+          ["company", "公司聯絡資訊"],
+        ];
+        const key = state.selectedPageKey;
+        let inner = "";
+
+        if (key === "home") {
+          const h = state.content.home;
+          inner = `
+            <div class="card">
+              <h2>🏠 首頁主視覺與文案</h2>
+              <img class="hero-preview" src="${esc(h.heroPhoto)}?t=${Date.now()}" alt="首頁主圖">
+              <div style="margin-bottom:14px;">
+                <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                  更換首頁主視覺照片（自動轉 WebP）
+                  <input id="homeHeroInput" type="file" accept="image/*" style="display:none;">
+                </label>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>頂部標籤</label><input data-hf="heroEyebrow" type="text" value="${esc(h.heroEyebrow)}"></div>
+                <div class="field"><label>SEO 標題</label><input data-hf="title" type="text" value="${esc(h.title)}"></div>
+                <div class="field"><label>主標第一行</label><input data-hf="heroH1Line1" type="text" value="${esc(h.heroH1Line1)}"></div>
+                <div class="field"><label>主標第二行</label><input data-hf="heroH1Line2" type="text" value="${esc(h.heroH1Line2)}"></div>
+              </div>
+              <div class="field">
+                <div class="field-row"><label>首頁引言</label><button class="btn btn-ai btn-sm" data-ai-home="heroLead" type="button">✨ AI 潤稿</button></div>
+                <textarea data-hf="heroLead">${esc(h.heroLead)}</textarea>
+              </div>
+              <div class="field"><label>SEO Meta Description</label><textarea data-hf="description" rows="2">${esc(h.description)}</textarea></div>
+              <div class="grid-2">
+                <div class="field"><label>主圖徽章案名</label><input data-hf="heroBadgeTitle" type="text" value="${esc(h.heroBadgeTitle)}"></div>
+                <div class="field"><label>主圖徽章規模</label><input data-hf="heroBadgeScale" type="text" value="${esc(h.heroBadgeScale)}"></div>
+              </div>
+              <div class="field"><label>主圖徽章範圍</label><input data-hf="heroBadgeScope" type="text" value="${esc(h.heroBadgeScope)}"></div>
+              <div class="grid-2">
+                <div class="field"><label>單一窗口區塊標題</label><input data-hf="singleWindowHeading" type="text" value="${esc(h.singleWindowHeading)}"></div>
+                <div class="field"><label>單一窗口區塊副標</label><input data-hf="singleWindowSub" type="text" value="${esc(h.singleWindowSub)}"></div>
+              </div>
+            </div>`;
+        } else if (key === "about") {
+          const ab = state.content.about;
+          inner = `
+            <div class="card">
+              <h2>🏢 關於寬林</h2>
+              <div class="field"><label>主標 H1</label><input data-abf="h1" type="text" value="${esc(ab.h1)}"></div>
+              <div class="field">
+                <div class="field-row"><label>品牌介紹引言</label><button class="btn btn-ai btn-sm" data-ai-ab="lead" type="button">✨ AI 潤稿</button></div>
+                <textarea data-abf="lead">${esc(ab.lead)}</textarea>
+              </div>
+              <div class="field"><label>SEO 標題</label><input data-abf="title" type="text" value="${esc(ab.title)}"></div>
+              <div class="field"><label>SEO Meta Description</label><textarea data-abf="description" rows="2">${esc(ab.description)}</textarea></div>
+              <h3>四大核心價值</h3>
+              ${ab.values.map((v, i) => `
+                <div class="grid-2">
+                  <div class="field"><label>價值 ${i + 1}</label><input data-abv-t="${i}" type="text" value="${esc(v.title)}"></div>
+                  <div class="field"><label>說明</label><textarea data-abv-d="${i}" rows="2">${esc(v.desc)}</textarea></div>
+                </div>
+              `).join("")}
+            </div>`;
+        } else if (key === "capabilities") {
+          const cap = state.content.capabilities;
+          inner = `
+            <div class="card">
+              <h2>⚡ 整合能力</h2>
+              <div class="field"><label>主標 H1</label><input data-capf="h1" type="text" value="${esc(cap.h1)}"></div>
+              <div class="field">
+                <div class="field-row"><label>引言</label><button class="btn btn-ai btn-sm" data-ai-cap="lead" type="button">✨ AI 潤稿</button></div>
+                <textarea data-capf="lead">${esc(cap.lead)}</textarea>
+              </div>
+              ${cap.coreCards.map((cc, i) => `
+                <div class="grid-2">
+                  <div class="field"><label>核心區塊 ${i + 1} 標題</label><input data-capc-t="${i}" type="text" value="${esc(cc.title)}"></div>
+                  <div class="field"><label>說明</label><textarea data-capc-d="${i}" rows="2">${esc(cc.desc)}</textarea></div>
+                </div>
+              `).join("")}
+            </div>`;
+        } else if (key === "solutions") {
+          const sol = state.content.solutions;
+          inner = `
+            <div class="card">
+              <h2>🏗️ 適用場域</h2>
+              <div class="field"><label>主標 H1</label><input data-solf="h1" type="text" value="${esc(sol.h1)}"></div>
+              <div class="field"><label>引言</label><textarea data-solf="lead">${esc(sol.lead)}</textarea></div>
+              ${sol.cards.map((card, i) => `
+                <div class="grid-2">
+                  <div class="field"><label>場域 ${i + 1}</label><input data-solc-t="${i}" type="text" value="${esc(card.title)}"></div>
+                  <div class="field"><label>說明</label><textarea data-solc-d="${i}" rows="2">${esc(card.desc)}</textarea></div>
+                </div>
+              `).join("")}
+            </div>`;
+        } else if (key === "company") {
+          const c = state.content.company;
+          inner = `
+            <div class="card">
+              <h2>📞 公司基本資料與全站聯絡資訊</h2>
+              <div class="grid-2">
+                <div class="field"><label>公司名稱</label><input data-cf="name" type="text" value="${esc(c.name)}"></div>
+                <div class="field"><label>統一編號</label><input data-cf="taxID" type="text" value="${esc(c.taxID)}"></div>
+                <div class="field"><label>專案窗口姓名</label><input data-cf="contactPerson" type="text" value="${esc(c.contactPerson)}"></div>
+                <div class="field"><label>職稱</label><input data-cf="contactTitle" type="text" value="${esc(c.contactTitle)}"></div>
+                <div class="field"><label>公司電話</label><input data-cf="phone" type="text" value="${esc(c.phone)}"></div>
+                <div class="field"><label>手機號碼</label><input data-cf="mobile" type="text" value="${esc(c.mobile)}"></div>
+                <div class="field"><label>Email</label><input data-cf="email" type="email" value="${esc(c.email)}"></div>
+                <div class="field"><label>LINE ID</label><input data-cf="lineId" type="text" value="${esc(c.lineId)}"></div>
+              </div>
+              <div class="field"><label>公司地址</label><input data-cf="address" type="text" value="${esc(c.address)}"></div>
+              <div class="field"><label>服務地區</label><input data-cf="areaServedText" type="text" value="${esc(c.areaServedText)}"></div>
+              <div class="field"><label>頁尾品牌簡介</label><textarea data-cf="footerDesc" rows="2">${esc(c.footerDesc)}</textarea></div>
+            </div>`;
+        }
+
+        tabContent.innerHTML = `
+          <div class="split">
+            <aside class="sidebar">
+              <div class="side-list">
+                ${pageTabs.map(([k, lbl]) => `
+                  <button class="side-item ${k === key ? "active" : ""}" data-pkey="${k}" type="button">${lbl}</button>
+                `).join("")}
+              </div>
+            </aside>
+            <div>${inner}</div>
+          </div>
+        `;
+
+        tabContent.querySelectorAll("[data-pkey]").forEach((btn) => {
+          btn.addEventListener("click", () => { state.selectedPageKey = btn.dataset.pkey; renderPagesTab(); });
+        });
+        if ($("homeHeroInput")) {
+          $("homeHeroInput").addEventListener("change", async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            try {
+              state.content.home.heroPhoto = await uploadImageFile(file, `assets/img/projects/home-hero-${Date.now().toString().slice(-4)}.webp`);
+              markDirty();
+              renderPagesTab();
+              showToast("✅ 首頁主圖已更新！記得按「儲存並發布」。", "ok");
+            } catch (err) { showToast("❌ " + err.message, "err"); }
+          });
+        }
+        tabContent.querySelectorAll("[data-hf]").forEach((el) => el.addEventListener("input", () => { state.content.home[el.dataset.hf] = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-abf]").forEach((el) => el.addEventListener("input", () => { state.content.about[el.dataset.abf] = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-abv-t]").forEach((el) => el.addEventListener("input", () => { state.content.about.values[Number(el.dataset.abvT)].title = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-abv-d]").forEach((el) => el.addEventListener("input", () => { state.content.about.values[Number(el.dataset.abvD)].desc = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-capf]").forEach((el) => el.addEventListener("input", () => { state.content.capabilities[el.dataset.capf] = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-capc-t]").forEach((el) => el.addEventListener("input", () => { state.content.capabilities.coreCards[Number(el.dataset.capcT)].title = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-capc-d]").forEach((el) => el.addEventListener("input", () => { state.content.capabilities.coreCards[Number(el.dataset.capcD)].desc = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-solf]").forEach((el) => el.addEventListener("input", () => { state.content.solutions[el.dataset.solf] = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-solc-t]").forEach((el) => el.addEventListener("input", () => { state.content.solutions.cards[Number(el.dataset.solcT)].title = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-solc-d]").forEach((el) => el.addEventListener("input", () => { state.content.solutions.cards[Number(el.dataset.solcD)].desc = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-cf]").forEach((el) => el.addEventListener("input", () => { state.content.company[el.dataset.cf] = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-ai-home]").forEach((btn) => btn.addEventListener("click", () => {
+          const k = btn.dataset.aiHome;
+          aiPolishText("首頁引言", state.content.home[k], (t) => { state.content.home[k] = t; renderPagesTab(); }, btn);
+        }));
+        tabContent.querySelectorAll("[data-ai-ab]").forEach((btn) => btn.addEventListener("click", () => {
+          const k = btn.dataset.aiAb;
+          aiPolishText("關於寬林引言", state.content.about[k], (t) => { state.content.about[k] = t; renderPagesTab(); }, btn);
+        }));
+        tabContent.querySelectorAll("[data-ai-cap]").forEach((btn) => btn.addEventListener("click", () => {
+          const k = btn.dataset.aiCap;
+          aiPolishText("整合能力引言", state.content.capabilities[k], (t) => { state.content.capabilities[k] = t; renderPagesTab(); }, btn);
+        }));
+      }
+
+      // ================= TAB 4: FAQ & GUIDES =================
+      function renderFaqTab() {
+        const faqs = state.content.faqPage.faqs;
+        const guides = state.content.guides;
+        tabContent.innerHTML = `
+          <div class="card">
+            <h2>
+              <span>❓ 常見問題 FAQ（共 ${faqs.length} 題）</span>
+              <button id="addFaqBtn" class="btn btn-primary btn-sm" type="button">＋ 新增一題 FAQ</button>
+            </h2>
+            ${faqs.map((f, i) => `
+              <div style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px;">
+                <div class="field-row" style="margin-bottom:6px;">
+                  <strong style="font-size:13px;">第 ${i + 1} 題</strong>
+                  <button class="btn btn-danger btn-sm" data-faq-del="${i}" type="button">刪除</button>
+                </div>
+                <div class="field"><label>問題</label><input data-faq-q="${i}" type="text" value="${esc(f.q)}"></div>
+                <div class="field"><label>回答</label><textarea data-faq-a="${i}" rows="2">${esc(f.a)}</textarea></div>
+              </div>
+            `).join("")}
+          </div>
+
+          ${guides.map((g, gi) => `
+            <div class="card">
+              <h2>📘 工程指南：${esc(g.short)}</h2>
+              <div class="field"><label>文章標題 H1</label><input data-g-h1="${gi}" type="text" value="${esc(g.h1)}"></div>
+              <div class="field"><label>核心結論摘要（TL;DR）</label><textarea data-g-tldr="${gi}" rows="3">${esc(g.tldr)}</textarea></div>
+              ${g.sections.map((sec, si) => `
+                <div class="grid-2">
+                  <div class="field"><label>章節 ${si + 1} 標題</label><input data-gs-t="${gi}:${si}" type="text" value="${esc(sec.title)}"></div>
+                  <div class="field"><label>章節內容</label><textarea data-gs-d="${gi}:${si}" rows="2">${esc(sec.desc)}</textarea></div>
+                </div>
+              `).join("")}
+            </div>
+          `).join("")}
+        `;
+
+        $("addFaqBtn").addEventListener("click", () => {
+          faqs.push({ q: "請輸入常見問題", a: "請輸入專業解答。" });
+          markDirty();
+          renderFaqTab();
+        });
+        tabContent.querySelectorAll("[data-faq-del]").forEach((btn) => btn.addEventListener("click", () => {
+          faqs.splice(Number(btn.dataset.faqDel), 1);
+          markDirty();
+          renderFaqTab();
+        }));
+        tabContent.querySelectorAll("[data-faq-q]").forEach((el) => el.addEventListener("input", () => { faqs[Number(el.dataset.faqQ)].q = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-faq-a]").forEach((el) => el.addEventListener("input", () => { faqs[Number(el.dataset.faqA)].a = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-g-h1]").forEach((el) => el.addEventListener("input", () => { guides[Number(el.dataset.gH1)].h1 = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-g-tldr]").forEach((el) => el.addEventListener("input", () => { guides[Number(el.dataset.gTldr)].tldr = el.value; markDirty(); }));
+        tabContent.querySelectorAll("[data-gs-t]").forEach((el) => el.addEventListener("input", () => {
+          const [gi, si] = el.dataset.gsT.split(":").map(Number);
+          guides[gi].sections[si].title = el.value;
+          markDirty();
+        }));
+        tabContent.querySelectorAll("[data-gs-d]").forEach((el) => el.addEventListener("input", () => {
+          const [gi, si] = el.dataset.gsD.split(":").map(Number);
+          guides[gi].sections[si].desc = el.value;
+          markDirty();
+        }));
+      }
+
+      // Global bindings
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { state.activeTab = btn.dataset.tab; render(); });
+      });
+      $("saveBtn").addEventListener("click", saveAll);
+      $("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("kl_admin_pw");
+        state.password = "";
+        appView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      });
+
+      $("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pw = $("pwInput").value.trim();
+        if (!pw) return;
+        $("loginBtn").disabled = true;
+        $("loginErr").textContent = "";
+        state.password = pw;
+        try {
+          await loadContent();
+          sessionStorage.setItem("kl_admin_pw", pw);
+        } catch (err) {
+          $("loginErr").textContent = err.message;
+          state.password = "";
+        } finally {
+          $("loginBtn").disabled = false;
+        }
+      });
+
+      window.addEventListener("beforeunload", (e) => {
+        if (state.dirty) { e.preventDefault(); e.returnValue = ""; }
+      });
+
+      // Auto-login if session exists
+      if (state.password) {
+        loadContent().catch(() => {
+          sessionStorage.removeItem("kl_admin_pw");
+          state.password = "";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

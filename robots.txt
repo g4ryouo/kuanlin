@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 # Explicitly allow major AI Search / GEO crawlers
 User-agent: OAI-SearchBot

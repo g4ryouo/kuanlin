@@ -22,3 +22,7 @@
 /jack/jack.vcf
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: inline; filename="jack.vcf"
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
