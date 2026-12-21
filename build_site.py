@@ -245,6 +245,8 @@ def render_page(
   {robots_meta}
   <meta name="google-site-verification" content="{GSC_META_CONTENT}">
   <link rel="canonical" href="{canonical}">
+  <link rel="alternate" type="text/plain" href="{SITE_URL}/llms.txt" title="寬林有限公司 AI 摘要">
+  <link rel="alternate" type="text/plain" href="{SITE_URL}/llms-full.txt" title="寬林有限公司 完整 AI 知識庫">
   <link rel="icon" href="/favicon.ico?v=2" sizes="any">
   <link rel="icon" type="image/png" href="/favicon-48.png?v=2" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180">
@@ -834,6 +836,8 @@ def build_all(data: dict) -> list[str]:
             description=s["description"],
             breadcrumbs=[("首頁", "/"), ("整合服務", "/services/"), (s["name"], s_path)],
             extra_schema=extra_schemas,
+            og_image=s.get("photo"),
+            preload_hero=s.get("photo"),
             body_html=f"""
             <section class="page-head">
               <div class="container service-hero-grid">
