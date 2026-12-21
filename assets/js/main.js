@@ -2,10 +2,11 @@
 (function () {
   "use strict";
 
-  // Helper: Safe GA4 event dispatch (never sends PII)
+  // Helper: Safe GA4 event dispatch (never sends PII, uses beacon for reliable outbound/tel/mailto tracking)
   function trackEvent(eventName, params) {
     if (typeof window.gtag === "function") {
-      window.gtag("event", eventName, params || {});
+      var payload = Object.assign({ transport_type: "beacon" }, params || {});
+      window.gtag("event", eventName, payload);
     }
   }
 

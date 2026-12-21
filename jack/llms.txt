@@ -31,3 +31,4 @@
 - [MEP＋ELV 單一窗口整合能力](https://www.kuanlin.tw/capabilities/)
 - [線上專案需求諮詢](https://www.kuanlin.tw/contact/)
 - [企業完整 AI 摘要（llms.txt）](https://www.kuanlin.tw/llms.txt)
+- [企業完整知識庫（llms-full.txt）](https://www.kuanlin.tw/llms-full.txt)
