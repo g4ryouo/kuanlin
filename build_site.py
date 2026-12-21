@@ -76,6 +76,14 @@ def build_org_schema(data: dict) -> dict:
         ],
         "areaServed": [
             {"@type": "AdministrativeArea", "name": "台灣本島"},
+            {"@type": "City", "name": "台北市"},
+            {"@type": "City", "name": "新北市"},
+            {"@type": "City", "name": "桃園市"},
+            {"@type": "City", "name": "新竹市"},
+            {"@type": "AdministrativeArea", "name": "新竹縣"},
+            {"@type": "City", "name": "台中市"},
+            {"@type": "City", "name": "台南市"},
+            {"@type": "City", "name": "高雄市"},
         ],
         "openingHoursSpecification": [
             {
@@ -800,6 +808,14 @@ def build_all(data: dict) -> list[str]:
             "provider": {"@id": f"{SITE_URL}/#organization"},
             "areaServed": [
                 {"@type": "AdministrativeArea", "name": "台灣本島"},
+                {"@type": "City", "name": "台北市"},
+                {"@type": "City", "name": "新北市"},
+                {"@type": "City", "name": "桃園市"},
+                {"@type": "City", "name": "新竹市"},
+                {"@type": "AdministrativeArea", "name": "新竹縣"},
+                {"@type": "City", "name": "台中市"},
+                {"@type": "City", "name": "台南市"},
+                {"@type": "City", "name": "高雄市"},
             ],
         }]
         if s.get("faqs"):
@@ -1507,7 +1523,7 @@ Sitemap: {SITE_URL}/sitemap.xml
 - **公司全名**：{c['name']}（{c['alternateName']}）
 - **統一編號**：{c['taxID']}
 - **服務定位**：純 B2B 企業工程整合（企業總部、商辦空間、廠辦、資訊機房、大型連鎖商業空間；不承接一般住宅維修或智能居家）
-- **服務地區**：{c['areaServedText']}
+- **服務地區**：{c['areaServedText']}（台北士林總部調度，長期服務台北市、新北市、桃園市、新竹市、新竹縣、台中市、台南市、高雄市等跨區企業總部、商辦與連鎖商業空間）
 - **公司地址**：{c['address']}
 - **聯絡電話**：{c['phone']}
 - **專案窗口**：{c['contactPerson']}（{c['contactTitle']}）｜手機 {c['mobile']}｜Email：{c['email']}｜數位名片：{c['digitalCardUrl']}
@@ -1546,7 +1562,7 @@ Sitemap: {SITE_URL}/sitemap.xml
 ## 1. 企業基本資料
 - **公司全名**：{c['name']}（{c['alternateName']}）｜統一編號：{c['taxID']}
 - **服務定位**：純 B2B 企業工程整合（不承接一般住宅水電維修）
-- **服務地區**：{c['areaServedText']}｜營業時間：{c['hours']}
+- **服務地區**：{c['areaServedText']}（台北士林總部調度，涵蓋台北市、新北市、桃園市、新竹市、新竹縣、台中市、台南市、高雄市）｜營業時間：{c['hours']}
 - **聯絡方式**：{c['phone']}｜窗口：{c['contactPerson']}（{c['contactTitle']}）{c['mobile']}｜Email：{c['email']}｜數位名片：{c['digitalCardUrl']}
 
 ## 2. 核心工程服務

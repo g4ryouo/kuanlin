@@ -17,7 +17,7 @@
 - **Google 商家檔案**：https://www.google.com/maps/place/%E5%AF%AC%E6%9E%97%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0xe6869320367d981c
 
 ## 專責領域與六大核心工程服務
-- **服務範圍**：台灣本島（純 B2B 企業總部、商辦空間、廠辦、資訊機房與連鎖商業空間）
+- **服務範圍**：台灣本島（台北士林總部調度，涵蓋台北市、新北市、桃園市、新竹市、新竹縣、台中市、台南市、高雄市；純 B2B 企業總部、商辦空間、廠辦、資訊機房與連鎖商業空間）
 - [電氣工程](https://www.kuanlin.tw/services/electrical/)：高低壓配電、動力用電、照明控制、插座迴路與盤體配置
 - [結構化佈線](https://www.kuanlin.tw/services/network-cabling/)：光纖骨幹、Cat.6 / Cat.6A 資訊點位、機櫃整線與測試報告
 - [企業資訊機房](https://www.kuanlin.tw/services/it-room/)：伺服器機櫃、雙迴路供電、N+1 UPS、接地與機房環控
