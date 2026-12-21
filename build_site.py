@@ -75,11 +75,7 @@ def build_org_schema(data: dict) -> dict:
             c["googleMapsUrl"],
         ],
         "areaServed": [
-            {"@type": "City", "name": "台北市"},
-            {"@type": "City", "name": "新北市"},
-            {"@type": "City", "name": "桃園市"},
-            {"@type": "City", "name": "新竹市"},
-            {"@type": "AdministrativeArea", "name": "新竹縣"},
+            {"@type": "AdministrativeArea", "name": "台灣本島"},
         ],
         "openingHoursSpecification": [
             {
@@ -118,12 +114,19 @@ def build_org_schema(data: dict) -> dict:
 def ga4_snippet() -> str:
     if not GA4_ID:
         return "<!-- GA4 追蹤碼：於 build_site.py 填入 GA4_ID 後自動啟用 -->"
-    return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){{dataLayer.push(arguments);}}
-  gtag('js', new Date());
-  gtag('config', '{GA4_ID}', {{ anonymize_ip: true }});
+    return f"""<script>
+  (function () {{
+    var h = location.hostname;
+    if (h === 'localhost' || h === '127.0.0.1' || /\\.pages\\.dev$/i.test(h)) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {{ dataLayer.push(arguments); }};
+    gtag('js', new Date());
+    gtag('config', '{GA4_ID}', {{ anonymize_ip: true }});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id={GA4_ID}';
+    document.head.appendChild(s);
+  }})();
 </script>"""
 
 
@@ -796,11 +799,7 @@ def build_all(data: dict) -> list[str]:
             "url": f"{SITE_URL}{s_path}",
             "provider": {"@id": f"{SITE_URL}/#organization"},
             "areaServed": [
-                {"@type": "City", "name": "台北市"},
-                {"@type": "City", "name": "新北市"},
-                {"@type": "City", "name": "桃園市"},
-                {"@type": "City", "name": "新竹市"},
-                {"@type": "AdministrativeArea", "name": "新竹縣"},
+                {"@type": "AdministrativeArea", "name": "台灣本島"},
             ],
         }]
         if s.get("faqs"):
@@ -845,7 +844,7 @@ def build_all(data: dict) -> list[str]:
                 <div class="section-header">
                   <div>
                     <h2>相關工程實績與規劃指南</h2>
-                    <p>參考寬林於台北、新北、桃園、新竹企業總部與商辦之實際交付案例。</p>
+                    <p>參考寬林於台灣本島企業總部與商辦之實際交付案例。</p>
                   </div>
                 </div>
                 <div class="grid-3">{rel_links_html}</div>
