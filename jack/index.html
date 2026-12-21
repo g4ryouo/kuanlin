@@ -258,8 +258,21 @@ body {
 .qr { padding: 22px 18px; display: grid; justify-items: center; gap: 10px; text-align: center; }
 .qr .box { background: #fff; padding: 10px; border: 1px solid var(--line); border-radius: 10px; line-height: 0; }
 .qr .box img { width: 172px; height: 172px; display: block; }
-.btn { display: inline-block; font: inherit; font-weight: 700; font-size: 15px; color: #fff; background: var(--navy); text-decoration: none; padding: 11px 28px; border-radius: 999px; }
+.qr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 2px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 700; font-size: 14.5px; color: #fff; background: var(--navy); text-decoration: none; padding: 11px 22px; border-radius: 999px; border: 1px solid var(--navy); cursor: pointer; }
 .btn:hover { background: #1a415e; }
+.btn.ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--navy); background: var(--bg); }
+.btn svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.toast {
+  position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 500;
+  padding: 10px 18px; border-radius: 999px;
+  box-shadow: 0 10px 28px -8px rgba(18, 32, 46, .35);
+  z-index: 50; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 .qr h2 { margin: 0; font-size: 16px; color: var(--navy); }
 .qr p { margin: 0; font-size: 13px; color: var(--muted); max-width: 28em; line-height: 1.6; }
 
@@ -308,6 +321,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .copy, .qbtn, .btn, .site-cta a { transition: background .15s, color .15s, border-color .15s, transform .12s; }
   .copy:active, .qbtn:active, .btn:active, .site-cta a:active { transform: scale(.97); }
+  .toast { transition: opacity .2s ease, transform .2s ease; }
 }
 [hidden]{display:none!important}
 </style>
@@ -365,7 +379,13 @@ body {
     <h2>加入手機通訊錄</h2>
     <div class="box"><img id="vqr" alt="陳冠璋 聯絡人 QR Code" width="172" height="172"></div>
     <p>用手機相機掃描，或直接按下按鈕，就能把姓名、照片、手機、電話、信箱、LINE、官網和地址存進通訊錄。</p>
-    <a class="btn" href="jack.vcf" data-track="vcard">加入通訊錄</a>
+    <div class="qr-actions">
+      <a class="btn" href="jack.vcf" data-track="vcard">加入通訊錄</a>
+      <button type="button" class="btn ghost" id="shareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        分享名片
+      </button>
+    </div>
   </section>
 
   <section class="panel svc" aria-label="服務項目">
@@ -405,6 +425,8 @@ body {
   <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </main>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -415,26 +437,64 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  var showToast = function (msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  };
+
+  var copyText = function (text, onOk, onFail) {
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); onOk(); } catch (e) { if (onFail) onFail(); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(onOk, fallback);
+    else fallback();
+  };
+
   document.querySelectorAll('.copy').forEach(function (b) {
     b.setAttribute('aria-live', 'polite');
     b.addEventListener('click', function () {
       var text = b.getAttribute('data-copy');
       var kind = b.getAttribute('data-copy-type') || 'other';
-      var done = function () {
-        b.classList.add('ok'); var old = b.textContent; b.textContent = '已複製';
+      var label = b.closest('.row') ? b.closest('.row').querySelector('.k').textContent : '內容';
+      copyText(text, function () {
+        b.classList.add('ok'); var old = b.textContent; b.textContent = '✓ 已複製';
+        showToast('✓ 已複製' + label);
         track('copy_contact', { contact_method: kind, source: 'jack_card' });
         setTimeout(function () { b.classList.remove('ok'); b.textContent = old; }, 1400);
-      };
-      var fallback = function () {
-        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { b.textContent = '請長按選取'; }
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-      else fallback();
+      }, function () {
+        b.textContent = '請長按選取';
+      });
     });
   });
+
+  var shareBtn = document.getElementById('shareBtn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var shareUrl = 'https://jack.kuanlin.tw/';
+      track('share_card', { contact_method: navigator.share ? 'native_share' : 'copy_link', source: 'jack_card' });
+      if (navigator.share) {
+        navigator.share({
+          title: '陳冠璋｜寬林有限公司 專案經理',
+          text: '企業總部・商辦空間機電（MEP）與弱電（ELV）系統整合單一窗口',
+          url: shareUrl
+        }).catch(function () {});
+      } else {
+        copyText(shareUrl, function () {
+          showToast('✓ 已複製名片網址');
+        }, function () {
+          showToast('請複製網址列分享');
+        });
+      }
+    });
+  }
 
   document.querySelectorAll('[data-track]').forEach(function (el) {
     el.addEventListener('click', function () {

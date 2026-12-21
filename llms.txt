@@ -37,6 +37,7 @@
 - [工程規劃指南總覽](https://www.kuanlin.tw/guides/)
 - [企業總部與商辦搬遷：機電與弱電工程介面檢核清單](https://www.kuanlin.tw/guides/office-mep-elv-checklist/)
 - [企業資訊機房建置規劃指南：機櫃、UPS、接地與空調介面](https://www.kuanlin.tw/guides/it-room-planning/)
+- [企業機電與弱電報價怎麼看？分開發包 vs. 單一窗口整合評估指南](https://www.kuanlin.tw/guides/mep-elv-quotation-guide/)
 - [常見問題 FAQ](https://www.kuanlin.tw/faq/)
 - [線上專案需求諮詢](https://www.kuanlin.tw/contact/)
 - [完整 AI 知識庫（llms-full.txt）](https://www.kuanlin.tw/llms-full.txt)
