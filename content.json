@@ -790,14 +790,50 @@
       "description": "電子科技企業總部辦公空間機電工程、結構化佈線與會議室視聽系統整合案例。",
       "bg": "跨樓層外商企業總部建置，需在裝修工期內精準對接天花板照明迴路、工作站電力與高規格視訊會議室視聽設備。",
       "sol": "寬林於圖面階段同步整合機電、弱電與視聽點位，統一進場排程並完成大型顯示器壁掛、訊號整合與全室點位測試交付。",
-      "heroPhoto": "/assets/img/projects/tdk-hq.webp",
+      "heroPhoto": "/assets/img/projects/tdk-hq-8164.webp",
       "gallery": [
         {
           "src": "/assets/img/projects/tdk-cabling.webp",
-          "caption": "結構化佈線標示工藝：13A001–13A120 雙端清晰編號與理線架配置"
+          "caption": "結構化佈線標示工藝：雙端清晰編號與理線架配置"
+        },
+        {
+          "src": "/assets/img/projects/tdk-hq-g47700.webp",
+          "caption": "結構化佈線標示工藝：雙端清晰編號與理線架配置"
+        },
+        {
+          "src": "/assets/img/projects/tdk-hq-g82511.webp",
+          "caption": "結構化佈線標示工藝：雙端清晰編號與理線架配置"
+        },
+        {
+          "src": "/assets/img/projects/tdk-hq-g06362.webp",
+          "caption": "結構化佈線標示工藝：雙端清晰編號與理線架配置"
+        },
+        {
+          "src": "/assets/img/projects/tdk-hq-g37803.webp",
+          "caption": "結構化佈線標示工藝：雙端清晰編號與理線架配置"
+        },
+        {
+          "src": "/assets/img/projects/tdk-hq-g98740.webp",
+          "caption": "完工實景 電力插座及網路資訊插座"
+        },
+        {
+          "src": "/assets/img/projects/tdk-hq-g36371.webp",
+          "caption": "完工實景 電力插座及網路資訊插座"
+        },
+        {
+          "src": "/assets/img/projects/tdk-hq-g12320.webp",
+          "caption": "完工實景 辦公室電力網路燈具"
+        },
+        {
+          "src": "/assets/img/projects/tdk-hq-g39491.webp",
+          "caption": "完工實景 辦公室電力網路燈具"
         },
         {
           "src": "/assets/img/projects/tdk-hq.webp",
+          "caption": "總部會議室完工實景：大型商用顯示器壁掛與視聽系統整合"
+        },
+        {
+          "src": "/assets/img/projects/tdk-hq-g86840.webp",
           "caption": "總部會議室完工實景：大型商用顯示器壁掛與視聽系統整合"
         }
       ]
