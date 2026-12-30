@@ -995,7 +995,7 @@
       "description": "科技企業總部接待大廳與辦公空間之照明控制、門禁管制與弱電系統整合案例。",
       "bg": "科技品牌總部大廳兼具企業門面照明質感與分區門禁安全需求，需與室內設計團隊精密對接燈帶、線性燈與門禁出入口介面。",
       "sol": "於施工前完成設計圖面與機弱電點位疊圖確認，精準配合裝修進度完成照明、門禁與辦公區弱電整合測試交付。",
-      "heroPhoto": "/assets/img/projects/teamplus-hq.webp",
+      "heroPhoto": "/assets/img/projects/teamplus-hq-4493.webp",
       "gallery": [
         {
           "src": "/assets/img/projects/teamplus-office.webp",
@@ -1004,6 +1004,34 @@
         {
           "src": "/assets/img/projects/teamplus-hq.webp",
           "caption": "企業總部接待大廳：形象牆燈帶、線性照明與門禁出入口整合"
+        },
+        {
+          "src": "/assets/img/projects/teamplus-hq-g82660.webp",
+          "caption": "辦公空間完工實景：桌面電力網路照明 "
+        },
+        {
+          "src": "/assets/img/projects/teamplus-hq-g05331.webp",
+          "caption": "辦公空間完工實景：桌面電力網路照明 "
+        },
+        {
+          "src": "/assets/img/projects/teamplus-hq-g85030.webp",
+          "caption": "會議室設備整合：電力 網路 照明 "
+        },
+        {
+          "src": "/assets/img/projects/teamplus-hq-g16441.webp",
+          "caption": "辦公區桌面資訊面板插座整合及標示"
+        },
+        {
+          "src": "/assets/img/projects/teamplus-hq-g52990.webp",
+          "caption": "機櫃線路及面板設置"
+        },
+        {
+          "src": "/assets/img/projects/teamplus-hq-g89451.webp",
+          "caption": "機櫃線路及面板設置"
+        },
+        {
+          "src": "/assets/img/projects/teamplus-hq-g14912.webp",
+          "caption": "機櫃線路及面板設置"
         }
       ]
     },
