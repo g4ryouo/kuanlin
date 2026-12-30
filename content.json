@@ -811,15 +811,15 @@
     },
     {
       "slug": "systex-office",
-      "name": "精誠資訊企業辦公空間",
+      "name": "資訊服務產業辦公空間整合工程",
       "cats": "hq,office",
       "space": "商辦空間",
       "scale": "大型資訊企業辦公空間",
       "listScale": "大型資訊企業辦公區",
       "scope": "商辦配電、LED 照明迴路、結構化網路佈線",
       "listScope": "商辦配電、照明控制、結構化網路佈線",
-      "title": "精誠資訊企業辦公空間機電弱電整合｜工程實績｜寬林有限公司",
-      "description": "精誠資訊現代化開放辦公空間之工作站配電、LED 照明與企業結構化網路佈線整合實績。",
+      "title": "資訊服務產業辦公空間整合工程｜工程實績｜寬林有限公司",
+      "description": "資訊服務產業 開放辦公空間之工作站配電、LED 照明與企業結構化網路佈線整合實績。",
       "bg": "資訊科技企業對大量工作站的電力負載平衡與高速網路點位穩定度要求嚴格，同時須配合簡潔現代的開放式辦公裝修美感。",
       "sol": "寬林統一規劃天花板照明與工作站電力、網路出線介面，完成逐點測試、編號標示與竣工文件交付，確保團隊進駐即用。",
       "heroPhoto": "/assets/img/projects/systex-office.webp",
@@ -831,6 +831,22 @@
         {
           "src": "/assets/img/projects/systex-office.webp",
           "caption": "開放辦公區完工實景：工作站電力、網路與 LED 平板燈整合"
+        },
+        {
+          "src": "/assets/img/projects/systex-office-g19370.webp",
+          "caption": "開放辦公區完工實景：工作站電力與網路標簽註記"
+        },
+        {
+          "src": "/assets/img/projects/systex-office-g92410.webp",
+          "caption": "現場施工 理線工藝工整順線"
+        },
+        {
+          "src": "/assets/img/projects/systex-office-g19561.webp",
+          "caption": "現場施工 理線工藝工整順線"
+        },
+        {
+          "src": "/assets/img/projects/systex-office-g41062.webp",
+          "caption": "現場施工 理線工藝工整順線"
         }
       ]
     },
