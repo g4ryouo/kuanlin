@@ -953,16 +953,20 @@
       "heroPhoto": "/assets/img/projects/systex-office.webp",
       "gallery": [
         {
-          "src": "/assets/img/projects/systex-panel.webp",
-          "caption": "資訊面板與理線工藝：T026–T166 明確點位編號與工整順線"
-        },
-        {
           "src": "/assets/img/projects/systex-office.webp",
           "caption": "開放辦公區完工實景：工作站電力、網路與 LED 平板燈整合"
         },
         {
           "src": "/assets/img/projects/systex-office-g19370.webp",
           "caption": "開放辦公區完工實景：工作站電力與網路標簽註記"
+        },
+        {
+          "src": "/assets/img/projects/systex-office-g03640.webp",
+          "caption": "開放辦公區完工實景：工作站電力與網路整線收線"
+        },
+        {
+          "src": "/assets/img/projects/systex-office-g44260.webp",
+          "caption": "開放辦公區完工實景：工作站電力與網路整線收線"
         },
         {
           "src": "/assets/img/projects/systex-office-g92410.webp",
