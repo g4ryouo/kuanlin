@@ -640,6 +640,84 @@
   ],
   "projects": [
     {
+      "slug": "project-18258",
+      "name": "資訊科技產業機弱電整合工程",
+      "cats": "hq,office",
+      "space": "企業總部",
+      "scale": "",
+      "listScale": "",
+      "scope": "電氣工程、結構化佈線、視聽系統",
+      "listScope": "電氣工程、結構化佈線、視聽系統",
+      "title": "資訊科技產業機弱電整合工程｜工程實績｜寬林有限公司",
+      "description": "企業總部機電與弱電系統整合案例說明。",
+      "bg": "請描述業主痛點與現場介面挑戰。",
+      "sol": "請描述寬林以單一窗口整合施作與測試交付之成果。",
+      "heroPhoto": "/assets/img/projects/project-18258-1083.webp",
+      "gallery": [
+        {
+          "src": "/assets/img/projects/project-18258-g22640.webp",
+          "caption": "資訊科技產業機弱電整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/project-18258-g50541.webp",
+          "caption": "資訊科技產業機弱電整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/project-18258-g70972.webp",
+          "caption": "資訊科技產業機弱電整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/project-18258-g93123.webp",
+          "caption": "資訊科技產業機弱電整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/project-18258-g14904.webp",
+          "caption": "資訊科技產業機弱電整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/project-18258-g37135.webp",
+          "caption": "資訊科技產業機弱電整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/project-18258-g56396.webp",
+          "caption": "資訊科技產業機弱電整合工程 現場施工與完工實景"
+        }
+      ]
+    },
+    {
+      "slug": "project-54746",
+      "name": "北部大型工會會議室視聽設備建置工程",
+      "cats": "office,av",
+      "space": "企業總部",
+      "scale": "",
+      "listScale": "",
+      "scope": "視聽系統",
+      "listScope": "視聽系統",
+      "title": "北部大型工會會議室視聽設備建置工程｜工程實績｜寬林有限公司",
+      "description": "企業總部機電與弱電系統整合案例說明。",
+      "bg": "請描述業主痛點與現場介面挑戰。",
+      "sol": "請描述寬林以單一窗口整合施作與測試交付之成果。",
+      "heroPhoto": "/assets/img/projects/project-54746-0542.webp",
+      "gallery": [
+        {
+          "src": "/assets/img/projects/project-54746-g72350.webp",
+          "caption": "北部大型工會會議室視聽設備建置工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/project-54746-g67010.webp",
+          "caption": "北部大型工會會議室視聽設備建置工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/project-54746-g37920.webp",
+          "caption": "北部大型工會會議室視聽設備建置工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/project-54746-g52860.webp",
+          "caption": "北部大型工會會議室視聽設備建置工程 現場施工與完工實景"
+        }
+      ]
+    },
+    {
       "slug": "andes-hq",
       "name": "新竹半導體企業總部機弱電整合工程",
       "cats": "hq,office",
