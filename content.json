@@ -877,19 +877,48 @@
     },
     {
       "slug": "settour-hq",
-      "name": "東南旅行社企業總部",
+      "name": "大型旅遊服務企業總部整合工程",
       "cats": "hq,office",
       "space": "企業總部",
       "scale": "大型企業總部辦公樓層",
       "listScale": "開放式大型總部辦公空間",
       "scope": "工作站配電、結構化網路佈線、明管與照明整合",
       "listScope": "工作站電力與網路佈線、明管照明整合",
-      "title": "東南旅行社企業總部商辦機弱電整合｜工程實績｜寬林有限公司",
-      "description": "東南旅行社開放式大型總部辦公空間之工作站供電、網路結構化佈線與懸吊照明整合案例。",
+      "title": "大型旅遊服務企業總部整合工程｜工程實績｜寬林有限公司",
+      "description": "開放式大型總部辦公空間之工作站供電、網路結構化佈線與懸吊照明整合案例。",
       "bg": "高密度客服與業務辦公樓層需同時滿足大量電腦工作站電力與語音數據點位，且採裸頂暗色天花板設計，管線走線美觀度極為關鍵。",
       "sol": "以工整橋架與對齊管線工法處理裸頂空間，同步完成懸吊線性照明、工作站供電與網路點位測試標示，兼顧機能與視覺秩序。",
       "heroPhoto": "/assets/img/projects/settour-hq.webp",
-      "gallery": []
+      "gallery": [
+        {
+          "src": "/assets/img/projects/settour-hq-g96540.webp",
+          "caption": "大型旅遊服務企業總部整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/settour-hq-g20391.webp",
+          "caption": "大型旅遊服務企業總部整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/settour-hq-g38552.webp",
+          "caption": "大型旅遊服務企業總部整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/settour-hq-g58223.webp",
+          "caption": "大型旅遊服務企業總部整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/settour-hq-g84374.webp",
+          "caption": "大型旅遊服務企業總部整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/settour-hq-g03455.webp",
+          "caption": "大型旅遊服務企業總部整合工程 現場施工與完工實景"
+        },
+        {
+          "src": "/assets/img/projects/settour-hq-g23166.webp",
+          "caption": "大型旅遊服務企業總部整合工程 現場施工與完工實景"
+        }
+      ]
     },
     {
       "slug": "cbd-it-room",
