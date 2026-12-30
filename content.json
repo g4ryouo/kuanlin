@@ -770,19 +770,44 @@
     },
     {
       "slug": "nitori-retail",
-      "name": "大型連鎖商業空間整合（宜得利／壽司郎）",
+      "name": "國際連鎖零售與餐飲商空整合工程",
       "cats": "retail",
       "space": "商業空間",
       "scale": "大型連鎖商業空間｜多據點門市",
       "listScale": "多據點門市",
       "scope": "商空配電與照明、弱電網路、監視門禁整合",
       "listScope": "商空配電、弱電網路、監視門禁整合",
-      "title": "大型連鎖商業空間機電弱電整合｜工程實績｜寬林有限公司",
-      "description": "宜得利家居、壽司郎等大型連鎖商業空間之商空配電、照明、弱電網路與監視門禁系統整合實績。",
+      "title": "國際連鎖零售與餐飲商空整合工程｜工程實績｜寬林有限公司",
+      "description": "國際連鎖零售與餐飲商空之配電、照明、弱電網路與監視門禁系統整合實績。",
       "bg": "連鎖零售與餐飲商空對開幕工期要求極高，需在有限時間內完成大面積照明軌道、收銀 POS 網路與全場影像監控。",
       "sol": "建立標準化商空進場與施工檢核流程，配合總包與裝修團隊高效率施作，確保各據點如期開幕並維持一致的維運品質。",
-      "heroPhoto": "/assets/img/projects/nitori-retail.webp",
-      "gallery": []
+      "heroPhoto": "/assets/img/projects/nitori-retail-3858.webp",
+      "gallery": [
+        {
+          "src": "/assets/img/projects/nitori-retail-g72910.webp",
+          "caption": " 現場施工 設備裝設作業"
+        },
+        {
+          "src": "/assets/img/projects/nitori-retail-g07601.webp",
+          "caption": " 現場施工 設備裝設作業"
+        },
+        {
+          "src": "/assets/img/projects/nitori-retail-g22110.webp",
+          "caption": " 現場施工 櫃台設備 機電 網路 設置工程"
+        },
+        {
+          "src": "/assets/img/projects/nitori-retail-g49301.webp",
+          "caption": " 現場施工 櫃台設備 機電 網路 設置工程"
+        },
+        {
+          "src": "/assets/img/projects/nitori-retail-g69392.webp",
+          "caption": " 現場施工 櫃台設備 機電 網路 設置工程"
+        },
+        {
+          "src": "/assets/img/projects/nitori-retail-g88803.webp",
+          "caption": " 現場施工 櫃台設備 機電 網路 設置工程"
+        }
+      ]
     },
     {
       "slug": "systex-office",
