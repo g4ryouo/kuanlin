@@ -728,12 +728,20 @@
       "heroPhoto": "/assets/img/projects/shinhsin-hq.webp",
       "gallery": [
         {
-          "src": "/assets/img/projects/shinhsin-cabinet.webp",
-          "caption": "弱電與電信機櫃實景：交換器、光纖收容箱與 110 語音模組整齊理線"
+          "src": "/assets/img/projects/shinhsin-hq-g91320.webp",
+          "caption": "開放辦公區完工實景：工作站配電、網路與天花板照明交付"
         },
         {
           "src": "/assets/img/projects/shinhsin-hq.webp",
           "caption": "開放辦公區完工實景：工作站配電、網路與天花板照明交付"
+        },
+        {
+          "src": "/assets/img/projects/shinhsin-cabinet.webp",
+          "caption": "弱電與電信機櫃實景：交換器、光纖收容箱與 110 語音模組整齊理線"
+        },
+        {
+          "src": "/assets/img/projects/shinhsin-hq-g24050.webp",
+          "caption": "弱電與電信機櫃實景：交換器、光纖收容箱與 110 語音模組整齊理線"
         },
         {
           "src": "/assets/img/projects/shinhsin-hq-g88240.webp",
@@ -742,6 +750,30 @@
         {
           "src": "/assets/img/projects/shinhsin-hq-g16221.webp",
           "caption": "電盤設置及標籤註記"
+        },
+        {
+          "src": "/assets/img/projects/shinhsin-hq-g58410.webp",
+          "caption": "現場施工與完工實景 辦公區電力網路"
+        },
+        {
+          "src": "/assets/img/projects/shinhsin-hq-g82211.webp",
+          "caption": "現場施工與完工實景 辦公區電力網路"
+        },
+        {
+          "src": "/assets/img/projects/shinhsin-hq-g82360.webp",
+          "caption": " 現場施工與完工實景 門禁考勤機設置"
+        },
+        {
+          "src": "/assets/img/projects/shinhsin-hq-g07581.webp",
+          "caption": " 現場施工與完工實景 門禁考勤機設置"
+        },
+        {
+          "src": "/assets/img/projects/shinhsin-hq-g86700.webp",
+          "caption": "現場施工與完工實景 辦公區電力網路整線"
+        },
+        {
+          "src": "/assets/img/projects/shinhsin-hq-g11521.webp",
+          "caption": "現場施工與完工實景 辦公區電力網路整線"
         }
       ]
     },
